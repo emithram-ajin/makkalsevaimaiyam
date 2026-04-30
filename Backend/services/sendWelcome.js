@@ -1,0 +1,355 @@
+// utils/sendWelcome.js
+import fs from "fs";
+import path from "path";
+import nodemailer from "nodemailer";
+import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import User from "../models/user.js";
+import { fileURLToPath } from 'url';
+
+
+export async function sendWelcomeEmail(userId) {
+  try {
+    // 1. Fetch user
+    const user = await User.findById(userId);
+    if (!user) throw new Error("User not found");
+
+    const { name, centre_id, expiry_date, email } = user;
+
+    // 2. Load template PDF
+    const templatePath = path.join(process.cwd(), "templates", "welcome.pdf");
+    const existingPdfBytes = fs.readFileSync(templatePath);
+
+    // 3. Create new PDF
+    const pdfDoc = await PDFDocument.load(existingPdfBytes);
+    const pages = pdfDoc.getPages();
+    const firstPage = pages[0];
+    const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+
+    // 4. Insert fields
+    firstPage.drawText(`${name},`, { x: 99, y: 661, size: 12, font: boldFont, color: rgb(0, 0, 0) });
+    firstPage.drawText(centre_id, { x: 335, y: 604, size: 12, font: boldFont, color: rgb(0, 0, 0) });
+
+    const options = { year: "numeric", month: "long", day: "numeric" };
+    const formattedDate = expiry_date.toLocaleDateString("en-US", options);
+
+    firstPage.drawText(`${formattedDate}`, { x: 68, y: 588, size: 12, font: boldFont, color: rgb(0, 0, 0) });
+
+    // 5. Save PDF
+    const pdfBytes = await pdfDoc.save();
+
+    // 6. Create mail transporter
+    let transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: `${process.env.EMAIL_USER}`,
+        pass: `${process.env.EMAIL_PASS}`,
+      },
+    });
+
+    await new Promise((resolve, reject) => {
+      transporter.verify((err, success) => {
+        if (err) {
+          console.log("SMTP error:", err);
+          reject(err);
+        } else {
+          console.log("SMTP ready:", success);
+          resolve(success);
+        }
+      });
+    });
+
+
+
+    const __filename = fileURLToPath(import.meta.url);
+    const __dirname = path.dirname(__filename);
+    const logoPath = path.join(__dirname, "../uploads/digigramamlogo.png");
+    const hero = path.join(__dirname, "../uploads/emailer.png")
+    const phone = path.join(__dirname, "../uploads/phone.png")
+    const facebook = path.join(__dirname, "../uploads/facebook.png")
+    const instagram = path.join(__dirname, "../uploads/instagram.png")
+    const youtube = path.join(__dirname, "../uploads/youtube.png")
+
+
+
+
+    // 7. Email content
+    const htmlContent = `
+ <body style="margin:0; padding:0; background-color:#F8FAFD; font-family: Arial, Helvetica, sans-serif; color:#1f2a37;">
+
+  <!-- Preheader (hidden) -->
+  <div style="display:none; max-height:0; overflow:hidden; opacity:0; font-size:1px; line-height:1px; color:#f3f5f7;">
+    Welcome to Digigramam — Empowering Digital India
+  </div>
+
+  <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color:#ffffff; max-width:1024px; margin:0 auto;">
+    
+    <!-- Logo + Socials -->
+    <tr>
+      <td style="padding:10px 18px; background:#FFFFF;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+          <tr>
+            <!-- Left: Logo -->
+            <td align="left" style="vertical-align:middle;">
+              <img src="cid:digigramamlogo"
+               alt="Digigramam"
+               style="display:block; border:0; outline:none; text-decoration:none; width:200px; height:auto; max-height:70px;"">
+            </td>
+
+            <!-- Right: Social Icons -->
+            <td align="right" style="vertical-align:middle;">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td style="padding-left:3px;">
+                    <a href="https://www.facebook.com/digigramamcsp" target="_blank">
+                      <img src="cid:facebook" width="60" height="60" style="display:block; border:0; max-width:100%; height:auto;">
+                    </a>
+                  </td>
+                  <td style="padding-left:3px;">
+                    <a href="https://www.instagram.com/digigramam_csc/" target="_blank">
+                      <img src="cid:instagram" width="60" height="60" style="display:block; border:0; max-width:100%; height:auto;">
+                    </a>
+                  </td>
+                  <td style="padding-left:3px;">
+                    <a href="https://www.youtube.com/@digigramam.csc" target="_blank">
+                      <img src="cid:youtube" width="60" height="60" style="display:block; border:0; max-width:100%; height:auto;">
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- Hero -->
+    <tr>
+      <td align="center">
+        <img src="cid:hero" width="100%" style="display:block; max-width:100%; height:auto;" alt="Hero Image">
+      </td>
+    </tr>
+
+    <!-- Greeting -->
+    <tr>
+      <td style="padding:24px;">
+        <p style="margin:0 0 10px; font-size:18px; line-height:24px; color:#727E8E; font-weight:700;">Dear ${name || 'Partner'},</p>
+        <p style="margin:0; font-size:16px; line-height:24px; color:#9BA5AF;">
+          Congratulations and a warm welcome to the Digigramam Customer Service Point network! We're delighted to have you join us as a franchise partner. By becoming part of the Digigramam family, you're stepping into a mission that brings essential digital, financial, and government services closer to citizens right where they live.
+        </p>
+      </td>
+    </tr>
+
+    <!-- Benefits card -->
+    <tr>
+      <td style="padding:0 24px 24px;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f3f6f9; border-radius:12px;">
+          <tr>
+            <td style="padding:24px;">
+              <p style="margin:0 0 12px; font-size:20px; font-weight:800; color:#727E8E;">
+                As a part of the Digigramam family, you will benefit from:
+              </p>
+
+              <!-- Benefits List -->
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+              <tr>
+                <td width="26" valign="middle" style="vertical-align:middle;">
+                  <span style="display:inline-block; width:20px; height:20px; background:#E2F1EC; color:#10b981; border-radius:50%; text-align:center; line-height:20px; font-size:13px;">✓</span>
+                </td>
+                <td style="color:#4b5563; font-size:15px; line-height:24px; vertical-align:middle;">
+                  Exclusive training programs to help you maximize your potential
+                </td>
+              </tr>
+              <tr>
+                <td width="26" valign="middle" style="vertical-align:middle; padding-top:8px;">
+                  <span style="display:inline-block; width:20px; height:20px; background:#E2F1EC; color:#10b981; border-radius:50%; text-align:center; line-height:20px; font-size:13px;">✓</span>
+                </td>
+                <td style="color:#4b5563; font-size:15px; line-height:24px; vertical-align:middle; padding-top:8px;">
+                  Dedicated backend support to ensure smooth operations
+                </td>
+              </tr>
+              <tr>
+                <td width="26" valign="middle" style="vertical-align:middle; padding-top:8px;">
+                  <span style="display:inline-block; width:20px; height:20px; background:#E2F1EC; color:#10b981; border-radius:50%; text-align:center; line-height:20px; font-size:13px;">✓</span>
+                </td>
+                <td style="color:#4b5563; font-size:15px; line-height:24px; vertical-align:middle; padding-top:8px;">
+                  Continuous updates and resources to stay ahead in the industry
+                </td>
+              </tr>
+            </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- Additional Info -->
+    <tr>
+      <td style="padding:0 24px 24px;">
+        <p style="margin:0; font-size:16px; line-height:24px; color:#9BA5AF;">
+          Our team is here to support you every step of the way. If you have any questions or need assistance, please don’t hesitate to reach out. We are excited to embark on this journey together and look forward to achieving great success with you.
+        </p>
+      </td>
+    </tr>
+    <!-- App + Training card -->
+    <tr>
+      <td style="padding:0 24px 24px;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f8fafc; border-radius:12px;">
+          <tr>
+            <td style="padding:18px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <!-- Phone image -->
+                  <td width="40%" style="padding:6px; text-align:center;">
+                    <img src="cid:phone" width="200" alt="Digigramam App" style="display:block; border:0; border-radius:12px; max-width:100%; height:auto;">
+                  </td>
+                  <!-- Text -->
+                  <td width="60%"style="padding:6px; color:#4b5563; font-size:15px; line-height:22px;">
+                    <p style="margin:0 0 10px; color:#6b7280; font-weight:600;">
+                      Additionally, to enhance your experience and provide seamless access to our resources, we invite you to:
+                    </p>
+                    <p style="margin:0 0 8px;">
+                      <span style="display:inline-block; width:14px; height:14px; background:#E2F1EC; color:#10b981; border-radius:50%; text-align:center; line-height:20px; font-size:10px; margin-right:6px;">✓</span>
+                      <a href="https://course.eservicetraining.com/web/login" target="_blank" style="color:#2563eb; text-decoration:none;">Access our exclusive training portal</a>
+                    </p>
+                    <p style="margin:0 0 10px;">
+                      <span style="display:inline-block; width:14px; height:14px; background:#E2F1EC; color:#10b981; border-radius:50%; text-align:center; line-height:20px; font-size:10px; margin-right:6px;">✓</span>
+                      Download our free mobile application
+                    </p>
+                    <p style="margin:8px 0 12px;">
+                      <a href="https://apps.apple.com/us/app/eservice-training-app/id6740231765" target="_blank" style="display:inline-block; padding:8px 12px; background:#404040; color:#ffffff; text-decoration:none; border-radius:10px; font-weight:500; font-size:12px;">App Store</a>
+                      <a href="https://play.google.com/store/apps/details?id=com.tagmango.eservicetrainingacademy" target="_blank" style="display:inline-block; padding:8px 12px; background:#404040; color:#ffffff; text-decoration:none; border-radius:10px; font-weight:500; font-size:12px;">Google Play</a>
+                    </p>
+                    <p style="margin:0; font-size:14px; color:#6b7280;">
+                      You can log in to both the portal and mobile app using your registered mobile number and immediately begin your online training to familiarize yourself with our services and processes.
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- What Happens Next -->
+    <tr>
+      <td style="padding:0 24px 24px;">
+        <p style="margin:0 0 10px; font-size:20px; font-weight:800; color:#727E8E;">What Happens Next?</p>
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:8px;">
+          <tr>
+            <td width="26" valign="top" style="padding-top:2px;">
+              <span style="display:inline-block; width:20px; height:20px; background:#F8F8F9; color:#517BBE; border-radius:50%; text-align:center; line-height:20px; font-size:13px;">1</span>
+            </td>
+            <td style="color:#4b5563; font-size:16px; line-height:30px;">Portal Access and Login Credentials</td>
+          </tr>
+          <tr>
+            <td width="26" valign="top" style="padding-top:8px;">
+              <span style="display:inline-block; width:20px; height:20px; background:#F8F8F9; color:#517BBE; border-radius:50%; text-align:center; line-height:20px; font-size:13px;">2</span>
+            </td>
+            <td style="color:#4b5563; font-size:16px; line-height:30px;">Service Activation and Training</td>
+          </tr>
+          <tr>
+            <td width="26" valign="top" style="padding-top:8px;">
+              <span style="display:inline-block; width:20px; height:20px; background:#F8F8F9; color:#517BBE; border-radius:50%; text-align:center; line-height:20px; font-size:13px;">3</span>
+            </td>
+            <td style="color:#4b5563; font-size:16px; line-height:30px;">Helpline Assistance for Daily Operations</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- Download Brand Kit Button -->
+    <tr>
+      <td align="center" style="padding:16px 24px 24px;">
+        <a href="https://drive.google.com/drive/folders/1GftqY8zzmioSjiq2ChS77jl2kgaQE7b9?usp=drive_link" target="_blank" style="display:inline-block; padding:12px 18px; background:#517BBE; color:#ffffff; text-decoration:none; border-radius:999px; font-weight:600; font-size:16px;">Download Brand Kit</a>
+      </td>
+    </tr>
+
+    <!-- Support card -->
+    <tr>
+      <td style="padding:24px;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f3f6f9; border-radius:12px;">
+          <tr>
+            <td style="padding:18px; text-align:center;">
+              <p style="margin:20px 0 8px; font-size:18px; font-weight:700; color:#727E8E;">We're With You All the Way</p>
+              <p style="margin:0 0 14px; font-size:16px; color:#6b7280; font-weight:500;">For immediate support:</p>
+
+              <table role="presentation" align="center" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td align="center" style="padding:10px; font-size:14px; color:#2563eb;">
+                    <a href="mailto:estacustomerrelations@gmail.com" style="color:#2563eb; text-decoration:none;">estacustomerrelations@gmail.com</a>
+                  </td>
+                  <td align="center" style="padding:10px; font-size:14px; color:#6b7280;">|</td>
+                  <td align="center" style="padding:10px; font-size:14px; color:#2563eb;">
+                    <a href="tel:+919539270444" style="color:#2563eb; text-decoration:none;">+91 9539270444</a>
+                  </td>
+                </tr>
+              </table>
+
+              <div style="height:1px; background:#D5DEEC; margin:16px 0;"></div>
+
+              <p style="margin:0; font-size:14px; color:#4b5563; line-height:30px;">
+                Warm regards,<br>
+                <strong style="font-size:22px; color:#727E8E;">Team Digigramam</strong><br>
+                <a href="https://digigramam.com" target="_blank" style="color:#4b5563; text-decoration:none;">digigramam.com</a>
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+  </table>
+
+</body>
+`
+
+    // 8. Send email with attachment
+    await transporter.sendMail({
+      from: '"E-mithram" <digigramam.esta@gmail.com>',
+      to: email,
+      subject: "🎉 Welcome Kit",
+      html: htmlContent,
+      attachments: [
+        {
+          filename: `welcome-${name}.pdf`,
+          content: pdfBytes,
+          contentType: "application/pdf",
+        },
+        {
+          filename: 'digigramamlogo.png',
+          path: logoPath,
+          cid: 'digigramamlogo',
+        },
+        {
+          filename: 'emailer.png',
+          path: hero,
+          cid: 'hero',
+        },
+        {
+          filename: 'phone.png',
+          path: phone,
+          cid: 'phone',
+        },
+        {
+          filename: 'facebook.png',
+          path: facebook,
+          cid: 'facebook',
+        }, {
+          filename: 'instagram.png',
+          path: instagram,
+          cid: 'instagram',
+        }, {
+          filename: 'youtube.png',
+          path: youtube,
+          cid: 'youtube',
+        },
+      ],
+    });
+
+    return { success: true, message: `Welcome kit sent to ${email}` };
+  } catch (error) {
+    console.error("Send Welcome Error:", error);
+    return { success: false, error: error.message };
+  }
+}

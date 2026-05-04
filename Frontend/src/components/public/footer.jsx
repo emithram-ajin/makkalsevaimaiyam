@@ -34,7 +34,7 @@ export default function Footer() {
             <div
               className="w-auto h-[60px] bg-no-repeat bg-contain cursor-pointer"
               style={{ backgroundImage: `url(${images?.bottomlogo?.image})` }}
-              aria-label="Digigramam Logo"
+              aria-label="digimitramlogo.png"
             ></div>
           </a>
 
@@ -44,7 +44,7 @@ export default function Footer() {
           </p>
           <h3 className="mt-6 text-xl sm:text-2xl font-bold">Follow Us</h3>
           <div className="flex flex-wrap gap-3 mt-3">
-            <a href="https://www.youtube.com/@digigramam.csc." target="_blank" rel="noopener noreferrer">
+            <a href="https://www.youtube.com/@digimitram.csc." target="_blank" rel="noopener noreferrer">
               <div className="group flex w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 rounded-full bg-white text-[#008C80] items-center justify-center hover:scale-105 transition-transform duration-300">
                 <FaYoutube size={14} />
               </div>
@@ -121,14 +121,14 @@ export default function Footer() {
               <FaPhone className="mr-2 flex-shrink-0" />
               <span>95392 70666</span>
             </div>
-            <p className="text-sm">✉ digigramamcare@gmail.com</p>
+            <p className="text-sm">✉ digimitramcare@gmail.com</p>
           </div>
         </div>
       </div>
 
       {/* Copyright */}
       <div className="text-center text-white text-sm sm:text-base mt-8 sm:mt-8 md:mt-1 pt-4 ">
-        Copyright © 2025 Digigramam | All Rights Reserved.
+        Copyright © 2026 DigiMitram | All Rights Reserved.
       </div>
     </footer>
   );

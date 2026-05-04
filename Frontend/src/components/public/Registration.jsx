@@ -111,7 +111,7 @@ function Registration() {
       <div className="min-h-screen bg-gradient-to-b from-blue-100 to-blue-200 flex justify-center items-center px-2 py-6 sm:px-4">
         <div className="bg-white/60 backdrop-blur-lg rounded-3xl shadow-xl p-4 sm:p-6 md:p-8 w-full max-w-4xl">
           <h2 className="text-center text-xl sm:text-2xl font-semibold mb-6">
-            Digigramam Registration
+            Digimitram Registration
           </h2>
           <form onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -215,7 +215,7 @@ function Registration() {
                 <input
                   type="text"
                   className="w-full p-2 border border-gray-300 rounded  bg-white"
-                  value="Digigramam CSP"
+                  value="Digimitram CSP"
                   disabled
                 />
               </div>

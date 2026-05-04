@@ -1,1 +1,1 @@
-# digigramam
+# digimitram

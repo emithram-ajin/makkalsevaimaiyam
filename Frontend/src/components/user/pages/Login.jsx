@@ -23,11 +23,11 @@ export default function Login() {
                 navigate("/agreement", { replace: true });
             } else {
                 // user already signed agreement
-                if (packageName === "digigramam") {
+                if (packageName === "digimitram") {
                     if (trainingScheduled === "false")
                         navigate("/schedule-training", { replace: true });
                     else navigate("/user", { replace: true });
-                } else if (packageName === "digimitram" || packageName === "digigramam") {
+                } else if (packageName === "digimitram" || packageName === "digimitram") {
                     if (trainingScheduled === "false")
                         navigate("/schedule-training", { replace: true });
                     else navigate("/", { replace: true });
@@ -69,7 +69,7 @@ export default function Login() {
                     if (!agreementSigned) {
                         navigate("/agreement", { replace: true });
                     } else {
-                        if (packageName === "digigramam") {
+                        if (packageName === "digimitram") {
                             if (!trainingScheduled)
                                 navigate("/schedule-training", { replace: true });
                             else navigate("/user", { replace: true });

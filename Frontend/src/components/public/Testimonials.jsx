@@ -13,21 +13,21 @@ const API_URL = import.meta.env.VITE_API
 // Dummy data
 const testimonials = [
   {
-    text: `Becoming an Digigramam CSP changed my life. I not only earn a stable income but also help people in my community access essential services easily.`,
+    text: `Becoming an Digimitram CSP changed my life. I not only earn a stable income but also help people in my community access essential services easily.`,
     name: "Gopinath",
-    role: "Digigramam CSP Partner, Kannur",
+    role: "Digimitram CSP Partner, Kannur",
     image: "/testimonials1.png",
   },
   {
-    text: `Joining Digigramam gave me purpose. I now run a successful service center in my village and I’m proud to serve my community.`,
+    text: `Joining Digimitram gave me purpose. I now run a successful service center in my village and I’m proud to serve my community.`,
     name: "Radhika",
-    role: "Digigramam CSP Partner, Thrissur",
+    role: "Digimitram CSP Partner, Thrissur",
     image: "/testimonials2.png",
   },
   {
     text: `I was unemployed before this opportunity. Now I feel financially independent and respected in my area.`,
     name: "George",
-    role: "Digigramam CSP Partner, Palakkad",
+    role: "Digimitram CSP Partner, Palakkad",
     image: "/testimonials3.png",
   },
 ];

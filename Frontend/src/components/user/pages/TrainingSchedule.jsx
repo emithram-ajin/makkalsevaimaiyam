@@ -159,7 +159,7 @@ const TrainingSchedule = () => {
 
                     <div className="max-w-md mx-auto bg-white shadow-lg rounded-xl p-6 flex flex-col items-center text-center space-y-4 sm:p-8">
                         <div className="flex justify-center items-center">
-                            <img src="/digigramamtlogo.webp" className="w-[300px] mb-4 max-sm:w-[200px]" alt="" />
+                            <img src="/digimitramlogo.png" className="w-[300px] mb-4 max-sm:w-[200px]" alt="" />
                         </div>
                         <img src="/schedule.png" alt="Schedule" className="w-32 h-32 object-contain" />
                         <h1 className="text-2xl font-bold text-gray-800">Schedule Your Training</h1>

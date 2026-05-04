@@ -77,7 +77,7 @@ function Services() {
                     className="mt-6 max-w-7xl mx-auto text-base sm:text-lg md:text-xl text-[#008C80] px-8"
                     style={{ fontWeight: 400 }}
                 >
-                    At Digigramam CSP, we offer both government and private services to the
+                    At Digimitram CSP, we offer both government and private services to the
                     public. For government services, we provide training and backend
                     support to help individuals access essential services offered by
                     various government agencies through citizen service portals. On the

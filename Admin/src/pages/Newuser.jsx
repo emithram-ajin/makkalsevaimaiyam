@@ -10,7 +10,7 @@ const Newuser = () => {
                 <div className="pt-4 sm:pt-8 lg:pt-12">
                     {/* Title */}
                     <h2 className="text-center text-lg sm:text-xl lg:text-2xl font-semibold text-gray-800">
-                        Digigramam Franchise Registration
+                        DigiMitram Franchise Registration
                     </h2>
                     <p className="text-center text-xs sm:text-sm text-gray-500 mb-4 sm:mb-6 px-2">
                         Please fill in all the required information to complete your

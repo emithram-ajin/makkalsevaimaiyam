@@ -77,7 +77,7 @@ const userSchema = new mongoose.Schema({
   },
   favorites: [{ type: mongoose.Schema.Types.ObjectId, ref: "servicelink" }],
   trainingScheduled: { type: Boolean, default: false },
-  packageName: { type: String, enum: ['digigramam', 'digimitram', 'digigramam'] },
+  packageName: { type: String, enum: [ 'digimitram', 'digigramam'] },
   region: { type: String, enum: ['india', 'gcc'] ,default: "india"},
   address1: { type: String },
   address2: { type: String },

@@ -1505,7 +1505,7 @@ function parseCsvDate(s) {
 }
 router.get("/centreid", async (req, res) => {
   try {
-    const center = await generateCentreId("Kerala", "Kannur", null, "digigramam")
+    const center = await generateCentreId("Kerala", "Kannur", null, "digimitram")
     res.status(400).json({ success: true, center })
   }
   catch (err) {

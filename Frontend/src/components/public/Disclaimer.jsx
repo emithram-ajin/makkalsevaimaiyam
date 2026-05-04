@@ -22,16 +22,16 @@ const Disclaimer = () => {
             </h1>
             {/* Introduction Paragraph */}
             <p className="text-sm sm:text-base lg:text-lg text-[#008C7E]">
-              The information provided on this website (digigramam.com) is for general informational purposes only and
+              The information provided on this website (digimitram.com) is for general informational purposes only and
               should not be considered professional advice. While we strive to ensure the accuracy and completeness
               of the information, we cannot guarantee its reliability.
             </p>
             <p className="text-sm sm:text-base lg:text-lg text-[#008C7E]">
-              Digigramam.in and its owners assume no responsibility for any errors, omissions, or inaccuracies in
+              DigiMitram.in and its owners assume no responsibility for any errors, omissions, or inaccuracies in
               the content. The use of any information obtained from this website is at your own risk.
             </p>
             <p className="text-sm sm:text-base lg:text-lg text-[#008C7E]">
-              This website may contain links to external websites that are not maintained by digigramam.in. We are not
+              This website may contain links to external websites that are not maintained by digimitram.in. We are not
               responsible for the content or privacy practices of these third-party websites.
             </p>
             <p className="text-sm sm:text-base lg:text-lg text-[#008C7E]">
@@ -43,7 +43,7 @@ const Disclaimer = () => {
                 Disclaimer of Warranties
               </h2>
               <p className="text-sm sm:text-base lg:text-lg text-[#008C7E]">
-                Digigramam.in disclaims all warranties, express or implied, including but not limited to the implied warranties of merchantability and fitness for a particular purpose.
+                Digimitram.in disclaims all warranties, express or implied, including but not limited to the implied warranties of merchantability and fitness for a particular purpose.
               </p>
             </div>
             <div>
@@ -51,7 +51,7 @@ const Disclaimer = () => {
                 Limitation of Liability
               </h2>
               <p className="text-sm sm:text-base lg:text-lg text-[#008C7E]">
-                In no event shall digigramam.in or its owners be liable for any damages whatsoever, including but not limited to
+                In no event shall digimitram.in or its owners be liable for any damages whatsoever, including but not limited to
                 direct, indirect, incidental, consequential, or punitive damages, arising out of or in connection with the use
                 of this website or the information contained herein.
               </p>

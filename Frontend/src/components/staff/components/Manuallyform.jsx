@@ -361,9 +361,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
           <label className="block text-sm font-medium text-gray-700 mb-1">Package*</label>
           <select name="packageName" value={formData.packageName} onChange={handleChange} className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500">
             <option value="">Select an option</option>
-            <option value="digigramam">Digigramam</option>
             <option value="digimitram">Digimitram</option>
-            <option value="digigramam">Digigramam</option>
           </select>
         </div>
 

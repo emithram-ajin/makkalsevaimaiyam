@@ -328,7 +328,7 @@ const ViewUser = () => {
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `digigramam-franchise-Agreement.pdf`;
+      link.download = `digimitram-franchise-Agreement.pdf`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -859,7 +859,7 @@ const ViewUser = () => {
                 <div className="">
                   {/* Title */}
                   <h2 className="text-center text-lg sm:text-xl lg:text-2xl font-semibold text-gray-800">
-                    Digigramam User Edit
+                    DigiMitram User Edit
                   </h2>
                   <p className="text-center text-xs sm:text-sm text-gray-500 mb-4 sm:mb-6 px-2">
                     Please fill in all the required information to complete user  edit

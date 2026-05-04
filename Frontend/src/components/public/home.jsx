@@ -4,7 +4,7 @@ import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import ReCAPTCHA from "react-google-recaptcha";
-import Whydigigramam from "./whyemitram";
+import Whydigimitram from "./whyemitram";
 import Servicesection from "./Servicesection";
 import { useTranslation } from "react-i18next";
 import Languageselecor from "./languageselector";
@@ -550,7 +550,7 @@ function Home() {
           </SwiperSlide>
         </Swiper>
       </div>
-      <Whydigigramam />
+      <Whydigimitram />
       <Servicesection />
     </>
   );

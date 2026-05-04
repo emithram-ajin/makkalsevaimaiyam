@@ -15,7 +15,7 @@ function About() {
 
   const tabData = {
     vision: {
-      title: "Key Features of Our Digigramam CSP Vision:",
+      title: "Key Features of Our DigiMitram CSP Vision:",
       points: [
         "Focus on Continuous Improvement and Adaptation",
         "Maintain Transparency and Integrity in All Operations",
@@ -26,7 +26,7 @@ function About() {
       ],
     },
     mission: {
-      title: "Our Mission at Digigramam CSP:",
+      title: "Our Mission at DigiMitram CSP:",
       points: [
         "To create a seamless and inclusive digital ecosystem",
         "Bridge the gap between citizens and essential services",
@@ -36,7 +36,7 @@ function About() {
       ],
     },
     values: {
-      title: "Core Values That Drive Digigramam CSP:",
+      title: "Core Values That Drive DigiMitram CSP:",
       points: [
         "Integrity – Honesty and transparency in everything we do",
         "Inclusivity – Serve all communities regardless of location",
@@ -130,7 +130,7 @@ function About() {
             <h2 className="text-white text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl font-semibold leading-tight">
               <>
                 <span className="block">
-                  {banner?.heading || "Digigramam Janasevana Kendram"}
+                  {banner?.heading || "DigiMitram Janasevana Kendram"}
                 </span>
                 <span className="block">
                   {banner?.subheading || ""}
@@ -321,7 +321,7 @@ function About() {
               </h2>
               <div className="w-12 h-0.5 sm:h-1 bg-[#00735D] mb-4 sm:mb-6"></div>
               <p className="text-[#006A72] text-xs sm:text-sm mb-6 max-w-lg">
-                Partnering with Digigramam CSP connects you to a reliable network
+                Partnering with Digimitram CSP connects you to a reliable network
                 built on years of experience, a strong presence across Kerala,
                 and a passion for empowering entrepreneurs.
               </p>

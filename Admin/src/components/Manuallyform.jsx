@@ -606,9 +606,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
             onChange={handleChange}
             options={[
               { value: "", label: "Select an option" },
-              { value: "digigramam", label: "Digigramam" },
               { value: "digimitram", label: "Digimitram" },
-              { value: "digigramam", label: "Digigramam" },
             ]}
           />
         </div>

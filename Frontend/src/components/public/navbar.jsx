@@ -166,12 +166,12 @@ export default function Navbar() {
           {/* Logo */}
           <a href="/" className="flex items-center gap-2 flex-shrink-0">
             <img
-              src={images?.toplogo?.image || "/digigramamtlogo.webp"}
+              src={"/digimithramlogo.png"}
               onError={(e) => {
                 e.target.onerror = null;
-                e.target.src = "/digigramamtlogo.webp";
+                e.target.src = "/digimithramlogo.png";
               }}
-              alt="Digigramam Janasevana Kendram Logo"
+              alt="Digimithram Janasevana Kendram Logo"
               className="h-6 sm:h-8 md:h-10 lg:h-12 w-auto object-contain"
             />
           </a>

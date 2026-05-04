@@ -50,7 +50,35 @@ const Formpage = () => {
   };
 
   const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
+    let { name, value, type, checked } = e.target;
+
+    if (name === "phone") {
+      // allow numbers only
+      value = value.replace(/\D/g, "");
+
+      // first number must be 6-9
+      if (value.length > 0 && !/^[6-9]/.test(value)) {
+        toast.error("Phone number must start with 6, 7, 8 or 9");
+        return;
+      }
+
+      // max 10 digits only
+      if (value.length > 10) {
+        toast.error("Only 10 digits allowed");
+        return;
+      }
+    }
+
+    if (name === "name") {
+      // allow only letters and spaces
+      value = value.replace(/[^a-zA-Z\s]/g, "");
+    }
+
+    if (name === "district") {
+      // allow only letters and spaces
+      value = value.replace(/[^a-zA-Z\s]/g, "");
+    }
+
     setFormData((prev) => ({
       ...prev,
       [name]: type === "checkbox" ? checked : value,
@@ -58,72 +86,98 @@ const Formpage = () => {
   };
 
   const isFormValid = () => {
+    const phoneRegex = /^[6-9]\d{9}$/;
+
     return (
-      formData.name &&
-      formData.email &&
-      formData.phone &&
-      formData.district &&
+      formData.name.trim() &&
+      formData.email.trim() &&
+      phoneRegex.test(formData.phone) &&
+      formData.district.trim() &&
       formData.agree
     );
   };
 
-   const handleSubmit = async (e) => {
-     e.preventDefault();
- 
-     if (!isFormValid()) {
-       toast.error("Please fill all fields and accept the terms and conditions");
-       return;
-     }
- 
-     if (!showRecaptcha) {
-       setShowRecaptcha(true);
-       return;
-     }
- 
-     if (!formData.recaptchaToken) {
-       toast.error("Please complete the reCAPTCHA verification");
-       return;
-     }
- 
-     try {
-       const response = await fetch(`${API_URL}/api/auth/register`, {
-         method: "POST",
-         headers: { "Content-Type": "application/json" },
-         body: JSON.stringify({
-           name: formData.name,
-           location: {
-             state: "Kerala",
-             district: formData.district,
-             place: "Place",
-           },
-           mobile: formData.phone,
-           email: formData.email,
-           source: "Others",
-         }),
-       });
- 
-       const result = await response.json();
- 
-       if (response.ok) {
-         toast.success(result.message || "Registered successfully!");
-         // reset form and hide captcha
-         setFormData({
-           name: "",
-           email: "",
-           phone: "",
-           district: "",
-           agree: false,
-           recaptchaToken: null,
-         });
-         setShowRecaptcha(false);
-       } else {
-         toast.error(result.message || "Registration failed");
-       }
-     } catch (error) {
- 
-       toast.error(error.response?.data?.message || error.message);
-     }
-   };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!formData.name.trim()) {
+      toast.error("Please enter your name");
+      return;
+    }
+
+    if (!/^[A-Za-z\s]+$/.test(formData.name.trim())) {
+      toast.error("Name should contain only letters and spaces");
+      return;
+    }
+
+    if (!/^\S+@\S+\.\S+$/.test(formData.email)) {
+      toast.error("Enter a valid email address");
+      return;
+    }
+
+    if (!/^[6-9]\d{9}$/.test(formData.phone)) {
+      toast.error("Enter a valid 10-digit phone number");
+      return;
+    }
+
+    if (!formData.district.trim()) {
+      toast.error("Please enter your district");
+      return;
+    }
+
+    if (!formData.agree) {
+      toast.error("Please accept Terms and Conditions");
+      return;
+    }
+    if (!showRecaptcha) {
+      setShowRecaptcha(true);
+      return;
+    }
+
+    if (!formData.recaptchaToken) {
+      toast.error("Please complete the reCAPTCHA verification");
+      return;
+    }
+
+    try {
+      const response = await fetch(`${API_URL}/api/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          location: {
+            state: "Kerala",
+            district: formData.district,
+            place: "Place",
+          },
+          mobile: formData.phone,
+          email: formData.email,
+          source: "Others",
+        }),
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        toast.success(result.message || "Registered successfully!");
+        // reset form and hide captcha
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          district: "",
+          agree: false,
+          recaptchaToken: null,
+        });
+        setShowRecaptcha(false);
+      } else {
+        toast.error(result.message || "Registration failed");
+      }
+    } catch (error) {
+
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
 
   return (
     <>
@@ -137,7 +191,7 @@ const Formpage = () => {
                 . Registration Form .
               </h3>
             </div>
-            <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4 md:space-y-5 text-xs sm:text-sm">
+            <form onSubmit={handleSubmit} noValidate className="space-y-3 sm:space-y-4 md:space-y-5 text-xs sm:text-sm">
               <div>
                 <input
                   type="text"
@@ -146,7 +200,7 @@ const Formpage = () => {
                   onChange={handleChange}
                   placeholder="Name"
                   className="w-full placeholder-black border-b border-teal-400 focus:outline-none focus:border-blue-500 pb-1 px-2 text-sm sm:text-xs lg:text-xs"
-                  required
+
                 />
               </div>
               <div>
@@ -157,7 +211,7 @@ const Formpage = () => {
                   onChange={handleChange}
                   placeholder="Email address"
                   className="w-full placeholder-black border-b border-teal-400 focus:outline-none focus:border-blue-500 pb-1 px-2 text-sm sm:text-xs lg:text-xs"
-                  required
+
                 />
               </div>
               <div>
@@ -167,8 +221,8 @@ const Formpage = () => {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="Phone"
+                  maxLength={10}
                   className="w-full placeholder-black border-b border-teal-400 focus:outline-none focus:border-blue-500 pb-1 px-2 text-sm sm:text-xs lg:text-xs"
-                  required
                 />
               </div>
               <div>
@@ -179,7 +233,7 @@ const Formpage = () => {
                   onChange={handleChange}
                   placeholder="District"
                   className="w-full placeholder-black border-b border-teal-400 focus:outline-none focus:border-blue-500 pb-1 px-2 text-sm sm:text-xs lg:text-xs"
-                  required
+
                 />
               </div>
 
@@ -191,7 +245,7 @@ const Formpage = () => {
                     checked={formData.agree}
                     onChange={handleChange}
                     className="w-4 h-4 flex-shrink-0"
-                    required
+
                   />
                   <p className="text-[10px] sm:text-[8px] md:text-[10px] text-gray-500">
                     I accept the Terms and Conditions and Privacy Policy.

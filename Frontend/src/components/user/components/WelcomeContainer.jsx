@@ -59,7 +59,7 @@ const WelcomeContainer = () => {
     const latestNotif = notifications.length > 0 ? notifications[notifications.length - 1] : null;
 
     return (
-        <div className="px-15 pt-5 max-[1250px]:px-10 max-[1100px]:px-7 select-none">
+        <div className="px-15 pt-5 max-[1200px]:px-13 max-[1000px]:px-10 select-none">
             {loading ? (
                 <Loading1 />
             ) : (

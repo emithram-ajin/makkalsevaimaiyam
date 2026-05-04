@@ -1,17 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@100..800&family=Noto+Sans+Malayalam:wght@100..900&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Varela+Round&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Anek+Malayalam:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-
-@theme {
+:root {
+  --brand-primary: 91, 124, 250;
+  --brand-primary-hover: 75, 105, 220;
+  --text-main: #1A1A1A;
+  --text-muted: #666666;
   --font-poppins: 'Poppins', sans-serif;
   --font-anek: 'Anek Malayalam', sans-serif;
 }
 
-:root {
+body {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  color: var(--text-main);
+  background-color: #ffffff;
+}
+
+@theme {
   --font-poppins: 'Poppins', sans-serif;
-  --brand-primary: 25 166 132;
-  --brand-primary-hover: 36 135 112;
+  --font-anek: 'Anek Malayalam', sans-serif;
 }
 
 .hide-scrollbar::-webkit-scrollbar {

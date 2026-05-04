@@ -3,10 +3,11 @@ import Breadcrumbs from "./Breadcrumbs";
 import ReCAPTCHA from "react-google-recaptcha";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-const API_URL = import.meta.env.VITE_API
+import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
 
+const API_URL = import.meta.env.VITE_API;
 
-function Contact() {
+function Contact({ isSection = false }) {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -45,27 +46,14 @@ function Contact() {
 
   const validateForm = () => {
     const newErrors = {};
-
-    if (!formData.name.trim()) {
-      newErrors.name = "Full name is required";
-    } else if (formData.name.trim().length < 2) {
-      newErrors.name = "Name must be at least 2 characters long";
-    }
-
-    if (
-      formData.phone.trim() &&
-      !/^\+?[\d\s\-\(\)]{10,15}$/.test(formData.phone.trim())
-    ) {
+    if (!formData.name.trim()) newErrors.name = "Full name is required";
+    if (formData.phone.trim() && !/^\+?[\d\s\-\(\)]{10,15}$/.test(formData.phone.trim())) {
       newErrors.phone = "Please enter a valid phone number";
     }
-
-    if (!formData.message.trim()) {
-      newErrors.message = "Message is required";
-    }
+    if (!formData.message.trim()) newErrors.message = "Message is required";
     return newErrors;
   };
 
-  // Recheck form validity whenever fields or captcha change
   useEffect(() => {
     const validationErrors = validateForm();
     const noErrors = Object.keys(validationErrors).length === 0;
@@ -74,27 +62,22 @@ function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     const validationErrors = validateForm();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       toast.error("Please fix the errors before submitting.");
       return;
     }
-
     if (!formData.recaptchaToken) {
       toast.error("Please complete the reCAPTCHA.");
       return;
     }
 
     setIsSubmitting(true);
-
     try {
       const response = await fetch(`${API_URL}/api/auth/register`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: formData.name.trim(),
           mobile: formData.phone.trim(),
@@ -105,316 +88,146 @@ function Contact() {
       });
 
       const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.message || "Registration failed");
-      }
+      if (!response.ok) throw new Error(result.message || "Registration failed");
 
       toast.success(result.message || "Registered successfully!");
-
-      // Reset form & recaptcha
-      setFormData({
-        name: "",
-        phone: "",
-        message: "",
-        recaptchaToken: null,
-      });
-
-      if (recaptchaRef.current) {
-        recaptchaRef.current.reset();
-      }
-
+      setFormData({ name: "", phone: "", message: "", recaptchaToken: null });
+      if (recaptchaRef.current) recaptchaRef.current.reset();
       setErrors({});
     } catch (error) {
       toast.error(error.message || "Network error or server unavailable");
-      console.error("Error:", error);
     } finally {
       setIsSubmitting(false);
     }
   };
 
-
   return (
-    <>
+    <div id="contact-section" className="bg-white min-h-screen">
       <ToastContainer position="top-right" autoClose={3000} />
-      <div className=" py-3 md:pl-14 pl-5">
-        <Breadcrumbs />
-      </div>
-      <div
-        className="min-h-screen bg-white px-4 py-10 md:px-10 md:py-16"
-        style={{
-          borderImage: "linear-gradient(to right, #44A1A0, #3687A2) 1",
-          borderTopStyle: "solid",
-        }}
-      >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 max-w-7xl mx-auto">
-          {/* Contact Form Section */}
-          <div className="w-full">
-            <h2 className="text-lg md:text-xl font-semibold border-l-4 border-teal-500 bg-teal-100 px-4 py-2 mb-4 md:mb-6 text-teal-700">
-              Contact Us
-            </h2>
+      
+      {!isSection && (
+        <div className="py-4 px-4 md:px-12 border-b border-gray-100">
+          <Breadcrumbs />
+        </div>
+      )}
 
-            <div className="space-y-4 md:space-y-6">
-              {/* Name */}
+      <section className="bg-gradient-to-br from-[#4F46E5] to-[#2E21A1] py-16 px-4 md:px-12 relative overflow-hidden">
+        {/* Background blobs for depth */}
+        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-white/5 rounded-full blur-3xl -mr-48 -mt-48"></div>
+        <div className="absolute bottom-0 left-0 w-[250px] h-[250px] bg-blue-400/10 rounded-full blur-3xl -ml-24 -mb-24"></div>
+
+        <div className="max-w-7xl mx-auto text-center mb-12 relative z-10">
+          <h1 className="text-3xl md:text-5xl font-black text-white mb-4">Get In Touch</h1>
+          <p className="text-blue-100 text-base md:text-lg max-w-2xl mx-auto font-medium opacity-90">
+            Have questions? We're here to help. Reach out to us and we'll respond as soon as possible.
+          </p>
+        </div>
+
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_0.8fr] gap-12 items-start relative z-10">
+          {/* Left Side: Contact Info */}
+          <div className="text-left space-y-10 lg:pr-12">
+            <h2 className="text-xl md:text-2xl font-bold text-white mb-6">Contact Information</h2>
+            
+            <div className="space-y-6">
+              {[
+                { icon: Phone, title: "Phone", content: ["+91 95392 71222", "+91 96452 70444"] },
+                { icon: Mail, title: "Email", content: ["digimitram@gmail.com"] },
+                { icon: MapPin, title: "Address", content: ["DD Vyapar Bhavan, KP Vallon Rd", "Kadavanthra, Kochi, Ernakulam", "Pincode: 682020"] },
+                { icon: Clock, title: "Business Hours", content: ["Mon - Sat: 9:00 AM - 6:00 PM", "Sunday: Closed"] }
+              ].map((item, idx) => (
+                <div key={idx} className="flex items-start gap-5 group">
+                  <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center flex-shrink-0 group-hover:bg-white/20 transition-all border border-white/5">
+                    <item.icon className="text-white w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="text-blue-100 font-bold text-sm mb-1 opacity-70">{item.title}</h3>
+                    {item.content.map((line, i) => (
+                      <p key={i} className="text-white font-bold text-sm md:text-base leading-relaxed">{line}</p>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/10 flex items-start gap-4 max-w-md">
+              <div className="w-2.5 h-2.5 bg-green-400 rounded-full mt-1.5 animate-pulse shadow-[0_0_15px_rgba(74,222,128,0.5)]"></div>
               <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium text-gray-700 mb-2"
-                >
-                  Full Name *
-                </label>
+                <h4 className="text-white font-bold text-base mb-0.5">We respond within 24 hours</h4>
+                <p className="text-blue-100/70 text-xs font-medium leading-relaxed">
+                  Our dedicated support team is committed to providing quick and helpful responses to all inquiries.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Side: Form */}
+          <div className="bg-white p-8 rounded-[2rem] shadow-2xl relative">
+            <h3 className="text-xl font-bold text-gray-900 mb-6">Send us a Message</h3>
+            
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1.5 px-1">Your Name</label>
                 <input
                   type="text"
-                  id="name"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 ${errors.name ? "border-red-500" : "border-gray-300"
-                    }`}
-                  placeholder="Enter your full name"
+                  placeholder="Name"
+                  className="w-full px-5 py-3 bg-[#F5F8FF] border-none rounded-xl focus:ring-2 focus:ring-blue-500 font-medium text-gray-900 placeholder:text-gray-400 transition-all text-sm"
                 />
-                {errors.name && (
-                  <p className="mt-1 text-sm text-red-600">{errors.name}</p>
-                )}
               </div>
 
-              {/* Phone */}
               <div>
-                <label
-                  htmlFor="phone"
-                  className="block text-sm font-medium text-gray-700 mb-2"
-                >
-                  Phone Number
-                </label>
+                <label className="block text-xs font-bold text-gray-700 mb-1.5 px-1">Phone Number</label>
                 <input
                   type="tel"
-                  id="phone"
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 ${errors.phone ? "border-red-500" : "border-gray-300"
-                    }`}
-                  placeholder="Enter your phone number"
+                  placeholder="Phone"
+                  className="w-full px-5 py-3 bg-[#F5F8FF] border-none rounded-xl focus:ring-2 focus:ring-blue-500 font-medium text-gray-900 placeholder:text-gray-400 transition-all text-sm"
                 />
-                {errors.phone && (
-                  <p className="mt-1 text-sm text-red-600">{errors.phone}</p>
-                )}
               </div>
 
-              {/* Message */}
               <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium text-gray-700 mb-2"
-                >
-                  Message *
-                </label>
+                <label className="block text-xs font-bold text-gray-700 mb-1.5 px-1">Message</label>
                 <textarea
-                  id="message"
                   name="message"
-                  rows="5"
+                  rows="3"
                   value={formData.message}
                   onChange={handleChange}
-                  className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 resize-vertical ${errors.message ? "border-red-500" : "border-gray-300"
-                    }`}
-                  placeholder="Enter your message"
+                  placeholder="How can we help you?"
+                  className="w-full px-5 py-3 bg-[#F5F8FF] border-none rounded-xl focus:ring-2 focus:ring-blue-500 font-medium text-gray-900 placeholder:text-gray-400 transition-all resize-none text-sm"
                 ></textarea>
-                {errors.message && (
-                  <p className="mt-1 text-sm text-red-600">{errors.message}</p>
-                )}
               </div>
 
-              {/* reCAPTCHA + Submit */}
-              <div className="flex flex-col md:flex-row md:items-center mt-4">
-                <div
-                  className="flex-shrink-0"
-                  style={{
-                    transform: "scale(0.70)",
-                    transformOrigin: "left center",
-                  }}
-                >
+              <div className="flex justify-center py-2">
+                <div className="transform scale-90 md:scale-100 origin-center">
                   <ReCAPTCHA
                     sitekey={siteKey}
                     onChange={handleRecaptchaChange}
                     ref={recaptchaRef}
                   />
                 </div>
-
-                <div className="w-full md:w-auto">
-                  <button
-                    type="button"
-                    onClick={handleSubmit}
-
-                    className={`w-full md:w-auto px-6 py-3 font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 transition-colors cursor-pointer ${!isFormValid || isSubmitting
-                      ? "bg-gray-400 text-gray-700 cursor-not-allowed"
-                      : "bg-teal-600 text-white hover:bg-teal-700"
-                      }`}
-                  >
-                    {isSubmitting ? "Sending..." : "Send Message"}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Contact Information Section */}
-          <div className="w-full">
-            <h2 className="text-lg md:text-xl font-semibold border-l-4 border-teal-500 bg-teal-100 px-4 py-2 mb-4 md:mb-6 text-teal-700">
-              Registered Office
-            </h2>
-
-            {/* Address */}
-            <div className="space-y-4 md:space-y-6">
-              <div className="flex items-start space-x-3">
-                <div className="w-8 h-8 bg-teal-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                  <svg
-                    className="w-4 h-4 text-white"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                    />
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">Address</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    DD Vyapar Bhavan
-                    <br />
-                    KP Vallon Rd, Kadavanthra, Kochi, Ernakulam
-                    <br />
-                    Pincode: 682020
-                  </p>
-                </div>
               </div>
 
-              {/* Phone */}
-              <div className="flex items-start space-x-3">
-                <div className="w-8 h-8 bg-teal-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                  <svg
-                    className="w-4 h-4 text-white"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">Phone</h3>
-                  <p className="text-gray-600 text-sm">
-                    <a
-                      href="tel:+919539271222"
-                      className="hover:text-teal-600 transition-colors "
-                    >
-                       95392 71222
-                    </a>
-                    <br />
-                    <a
-                      href="tel:+919645270444"
-                      className="hover:text-teal-600 transition-colors"
-                    >
-                      96452 70444
-                    </a>
-                  </p>
-                </div>
-              </div>
-
-              {/* Email */}
-              <div className="flex items-start space-x-3">
-                <div className="w-8 h-8 bg-teal-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                  <svg
-                    className="w-4 h-4 text-white"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
-                  <p className="text-gray-600 text-sm">
-                    <a
-                      href="mailto:mail@estaenterprises.com"
-                      className="hover:text-teal-600 transition-colors"
-                    >
-                      mail@estaenterprises.com
-                    </a>
-                  </p>
-                </div>
-              </div>
-
-              {/* Business Hours */}
-              {/* <div className="flex items-start space-x-3">
-                <div className="w-8 h-8 bg-teal-600 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                  <svg
-                    className="w-4 h-4 text-white"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">
-                    Business Hours
-                  </h3>
-                  <p className="text-gray-600 text-sm">
-                    Monday - Friday: 9:00 AM - 6:00 PM
-                    <br />
-                    Saturday: 9:00 AM - 4:00 PM
-                    <br />
-                    Sunday: Closed
-                  </p>
-                </div>
-              </div> */}
-            </div>
+              <button
+                type="submit"
+                disabled={!isFormValid || isSubmitting}
+                className={`w-full py-5 rounded-2xl font-black text-lg text-white shadow-xl transition-all flex items-center justify-center gap-3 cursor-pointer ${
+                  !isFormValid || isSubmitting
+                    ? "bg-gray-300 shadow-none cursor-not-allowed"
+                    : "bg-gradient-to-r from-[#5B7CFA] to-[#2E21A1] hover:scale-[1.02] active:scale-[0.98] shadow-blue-200"
+                }`}
+              >
+                {isSubmitting ? "Sending..." : "Send Message"}
+                {!isSubmitting && <Send className="w-5 h-5" />}
+              </button>
+            </form>
           </div>
         </div>
-
-        {/* Map */}
-        <div className="mt-6 md:mt-8 flex justify-center">
-          <div className="relative w-full max-w-4xl aspect-[16/9] rounded-lg overflow-hidden">
-            <iframe
-              title="ESTA Enterprises Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.1310634465283!2d76.30848951432713!3d9.966178576430248!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b080db88f0b26e3%3A0xd30147090ff3e114!2sESTA%20ENTERPRISES%20PVT%20LTD%20%7C%20eMitram!5e0!3m2!1sen!2sin!4v1625387691457!5m2!1sen!2sin"
-              className="absolute top-0 left-0 w-full h-full border-0"
-              allowFullScreen=""
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </div>
-        </div>
-      </div>
-    </>
+      </section>
+    </div>
   );
 }
 

@@ -13,7 +13,7 @@ const userSchema = new mongoose.Schema({
     pin: { type: String }
 
   },
-  mobile: { type: String, unique: true, trim: true, require: true },
+  mobile: { type: String, unique: true, trim: true, required: true },
   email: String,
   source: String,
   profile_pic: {

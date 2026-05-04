@@ -1,14 +1,13 @@
 import React, { useState, useEffect, Fragment } from "react";
-import { useNavigate } from "react-router-dom";
 import { ArrowLeft, ChevronDown } from "lucide-react";
 import api from "../../user/api/axios";
 import { Listbox, ListboxButton, ListboxOption, ListboxOptions, Transition } from "@headlessui/react";
 import { indiaStates } from "../utils/indiaStates";
 import { toast } from "react-toastify";
 import ImageCropper from "./ImageCropper";
+import { sanitizeIdForType, validateIdForType } from "../../../../src/utils/id";
 
 const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, activeMode = false }) => {
-  const navigate = useNavigate();
   const [staff, setStaff] = useState([]);
   const [selectedBDO, setSelectedBDO] = useState(null);
   const [selectedState, setSelectedState] = useState("");
@@ -46,6 +45,9 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
     address1: "",
     address2: ""
   });
+  const [proofError, setProofError] = useState("");
+  const [pinError, setPinError] = useState("");
+  const [expiryError, setExpiryError] = useState("");
 
   const formatDate = (isoDate) => {
     return isoDate ? isoDate.split("T")[0] : "";
@@ -101,6 +103,47 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
       return;
     }
 
+    // Special handling for proof_type/proof_data validation
+    if (name === "proof_type") {
+      // Clear previous proof data and errors when type changes
+      setFormData((prev) => ({ ...prev, proof_type: value, proof_data: "" }));
+      setProofError("");
+      return;
+    }
+
+    if (name === "proof_data") {
+      const type = formData.proof_type;
+      const sanitized = sanitizeIdForType(type, value);
+      const check = validateIdForType(type, sanitized);
+      setProofError(check.ok ? "" : check.message || "");
+      setFormData((prev) => ({ ...prev, proof_data: sanitized }));
+      return;
+    }
+
+    // Expiry date: clear error when set
+    if (name === "expiryDate") {
+      if (value) setExpiryError("");
+      setFormData((prev) => ({ ...prev, expiryDate: value }));
+      return;
+    }
+
+    // PIN code: digits only, max 6
+    if (name === "pinCode") {
+      let digits = String(value).replace(/\D/g, "").slice(0, 6);
+      setFormData((prev) => ({ ...prev, pinCode: digits }));
+      if (digits && digits.length !== 6) setPinError("PIN must be exactly 6 digits");
+      else setPinError("");
+      return;
+    }
+
+      // Enforce mobile input: digits only, max 10
+      if (name === "mobile" || name === "secondaryMobile") {
+        let digits = value.replace(/\D/g, "");
+        if (digits.length > 10) digits = digits.slice(0, 10);
+        setFormData((prev) => ({ ...prev, [name]: digits }));
+        return;
+      }
+
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -120,6 +163,14 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+
+    // Expiry date required
+    if (!formData.expiryDate) {
+      toast.error("Expiry Date is required");
+      setExpiryError("Expiry Date is required");
+      setLoading(false);
+      return;
+    }
 
     const data = new FormData();
     data.append("name", formData.fullName);
@@ -160,6 +211,28 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
     }
 
     try {
+      // Validate proof on submit (if provided)
+      if (formData.proof_type) {
+        if (!formData.proof_data) {
+          toast.error("Please enter proof number for selected proof type");
+          setLoading(false);
+          return;
+        }
+        if (proofError) {
+          toast.error(proofError);
+          setLoading(false);
+          return;
+        }
+      }
+      // Validate PIN for India
+      if (formData.region === "india") {
+        if (!formData.pinCode || formData.pinCode.length !== 6) {
+          toast.error("Please enter a valid 6-digit PIN code");
+          setLoading(false);
+          return;
+        }
+      }
+
       await api.post("/user/new-user", data, {
         headers: { "Content-Type": "multipart/form-data" },
       });
@@ -210,6 +283,13 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
   const handleEdit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    // Expiry date required
+    if (!formData.expiryDate) {
+      toast.error("Expiry Date is required");
+      setExpiryError("Expiry Date is required");
+      setLoading(false);
+      return;
+    }
     const data = new FormData();
     data.append("name", formData.fullName);
     data.append("mobile", formData.mobile);
@@ -286,7 +366,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
         {/* Mobile */}
         <div className="w-full">
           <label className="block text-sm font-medium text-gray-700 mb-1">Mobile Number*</label>
-          <input type="tel" name="mobile" value={formData.mobile} onChange={handleChange} placeholder="Enter your mobile number" className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500" />
+          <input type="tel" name="mobile" value={formData.mobile} onChange={handleChange} placeholder="Enter your mobile number" inputMode="numeric" pattern="\d*" maxLength={10} className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500" />
         </div>
 
         {/* Email */}
@@ -327,8 +407,9 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
               </select>
             </div>
             <div className="w-full">
-              <label className="block text-sm font-medium text-gray-700 mb-1">PIN Code*</label>
-              <input type="number" name="pinCode" value={formData.pinCode} onChange={handleChange} placeholder="PIN" className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500" />
+                <label className="block text-sm font-medium text-gray-700 mb-1">PIN Code*</label>
+                <input type="text" inputMode="numeric" pattern="\d*" maxLength={6} name="pinCode" value={formData.pinCode} onChange={handleChange} placeholder="PIN" className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500" />
+                {pinError && <p className="text-xs text-red-500 mt-1">{pinError}</p>}
             </div>
           </>
         )}
@@ -355,6 +436,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
         <div className="w-full">
           <label className="block text-sm font-medium text-gray-700 mb-1">Expiry Date*</label>
           <input type="date" name="expiryDate" value={formData.expiryDate} onChange={handleChange} className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500" />
+          {expiryError && <p className="text-xs text-red-500 mt-1">{expiryError}</p>}
         </div>
 
         <div className="w-full">
@@ -399,7 +481,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
 
         <div className="w-full">
           <label className="block text-sm font-medium text-gray-700 mb-1">Secondary Mobile (Optional)</label>
-          <input type="tel" name="secondaryMobile" value={formData.secondaryMobile} onChange={handleChange} placeholder="Secondary mobile number" className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500" />
+            <input type="tel" name="secondaryMobile" value={formData.secondaryMobile} onChange={handleChange} placeholder="Secondary mobile number" inputMode="numeric" pattern="\d*" maxLength={10} className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500" />
         </div>
 
         <div className="w-full">

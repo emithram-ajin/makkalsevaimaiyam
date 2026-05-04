@@ -6,6 +6,7 @@ import api from "../api/axios";
 import { toast } from "react-toastify";
 import { indiaStates } from "../utils/indiaStates";
 import ImageCropper from "./ImageCropper";
+import { sanitizeIdForType, validateIdForType } from "../utils/id";
 import { Listbox, ListboxButton, ListboxOption, ListboxOptions, Transition } from "@headlessui/react";
 import DatePicker from "react-datepicker";
 import CustomCalendar from "./CustomCalendar"; 
@@ -105,6 +106,9 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
   });
   const [resolving, setResolving] = useState(false);
   const [resolvedCoords, setResolvedCoords] = useState(null);
+  const [proofError, setProofError] = useState("");
+  const [pinError, setPinError] = useState("");
+  const [expiryError, setExpiryError] = useState("");
   const formatDate = (isoDate) => {
     return isoDate ? isoDate.split("T")[0] : "";
   };
@@ -159,6 +163,47 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
       return;
     }
 
+    // Expiry date: clear error when set (DatePicker/CustomCalendar uses onChange)
+    if (name === "expiryDate") {
+      if (value) setExpiryError("");
+      setFormData((prev) => ({ ...prev, expiryDate: value }));
+      return;
+    }
+
+
+    // Special handling: profile_pic handled above
+
+    // Proof type change
+    if (name === "proof_type") {
+      setFormData((prev) => ({ ...prev, proof_type: value, proof_data: "" }));
+      setProofError("");
+      return;
+    }
+
+    if (name === "proof_data") {
+      const sanitized = sanitizeIdForType(formData.proof_type, value);
+      const check = validateIdForType(formData.proof_type, sanitized);
+      setProofError(check.ok ? "" : check.message || "");
+      setFormData((prev) => ({ ...prev, proof_data: sanitized }));
+      return;
+    }
+
+    // Enforce digits-only, max 10 for phone fields
+    if (name === "mobile" || name === "secondaryMobile") {
+      let digits = value.replace(/\D/g, "");
+      if (digits.length > 10) digits = digits.slice(0, 10);
+      setFormData((prev) => ({ ...prev, [name]: digits }));
+      return;
+    }
+
+    // PIN code: digits only, max 6
+    if (name === "pinCode") {
+      let digits = String(value).replace(/\D/g, "").slice(0, 6);
+      setFormData((prev) => ({ ...prev, pinCode: digits }));
+      if (digits && digits.length !== 6) setPinError("PIN must be exactly 6 digits");
+      else setPinError("");
+      return;
+    }
 
     // Normal input handling
     setFormData((prev) => ({
@@ -263,6 +308,22 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
     }
 
     try {
+      // Expiry date required
+      if (!formData.expiryDate) {
+        toast.error("Expiry Date is required");
+        setExpiryError("Expiry Date is required");
+        setLoading(false);
+        return;
+      }
+      // Validate PIN for India
+      if (formData.region === "india") {
+        if (!formData.pinCode || formData.pinCode.length !== 6) {
+          toast.error("Please enter a valid 6-digit PIN code");
+          setLoading(false);
+          return;
+        }
+      }
+
       const response = await api.post("/user/new-user", data, {
         headers: { "Content-Type": "multipart/form-data" },
       });
@@ -448,6 +509,9 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
             value={formData.mobile}
             onChange={handleChange}
             placeholder="Enter your mobile number"
+            inputMode="numeric"
+            pattern="\d*"
+            maxLength={10}
             className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
           />
         </div>
@@ -522,13 +586,17 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
             <div className="w-full">
               <label className="block text-sm font-medium text-gray-700 mb-1">PIN Code*</label>
               <input
-                type="number"
+                type="text"
+                inputMode="numeric"
+                pattern="\d*"
+                maxLength={6}
                 name="pinCode"
                 value={formData.pinCode}
                 onChange={handleChange}
                 placeholder="PIN"
                 className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
               />
+              {pinError && <p className="text-xs text-red-500 mt-1">{pinError}</p>}
             </div>
           </>
         )}
@@ -540,11 +608,14 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
             <div className="w-full">
               <label className="block text-sm font-medium text-gray-700 mb-1">Country*</label>
               <input
-                type="text"
-                name="address1"
-                value={formData.address1}
+                type="tel"
+                name="secondaryMobile"
+                value={formData.secondaryMobile}
                 onChange={handleChange}
-                placeholder="Enter Address Line 1"
+                placeholder="Secondary mobile number"
+                inputMode="numeric"
+                pattern="\d*"
+                maxLength={10}
                 className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
               />
             </div>
@@ -589,12 +660,13 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
               setFormData((prev) => ({
                 ...prev,
                 expiryDate: date,
-              }))
+              })) || setExpiryError("")
             }
             placeholder="Select expiry date"
             openDirection="down"
             className="w-full"
           />
+          {expiryError && <p className="text-xs text-red-500 mt-1">{expiryError}</p>}
         </div>
 
         {/* Package */}

@@ -20,6 +20,8 @@ const staffSchema = new mongoose.Schema({
     },
     cloudinaryIdProofUrl: String,
     cloudinaryIdProofPublicId: String,
+    id_type: String,
+    id_number: String,
     staffId: String,
     lastLogin: {
         type: Date,

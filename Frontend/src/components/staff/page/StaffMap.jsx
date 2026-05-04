@@ -17,11 +17,36 @@ const DefaultIcon = L.icon({
 L.Marker.prototype.options.icon = DefaultIcon;
 
 const createProfileIcon = (user) => {
-  const imageUrl = user.cloudinaryProfileUrl 
+  if (!user) {
+    return L.divIcon({
+      className: 'custom-profile-marker',
+      html: `
+        <div style="
+          width: 45px; 
+          height: 45px; 
+          border-radius: 50%; 
+          border: 3px solid #9CA3AF; 
+          overflow: hidden; 
+          background: white;
+          box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        ">
+          <img src="/images/fallbackprofile.jpg" style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+      `,
+      iconSize: [45, 45],
+      iconAnchor: [22, 45],
+      popupAnchor: [0, -45]
+    });
+  }
+
+  const imageUrl = user.cloudinaryProfileUrl
     ? user.cloudinaryProfileUrl.replace("/upload/", "/upload/w_100,h_100,c_thumb/")
     : "/images/fallbackprofile.jpg";
-    
-  const borderColor = user.status === 'active' 
+
+  const borderColor = user.status === 'active'
     ? '#22C55D' 
     : user.status === 'new' 
     ? '#EAB308' 
@@ -62,7 +87,8 @@ const StaffMap = () => {
       try {
         const response = await api.get("/user/get-map-data");
         if (response.data.success) {
-          setLocations(response.data.locations);
+          const nextLocations = Array.isArray(response.data.locations) ? response.data.locations.filter(Boolean) : [];
+          setLocations(nextLocations);
         }
       } catch (err) {
         toast.error(err.response?.data?.message || err.message);
@@ -72,7 +98,7 @@ const StaffMap = () => {
   }, []);
 
   const filteredLocations = useMemo(() => {
-    let result = locations;
+    let result = Array.isArray(locations) ? locations.filter(Boolean) : [];
     if (statusFilter !== "all") {
       result = result.filter(u => u.status === statusFilter);
     }
@@ -87,13 +113,19 @@ const StaffMap = () => {
         return nameMatch || mobileMatch || centreMatch || placeMatch || districtMatch;
       });
     }
-    return result;
+    return result.filter((u) => {
+      const lat = parseFloat(u?.location_link?.lat);
+      const lng = parseFloat(u?.location_link?.lng);
+      return Number.isFinite(lat) && Number.isFinite(lng);
+    });
   }, [locations, searchTerm, statusFilter]);
 
   const getMapCenter = () => {
     if (filteredLocations.length > 0 && searchTerm.trim()) {
       const u = filteredLocations[0];
-      return [parseFloat(u.location_link.lat), parseFloat(u.location_link.lng)];
+      const lat = parseFloat(u?.location_link?.lat);
+      const lng = parseFloat(u?.location_link?.lng);
+      if (Number.isFinite(lat) && Number.isFinite(lng)) return [lat, lng];
     }
     return [10.85, 76.27];
   };
@@ -169,24 +201,28 @@ const StaffMap = () => {
           </LayersControl>
 
           {filteredLocations.map((user, index) => (
-            <Marker key={user._id || index} position={[parseFloat(user.location_link.lat), parseFloat(user.location_link.lng)]} icon={createProfileIcon(user)}>
+            <Marker
+              key={user?._id || index}
+              position={[parseFloat(user?.location_link?.lat), parseFloat(user?.location_link?.lng)]}
+              icon={createProfileIcon(user)}
+            >
               <Popup className="custom-map-popup">
                 <div className="p-1 flex flex-col items-center text-center">
                   <div className="relative mb-3">
                     <img 
-                      src={user.cloudinaryProfileUrl ? user.cloudinaryProfileUrl.replace("/upload/", "/upload/w_100,h_100,c_thumb/") : "/images/fallbackprofile.jpg"} 
+                      src={user?.cloudinaryProfileUrl ? user.cloudinaryProfileUrl.replace("/upload/", "/upload/w_100,h_100,c_thumb/") : "/images/fallbackprofile.jpg"} 
                       className="w-14 h-14 rounded-full border-2 border-white shadow-lg object-cover" 
-                      alt={user.name} 
+                      alt={user?.name || "User"} 
                     />
-                    <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-white shadow-sm" style={{ background: user.status === 'active' ? '#22C55D' : user.status === 'new' ? '#EAB308' : '#9CA3AF' }}></div>
+                    <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-white shadow-sm" style={{ background: user?.status === 'active' ? '#22C55D' : user?.status === 'new' ? '#EAB308' : '#9CA3AF' }}></div>
                   </div>
-                  <strong className="text-[15px] text-gray-800 font-black tracking-tight block leading-tight">{user.name}</strong>
-                  <span className="text-[10px] text-gray-400 font-black uppercase tracking-widest mt-0.5">{user.centre_id}</span>
+                  <strong className="text-[15px] text-gray-800 font-black tracking-tight block leading-tight">{user?.name || "Unknown"}</strong>
+                  <span className="text-[10px] text-gray-400 font-black uppercase tracking-widest mt-0.5">{user?.centre_id || ""}</span>
                   
                   {/* MOBILE NUMBER HIDDEN FOR STAFF PRIVACY */}
                   
                   <div className="mt-3.5 px-4 py-1.5 bg-gray-50 rounded-full border border-gray-100 flex items-center gap-2">
-                     <span className="text-[9px] uppercase font-black text-gray-500 tracking-widest">{user.status}</span>
+                     <span className="text-[9px] uppercase font-black text-gray-500 tracking-widest">{user?.status || "unknown"}</span>
                   </div>
                 </div>
               </Popup>

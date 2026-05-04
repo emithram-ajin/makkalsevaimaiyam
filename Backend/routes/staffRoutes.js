@@ -16,6 +16,8 @@ import verifyStaffAdmin from "../middlewares/staffAuth.js";
 import  {generateStaffId}  from "../services/generateStaffId.js";
 import { upload as cloudinaryUpload } from "../middlewares/upload.js";
 import cloudinary from "../config/cloudinary.js";
+import { validatePhone } from "../utils/phone.js";
+import { validateId } from "../utils/id.js";
 
 const router = express.Router();
 // Set a 5MB limit for staff uploads
@@ -35,16 +37,16 @@ router.post(
     try {
       const {
         name,
-        mobile,
         email,
         password,
         remarks,
         designation,
-        official_phone,
         joining_date,
         salary,
         location, // optional
       } = req.body;
+      let mobile = req.body.mobile;
+      let official_phone = req.body.official_phone;
 
       // ✅ Required fields check (location not mandatory anymore)
       if (!name || !password || !mobile || !email) {
@@ -52,6 +54,21 @@ router.post(
           success: false,
           message: "Name, Mobile, Email, and Password are required",
         });
+      }
+
+      const mobileCheck = validatePhone(mobile, { region: "india", required: true });
+      if (!mobileCheck.ok) {
+        return res.status(400).json({ success: false, message: mobileCheck.message });
+      }
+      mobile = mobileCheck.value;
+
+      // Validate official phone if provided (optional)
+      if (official_phone) {
+        const officialCheck = validatePhone(official_phone, { region: "india", required: false });
+        if (!officialCheck.ok) {
+          return res.status(400).json({ success: false, message: officialCheck.message });
+        }
+        official_phone = officialCheck.value;
       }
 
       // ✅ Check for duplicates (mobile/email)
@@ -79,6 +96,17 @@ router.post(
         }
       }
       const staffId = await generateStaffId();
+
+      // ID proof validation (optional but if id_type provided, id_number required)
+      const id_type = req.body.id_type;
+      const id_number = req.body.id_number;
+      if (id_type) {
+        const idCheck = validateId(id_type, id_number, { required: true });
+        if (!idCheck.ok) {
+          return res.status(400).json({ success: false, message: idCheck.message });
+        }
+        // store normalized values into staff below
+      }
 
       // ✅ 1. Create User
       const user = new User({
@@ -110,6 +138,8 @@ router.post(
         user: user._id,
         designation,
         official_phone,
+        id_type: id_type || undefined,
+        id_number: id_type ? validateId(id_type, id_number, { required: true }).value : undefined,
         joining_date: joining_date || Date.now(),
         salary,
         cloudinaryIdProofUrl: req.files?.id_proof ? req.files.id_proof[0].path : undefined,
@@ -167,7 +197,7 @@ router.get("/getAll", verifyUser, async (req, res) => {
         role: user?.role,
         remarks: user?.remarks,
         created_at: user?.created_at,
-        profile_pic: user.cloudinaryProfileUrl || (user.profile_pic?.data
+        profile_pic: user?.cloudinaryProfileUrl || (user?.profile_pic?.data
           ? `data:${user.profile_pic.contentType};base64,${user.profile_pic.data.toString("base64")}`
           : null),
 
@@ -178,6 +208,8 @@ router.get("/getAll", verifyUser, async (req, res) => {
         salary: staff.salary,
         designation:staff.designation?._id || null,
         id_proof: staff.cloudinaryIdProofUrl || (staff.id_proof?.data ? staff.id_proof : null),
+        id_type: staff.id_type || null,
+        id_number: staff.id_number || null,
         staffid:staff.staffId || null
       };
     });
@@ -208,16 +240,16 @@ router.put(
       const userId = req.params.id;
       const {
         name,
-        mobile,
         email,
         password,
         remarks,
         designation,
-        official_phone,
         joining_date,
         salary,
         location, // optional
       } = req.body;
+      let mobile = req.body.mobile;
+      let official_phone = req.body.official_phone;
 
       // ✅ Check if user exists
       const user = await User.findById(userId);
@@ -244,7 +276,13 @@ router.put(
 
       // ✅ Update User fields
       if (name) user.name = name;
-      if (mobile) user.mobile = mobile;
+      if (mobile) {
+        const mobileCheck = validatePhone(mobile, { region: "india", required: true });
+        if (!mobileCheck.ok) {
+          return res.status(400).json({ success: false, message: mobileCheck.message });
+        }
+        user.mobile = mobileCheck.value;
+      }
       if (email) user.email = email;
       if (password) user.password = password; // hash if needed
       if (remarks) user.remarks = remarks;
@@ -278,7 +316,27 @@ router.put(
 
       // ✅ Update Staff fields
       if (designation) staff.designation = designation;
-      if (official_phone) staff.official_phone = official_phone;
+      // ID proof update: if either provided, require both and validate
+      const id_type = req.body.id_type;
+      const id_number = req.body.id_number;
+      if (id_type || id_number) {
+        if (!id_type || !id_number) {
+          return res.status(400).json({ success: false, message: "Both id_type and id_number are required when updating ID proof" });
+        }
+        const idCheck = validateId(id_type, id_number, { required: true });
+        if (!idCheck.ok) {
+          return res.status(400).json({ success: false, message: idCheck.message });
+        }
+        staff.id_type = id_type;
+        staff.id_number = idCheck.value;
+      }
+      if (official_phone) {
+        const officialCheck = validatePhone(official_phone, { region: "india", required: false });
+        if (!officialCheck.ok) {
+          return res.status(400).json({ success: false, message: officialCheck.message });
+        }
+        staff.official_phone = officialCheck.value;
+      }
       if (joining_date) staff.joining_date = joining_date;
       if (salary) staff.salary = salary;
 

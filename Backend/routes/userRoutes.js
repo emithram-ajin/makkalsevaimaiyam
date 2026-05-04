@@ -11,6 +11,7 @@ import { generateGccCentreId } from "../services/generateGccCentreId.js";
 import codes from "../services/stateDistrictCodes.json" with { type: "json" };
 import Papa from "papaparse";
 import verifyStaffAdmin from "../middlewares/staffAuth.js";
+import { validatePhone } from "../utils/phone.js";
 import Finance from '../models/financeReport.js'
 import fs from "fs";
 import path from "path";
@@ -377,6 +378,18 @@ router.post("/new-user", verifyStaffAdmin, cloudinaryUpload.single("profile_pic"
       name, password, location, mobile, email, source, expiry_date,
       franchise_fee, bdo, secondary_mobile, remarks, maxLogins, address, package_feature, location_link, proof, packageName, trainingScheduled, region, address1, address2
     } = req.body;
+
+    const mobileCheck = validatePhone(mobile, { region: region || "india", required: true });
+    if (!mobileCheck.ok) {
+      return res.status(400).json({ success: false, message: mobileCheck.message });
+    }
+    mobile = mobileCheck.value;
+
+    const secondaryMobileCheck = validatePhone(secondary_mobile, { region: region || "india", required: false });
+    if (!secondaryMobileCheck.ok) {
+      return res.status(400).json({ success: false, message: secondaryMobileCheck.message });
+    }
+    secondary_mobile = secondaryMobileCheck.value || undefined;
 
     // ✅ Parse location JSON if string
     if (location && typeof location === "string") {

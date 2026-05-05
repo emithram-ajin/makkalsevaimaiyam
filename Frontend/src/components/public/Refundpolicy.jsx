@@ -22,12 +22,12 @@ const Refundpolicy = () => {
           <div className="max-w-4xl mx-auto px-2 sm:px-4 py-4 sm:py-8 space-y-6 sm:space-y-8">
             {/* Heading */}
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-[#008C7E] font-medium">
-              Refund Policy | <span className="text-[#008C7E]">Digigramam</span>
+              Refund Policy | <span className="text-[#008C7E]">Digimithram</span>
             </h1>
 
             {/* Introduction Paragraph */}
             <p className="text-sm sm:text-base lg:text-lg text-[#008C7E]">
-              Digigramam.in is committed to providing our customers with the best possible service.
+              Digimithram.in is committed to providing our customers with the best possible service.
               However, due to the nature of our digital services, we are unable to offer refunds
               on any purchases.
             </p>
@@ -51,7 +51,7 @@ const Refundpolicy = () => {
             {/* Agreement Section */}
             <div>
               <h2 className="text-xl sm:text-2xl lg:text-3xl text-[#008C7E] font-semibold mb-4">
-                By purchasing a product or service from digigramam, {' '}
+                By purchasing a product or service from digimithram.in, {' '}
                 <span className="hidden lg:inline"><br /></span>
                 you agree to the following:
               </h2>
@@ -62,7 +62,7 @@ const Refundpolicy = () => {
                   a purchase.
                 </li>
                 <li>
-                  You are aware that digigramam.in reserves the right to modify this refund policy
+                  You are aware that digimithram.in reserves the right to modify this refund policy
                   at any time without prior notice.
                 </li>
               </ul>
@@ -87,7 +87,7 @@ const Refundpolicy = () => {
             <p className="text-sm sm:text-base lg:text-lg text-[#008C7E] font-poppins">
               If you have any questions about this refund policy, please contact {' '}
               <span className="hidden lg:inline"><br /></span>
-              us at <span className="font-semibold text-[#008C7E]">digigramamcare@gmail.com</span>.
+              us at <span className="font-semibold text-[#008C7E]">digimitramcare@gmail.com</span>.
             </p>
           </div>
         </div>

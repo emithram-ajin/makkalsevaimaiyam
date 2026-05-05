@@ -76,7 +76,7 @@ export default function Navbar() {
                 <div className="flex items-center gap-3 flex-shrink-0">
                     <Link to="/user">
                         <img
-                            src="/Digigramam-logo.webp"
+                            src="/digigramamlogo.png"
                             alt="Logo"
                             className="w-auto h-12 sm:h-14 md:h-16"
                         />

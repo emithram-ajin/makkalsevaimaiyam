@@ -776,17 +776,17 @@ const ViewUser = () => {
             {/* Expiry Date */}
             <div className="mb-3">
               <label className="block font-semibold mb-1">Expiry Date</label>
-              <input
-                type="date"
-                min={new Date().toISOString().split("T")[0]}
+              <CustomCalendar
                 value={
                   expiryDate ||
                   (user?.expiry_date
                     ? new Date(user.expiry_date).toISOString().split("T")[0]
                     : "")
                 }
-                onChange={(e) => setExpiryDate(e.target.value)}
-                className="border rounded px-2 py-1 w-full"
+                onChange={(date) => setExpiryDate(date)}
+                placeholder="Select Expiry Date"
+                openDirection="down"
+                className="w-full"
               />
             </div>
 

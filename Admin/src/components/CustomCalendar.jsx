@@ -136,7 +136,9 @@ const CustomCalendar = ({
   };
 
   const yearRange = [];
-  for (let y = today.getFullYear() - 10; y <= today.getFullYear() + 20; y++) {
+  const startY = today.getFullYear() - 126;
+  const endY = today.getFullYear() + 50;
+  for (let y = startY; y <= endY; y++) {
     yearRange.push(y);
   }
 

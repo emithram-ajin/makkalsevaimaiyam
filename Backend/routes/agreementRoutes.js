@@ -31,15 +31,15 @@ async function generateAgreementPdf(user, signatureBuffer = null) {
 
   switch (user.packageName?.toLowerCase()) {
     case "digimitram":
-      templateFile = "Franchise Agreement - DigiMithram.pdf";
+      templateFile = "DigiMithram Franchise Agreement.pdf";
       break;
 
     case "digigramam":
-      templateFile = "Franchise Agreement - DigiGramam.pdf";
+      templateFile = "DigiGramam Franchise Agreement.pdf";
       break;
 
     default:
-      templateFile = "Franchise Agreement.pdf"; // default fallback
+      templateFile = "DigiMithram Franchise Agreement.pdf"; // default fallback
   }
 
   // Build full path
@@ -48,12 +48,12 @@ async function generateAgreementPdf(user, signatureBuffer = null) {
   // Fallback if specific template doesn't exist
   if (!fs.existsSync(templatePath)) {
     console.warn(`Specific template not found: ${templatePath}. Falling back to default.`);
-    templatePath = path.resolve(`./uploads/agreements/Franchise Agreement.pdf`);
+    templatePath = path.resolve(`./uploads/agreements/DigiMithram Franchise Agreement.pdf`);
   }
 
   // Final check if even the fallback exists
   if (!fs.existsSync(templatePath)) {
-    throw new Error(`Agreement template PDF not found. Please ensure ./uploads/agreements/Franchise Agreement.pdf exists.`);
+    throw new Error(`Agreement template PDF not found. Please ensure ./uploads/agreements/DigiMithram Franchise Agreement.pdf exists.`);
   }
 
   // Load the PDF document

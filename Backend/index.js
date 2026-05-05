@@ -44,10 +44,10 @@ app.use(express.urlencoded({ extended: true, limit: "50mb" }));
 // app.use(cors({
 //   origin: function (origin, callback) {
 //     const allowedOrigins = [
-//       "https://digigramam.com",
-//       "https://www.digigramam.com",
-//       "https://admin.digigramam.com",
-//       "https://api.digigramam.com",
+//       "https://digimitram.com",
+//       "https://www.digimitram.com",
+//       "https://admin.digimitram.com",
+//       "https://api.digimitram.com",
 //       "http://localhost:5173",
 //       "http://localhost:5174"
 //     ];

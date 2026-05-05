@@ -933,18 +933,18 @@ router.post("/import-csv", verifyAdmin, upload.single("file"), async (req, res) 
         const district = row.District.trim();
         const packageName = row["Package"].trim().toLowerCase();
 
-        // ✅ Validate state & district
+        //  Validate state & district
         const stateInfo = codes[state];
         if (!stateInfo) throw new Error(`Invalid state: ${state}`);
         if (!stateInfo.districts[district]) {
           throw new Error(`Invalid district '${district}' for state '${state}'`);
         }
 
-        if (!["digigramam", "digimitram", "digigramam"].includes(packageName)) {
+        if (!["digimitram", "digigramam"].includes(packageName)) {
           throw new Error(`Invalid package '${packageName}'`);
         }
 
-        // ✅ Uniqueness checks
+        // Uniqueness checks
         const existsMobile = await User.findOne({ mobile: row.Mobile.trim() });
         if (existsMobile) throw new Error(`Mobile already exists: ${row.Mobile}`);
 

@@ -11,27 +11,33 @@ export default function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("Home");
+  const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Track active section on scroll
   useEffect(() => {
     if (location.pathname !== "/") return;
 
     const handleScroll = () => {
+      setScrolled(window.scrollY > 10);
+
       const scrollPosition = window.scrollY + 100;
 
       for (const item of navItems) {
         const section = document.getElementById(item.id);
         if (section) {
           const { offsetTop, offsetHeight } = section;
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+          if (
+            scrollPosition >= offsetTop &&
+            scrollPosition < offsetTop + offsetHeight
+          ) {
             setActiveSection(item.label);
           }
         }
       }
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [location.pathname]);
@@ -57,8 +63,12 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="bg-white w-full sticky top-0 z-50 transition-all duration-300 border-b border-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav
+      className={`bg-white w-full sticky top-0 z-50 transition-all duration-300 ${scrolled
+        ? "border-b border-gray-200 shadow-sm"
+        : "border-b border-transparent"
+        }`}
+    >      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20 md:h-24">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">

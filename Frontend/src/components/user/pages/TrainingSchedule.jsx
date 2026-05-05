@@ -181,7 +181,7 @@ const TrainingSchedule = () => {
                     </div>
                 ) : (<div className="px-[100px] py-10 max-xl:p-[40px] max-lg:p-[30px] max-sm:p-1">
                     <div className="flex justify-center items-center">
-                        <img src="/digigramamtlogo.webp" className="w-[300px] mb-4 max-sm:w-[200px]" alt="" />
+                        <img src="/digimithramlogo.png " className="w-[300px] mb-4 max-sm:w-[200px]" alt="" />
                     </div>
                     <div className=" p-[30px] border-t-[5px] border-t-blue-500 max-xl:p-[20px]">
                         <div className="flex justify-between">
@@ -349,7 +349,7 @@ const TrainingSchedule = () => {
 
                     <div className="max-w-md mx-auto bg-white shadow-lg rounded-xl p-6 flex flex-col items-center text-center space-y-4 sm:p-8">
                         <div className="flex justify-center items-center">
-                            <img src="/digigramamtlogo.webp" className="w-[300px] mb-4 max-sm:w-[200px]" alt="" />
+                            <img src="/digi mithramlogo.png" className="w-[300px] mb-4 max-sm:w-[200px]" alt="" />
                         </div>
                         <img src="/schedule_complete.png" alt="Schedule" className="w-32 h-32 object-contain" />
                         <h1 className="text-2xl font-bold text-gray-800">Your Training Scheduling is completed  </h1>

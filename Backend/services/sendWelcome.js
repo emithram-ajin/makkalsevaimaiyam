@@ -62,7 +62,7 @@ export async function sendWelcomeEmail(userId) {
 
     const __filename = fileURLToPath(import.meta.url);
     const __dirname = path.dirname(__filename);
-    const logoPath = path.join(__dirname, "../uploads/digigramamlogo.png");
+    const logoPath = path.join(__dirname, "../uploads/digimitramlogo.png");
     const hero = path.join(__dirname, "../uploads/emailer.png")
     const phone = path.join(__dirname, "../uploads/phone.png")
     const facebook = path.join(__dirname, "../uploads/facebook.png")
@@ -78,7 +78,7 @@ export async function sendWelcomeEmail(userId) {
 
   <!-- Preheader (hidden) -->
   <div style="display:none; max-height:0; overflow:hidden; opacity:0; font-size:1px; line-height:1px; color:#f3f5f7;">
-    Welcome to Digigramam — Empowering Digital India
+    Welcome to Digimitram — Empowering Digital India
   </div>
 
   <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color:#ffffff; max-width:1024px; margin:0 auto;">
@@ -90,8 +90,8 @@ export async function sendWelcomeEmail(userId) {
           <tr>
             <!-- Left: Logo -->
             <td align="left" style="vertical-align:middle;">
-              <img src="cid:digigramamlogo"
-               alt="Digigramam"
+              <img src="cid:digimitramlogo"
+               alt="Digimitram"
                style="display:block; border:0; outline:none; text-decoration:none; width:200px; height:auto; max-height:70px;"">
             </td>
 
@@ -100,17 +100,17 @@ export async function sendWelcomeEmail(userId) {
               <table role="presentation" cellspacing="0" cellpadding="0" border="0">
                 <tr>
                   <td style="padding-left:3px;">
-                    <a href="https://www.facebook.com/digigramamcsp" target="_blank">
+                    <a href="https://www.facebook.com/digimitramcsp" target="_blank">
                       <img src="cid:facebook" width="60" height="60" style="display:block; border:0; max-width:100%; height:auto;">
                     </a>
                   </td>
                   <td style="padding-left:3px;">
-                    <a href="https://www.instagram.com/digigramam_csc/" target="_blank">
+                    <a href="https://www.instagram.com/digimitram_csc/" target="_blank">
                       <img src="cid:instagram" width="60" height="60" style="display:block; border:0; max-width:100%; height:auto;">
                     </a>
                   </td>
                   <td style="padding-left:3px;">
-                    <a href="https://www.youtube.com/@digigramam.csc" target="_blank">
+                    <a href="https://www.youtube.com/@digimitramcsp" target="_blank">
                       <img src="cid:youtube" width="60" height="60" style="display:block; border:0; max-width:100%; height:auto;">
                     </a>
                   </td>
@@ -134,7 +134,7 @@ export async function sendWelcomeEmail(userId) {
       <td style="padding:24px;">
         <p style="margin:0 0 10px; font-size:18px; line-height:24px; color:#727E8E; font-weight:700;">Dear ${name || 'Partner'},</p>
         <p style="margin:0; font-size:16px; line-height:24px; color:#9BA5AF;">
-          Congratulations and a warm welcome to the Digigramam Customer Service Point network! We're delighted to have you join us as a franchise partner. By becoming part of the Digigramam family, you're stepping into a mission that brings essential digital, financial, and government services closer to citizens right where they live.
+          Congratulations and a warm welcome to the Digimitram Customer Service Point network! We're delighted to have you join us as a franchise partner. By becoming part of the Digimitram family, you're stepping into a mission that brings essential digital, financial, and government services closer to citizens right where they live.
         </p>
       </td>
     </tr>
@@ -146,7 +146,7 @@ export async function sendWelcomeEmail(userId) {
           <tr>
             <td style="padding:24px;">
               <p style="margin:0 0 12px; font-size:20px; font-weight:800; color:#727E8E;">
-                As a part of the Digigramam family, you will benefit from:
+                As a part of the Digimitram family, you will benefit from:
               </p>
 
               <!-- Benefits List -->
@@ -200,7 +200,7 @@ export async function sendWelcomeEmail(userId) {
                 <tr>
                   <!-- Phone image -->
                   <td width="40%" style="padding:6px; text-align:center;">
-                    <img src="cid:phone" width="200" alt="Digigramam App" style="display:block; border:0; border-radius:12px; max-width:100%; height:auto;">
+                    <img src="cid:phone" width="200" alt="Digimitram App" style="display:block; border:0; border-radius:12px; max-width:100%; height:auto;">
                   </td>
                   <!-- Text -->
                   <td width="60%"style="padding:6px; color:#4b5563; font-size:15px; line-height:22px;">
@@ -290,8 +290,8 @@ export async function sendWelcomeEmail(userId) {
 
               <p style="margin:0; font-size:14px; color:#4b5563; line-height:30px;">
                 Warm regards,<br>
-                <strong style="font-size:22px; color:#727E8E;">Team Digigramam</strong><br>
-                <a href="https://digigramam.com" target="_blank" style="color:#4b5563; text-decoration:none;">digigramam.com</a>
+                <strong style="font-size:22px; color:#727E8E;">Team Digimitram</strong><br>
+                <a href="https://digimitram.com" target="_blank" style="color:#4b5563; text-decoration:none;">digimitram.com</a>
               </p>
             </td>
           </tr>
@@ -306,7 +306,7 @@ export async function sendWelcomeEmail(userId) {
 
     // 8. Send email with attachment
     await transporter.sendMail({
-      from: '"E-mithram" <digigramam.esta@gmail.com>',
+      from: '"DigiMithram" <digimitram@gmail.com>',
       to: email,
       subject: "🎉 Welcome Kit",
       html: htmlContent,
@@ -317,9 +317,9 @@ export async function sendWelcomeEmail(userId) {
           contentType: "application/pdf",
         },
         {
-          filename: 'digigramamlogo.png',
+          filename: 'digimithramlogo.png',
           path: logoPath,
-          cid: 'digigramamlogo',
+          cid: 'digimithramlogo',
         },
         {
           filename: 'emailer.png',

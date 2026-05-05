@@ -204,7 +204,7 @@ const Userprofile = ({ Click }) => {
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `digigramam-franchise-Agreement.pdf`;
+      link.download = `DigiMithram Franchise Agreement.pdf`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

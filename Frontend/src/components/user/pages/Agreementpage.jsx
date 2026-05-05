@@ -8,6 +8,7 @@ import { LuUpload } from "react-icons/lu";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import { ToastContainer, toast } from "react-toastify";
 import { ClipLoader } from "react-spinners";
+import CustomCalendar from "../utils/CustomCalendar";
 
 
 export default function AgreementPage() {
@@ -150,11 +151,11 @@ export default function AgreementPage() {
         setOtpVerified(true);
         setStep(4);
         setProgress(100);
-        localStorage.setItem("agreementSigned",true)
+        localStorage.setItem("agreementSigned", true)
         if (data.pdf) {
           const link = document.createElement("a");
           link.href = data.pdf;
-          link.download = "digigramam-franchise-Agreement.pdf";
+          link.download = "digimithram-franchise-Agreement.pdf";
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
@@ -201,7 +202,7 @@ export default function AgreementPage() {
 
 
   const handleResendOtp = async () => {
-     setLoading(true);
+    setLoading(true);
     try {
       const otpResponse = await instance.post("/agreement/send-otp", { userId });
       if (otpResponse.data.success) {
@@ -256,14 +257,12 @@ export default function AgreementPage() {
                 onChange={(e) => setFathersName(e.target.value)}
                 className="flex-1 border p-2 rounded-sm border-[#3B82F6] bg-gray-100 focus:outline-none focus:ring-1 focus:ring-[#3B82F6]"
               />
-              <input
-                type={dob ? "date" : "text"}
-                placeholder="Date of Birth"
+              <CustomCalendar
                 value={dob}
-                onFocus={(e) => (e.target.type = "date")}
-                onBlur={(e) => !dob && (e.target.type = "text")} // switch back if empty
-                onChange={(e) => setDob(e.target.value)}
-                className="flex-1 border p-2 rounded-sm border-[#3B82F6] bg-gray-100 focus:outline-none focus:ring-1 focus:ring-[#3B82F6]"
+                onChange={(date) => setDob(date)}
+                placeholder="Date of Birth"
+                className="flex-1"
+                openDirection="down"
               />
             </span>
             <textarea

@@ -115,16 +115,16 @@ function Dashboard() {
       label: "Active Users",
       value: stats?.totalUsers,
       increment: stats?.active_users.increment[`day_${days}`],
-      icon: <UsersRound className="text-green-600 w-4 h-4 sm:w-5 sm:h-5" />,
-      color: "green",
+      icon: <UsersRound className="text-blue-600 w-4 h-4 sm:w-5 sm:h-5" />,
+      color: "blue",
       note: `Users active in last ${days} days`,
     },
     {
       label: "Awaiting Approval",
       value: stats?.new_users.count,
       increment: stats?.new_users.increment[`day_${days}`],
-      icon: <UserRoundCheck className="text-green-600 w-4 h-4 sm:w-5 sm:h-5" />,
-      color: "green",
+      icon: <UserRoundCheck className="text-blue-600 w-4 h-4 sm:w-5 sm:h-5" />,
+      color: "blue",
       note: "New user registrations",
     },
     {
@@ -139,8 +139,8 @@ function Dashboard() {
       label: "Total Revenue",
       value: Math.floor(stats?.revenue.amount[`day_${days}`] || 0),
       increment: stats?.revenue.increment[`day_${days}`],
-      icon: <IndianRupee className="text-green-600 w-4 h-4 sm:w-5 sm:h-5" />,
-      color: "green",
+      icon: <IndianRupee className="text-blue-600 w-4 h-4 sm:w-5 sm:h-5" />,
+      color: "blue",
       note: `Total revenue in last ${days} days`,
       prefix: "₹",
       showIncrement: false
@@ -161,9 +161,9 @@ function Dashboard() {
           {/* Headless UI Dropdown */}
           <Listbox value={days} onChange={setDays}>
             <div className="relative w-full sm:w-40">
-              <ListboxButton className="relative w-full cursor-pointer border border-gray-300 rounded-md px-3 py-2 text-sm text-left focus:outline-none focus:ring-2 focus:ring-green-500 pr-10">
+              <ListboxButton className="relative w-full cursor-pointer border border-gray-300 rounded-md px-3 py-2 text-sm text-left focus:outline-none focus:ring-2 focus:ring-blue-500 pr-10">
                 {dayOptions.find((opt) => opt.value === days)?.label}
-                <span className="absolute inset-y-0 right-0 flex items-center bg-green-500 rounded-r-md px-2">
+                <span className="absolute inset-y-0 right-0 flex items-center bg-blue-500 rounded-r-md px-2">
                   <ChevronDown className="w-4 h-4 text-white" />
                 </span>
               </ListboxButton>
@@ -179,7 +179,7 @@ function Dashboard() {
                       key={opt.value}
                       value={opt.value}
                       className={({ active }) =>
-                        `cursor-pointer select-none py-2 px-3 text-sm ${active ? "bg-green-100 text-green-900" : "text-gray-900"
+                        `cursor-pointer select-none py-2 px-3 text-sm ${active ? "bg-blue-100 text-blue-900" : "text-gray-900"
                         }`
                       }
                     >
@@ -218,8 +218,8 @@ function Dashboard() {
                 <div className="flex items-center gap-2">
                   {i !== statCards.length - 1 && (
                     <span
-                      className={`px-2 py-1 rounded-full text-xs font-medium ${card.color === "green"
-                        ? "text-green-600 bg-green-100"
+                      className={`px-2 py-1 rounded-full text-xs font-medium ${card.color === "blue"
+                        ? "text-blue-600 bg-blue-100"
                         : "text-red-600 bg-red-100"
                         }`}
                     >
@@ -227,7 +227,7 @@ function Dashboard() {
                     </span>
                   )}
                   <span
-                    className={`px-2 py-1 rounded-md ${card.color === "green" ? "bg-green-100" : "bg-red-100"
+                    className={`px-2 py-1 rounded-md ${card.color === "blue" ? "bg-blue-100" : "bg-red-100"
                       }`}
                   >
                     {card.icon}
@@ -245,7 +245,7 @@ function Dashboard() {
             {/* User Growth */}
             <div className="bg-white rounded-lg shadow p-4">
               <div className="flex items-center gap-2 mb-4">
-                <TrendingUp className="text-green-600 w-5 h-5" />
+                <TrendingUp className="text-blue-600 w-5 h-5" />
                 <h2 className="text-lg font-bold">User Growth</h2>
               </div>
               <div className="w-full h-64">
@@ -263,7 +263,7 @@ function Dashboard() {
                     <Line
                       type="monotone"
                       dataKey="users"
-                      stroke="#16a34a"
+                      stroke="#5B7CFA"
                       strokeWidth={2}
                       dot={false}
                     />
@@ -275,7 +275,7 @@ function Dashboard() {
             {/* Revenue */}
             <div className="bg-white rounded-lg shadow p-4">
               <div className="flex items-center gap-2 mb-4">
-                <ChartLine className="text-green-600 w-5 h-5" />
+                <ChartLine className="text-blue-600 w-5 h-5" />
                 <h2 className="text-lg font-bold">Revenue</h2>
               </div>
               <div className="w-full h-64">
@@ -293,7 +293,7 @@ function Dashboard() {
                     <Line
                       type="monotone"
                       dataKey="revenue"
-                      stroke="#16a34a"
+                      stroke="#5B7CFA"
                       strokeWidth={2}
                       dot={false}
                     />

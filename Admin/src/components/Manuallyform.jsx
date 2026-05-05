@@ -30,8 +30,8 @@ const CustomSelect = ({ value, onChange, name, options, placeholder = "Select an
         disabled={disabled}
         onClick={() => !disabled && setOpen((p) => !p)}
         className={`w-full flex items-center justify-between rounded-lg border px-3 py-2 text-sm sm:text-base text-left transition-all focus:outline-none ${disabled ? "border-gray-200 bg-gray-50 text-gray-400 cursor-not-allowed"
-            : open ? "border-teal-500 ring-1 ring-teal-500 bg-white cursor-pointer"
-              : "border-teal-400 bg-white hover:border-teal-500 cursor-pointer"}`}
+            : open ? "border-blue-500 ring-1 ring-blue-500 bg-white cursor-pointer"
+              : "border-blue-400 bg-white hover:border-blue-500 cursor-pointer"}`}
       >
         <span className={sel && sel.value !== "" ? "text-gray-800" : "text-gray-400"}>
           {sel && sel.value !== "" ? sel.label : placeholder}
@@ -39,7 +39,7 @@ const CustomSelect = ({ value, onChange, name, options, placeholder = "Select an
         <ChevronDown className={`h-4 w-4 text-gray-500 ml-2 flex-shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div className="absolute top-full mt-1 left-0 w-full z-50 bg-white rounded-xl border border-teal-100 shadow-2xl overflow-hidden">
+        <div className="absolute top-full mt-1 left-0 w-full z-50 bg-white rounded-xl border border-blue-100 shadow-2xl overflow-hidden">
           <div className="max-h-56 overflow-y-auto py-1">
             {options.map((opt) => (
               <button
@@ -47,12 +47,12 @@ const CustomSelect = ({ value, onChange, name, options, placeholder = "Select an
                 type="button"
                 onClick={() => pick(opt.value)}
                 className={`w-full text-left px-4 py-2.5 text-sm transition-colors flex items-center gap-2 ${String(value) === String(opt.value)
-                    ? "bg-teal-50 text-teal-700 font-semibold"
+                    ? "bg-blue-50 text-blue-700 font-semibold"
                     : opt.value === "" ? "text-gray-400 hover:bg-gray-50"
-                      : "text-gray-700 hover:bg-teal-50 hover:text-teal-700"}`}
+                      : "text-gray-700 hover:bg-blue-50 hover:text-blue-700"}`}
               >
                 {String(value) === String(opt.value) && opt.value !== "" && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-teal-500 flex-shrink-0 inline-block"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0 inline-block"></span>
                 )}
                 {opt.label}
               </button>
@@ -494,7 +494,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
             value={formData.fullName}
             onChange={handleChange}
             placeholder="Enter your full name"
-            className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
+            className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
         </div>
 
@@ -512,7 +512,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
             inputMode="numeric"
             pattern="\d*"
             maxLength={10}
-            className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
+            className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
         </div>
 
@@ -527,7 +527,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
             value={formData.email}
             onChange={handleChange}
             placeholder="Enter your email address"
-            className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
+            className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
         </div>
 
@@ -594,7 +594,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
                 value={formData.pinCode}
                 onChange={handleChange}
                 placeholder="PIN"
-                className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
+                className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500"
               />
               {pinError && <p className="text-xs text-red-500 mt-1">{pinError}</p>}
             </div>
@@ -616,7 +616,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
                 inputMode="numeric"
                 pattern="\d*"
                 maxLength={10}
-                className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
+                className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500"
               />
             </div>
 
@@ -629,7 +629,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
                 value={formData.address2}
                 onChange={handleChange}
                 placeholder="Enter Address Line 2"
-                className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
+                className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500"
               />
             </div>
           </>
@@ -644,7 +644,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
             value={formData.place}
             onChange={handleChange}
             placeholder="Enter your place"
-            className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
+            className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
         </div>
 
@@ -713,7 +713,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
             value={formData.password}
             onChange={handleChange}
             placeholder="Password"
-            className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
+            className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
         </div>)}
 
@@ -728,7 +728,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
             value={formData.confirmPassword}
             onChange={handleChange}
             placeholder="Password"
-            className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
+            className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
         </div>)}
 
@@ -743,7 +743,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
             value={formData.centreId}
             onChange={handleChange}
             placeholder="Enter your centre ID"
-            className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
+            className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
         </div>)}
 
@@ -759,7 +759,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
             value={formData.secondaryMobile}
             onChange={handleChange}
             placeholder="Enter your secondary mobile number"
-            className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
+            className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
         </div>
 
@@ -774,7 +774,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
             value={formData.franchiseFee}
             onChange={handleChange}
             placeholder="Enter fee"
-            className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
+            className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
         </div>
 
@@ -783,7 +783,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
           <label className="block text-sm font-medium text-gray-700 mb-1">BDO*</label>
           <Listbox value={selectedBDO} onChange={setSelectedBDO}>
             <div className="relative">
-              <ListboxButton className="relative w-full cursor-pointer rounded-lg border border-teal-400 bg-white py-2.5 pl-3 pr-10 text-left focus:outline-none focus:ring-1 focus:ring-teal-500 sm:text-sm hover:border-teal-500 transition-all">
+              <ListboxButton className="relative w-full cursor-pointer rounded-lg border border-blue-400 bg-white py-2.5 pl-3 pr-10 text-left focus:outline-none focus:ring-1 focus:ring-blue-500 sm:text-sm hover:border-blue-500 transition-all">
                 {selectedBDO ? (
                   <div className="flex items-center gap-2">
                     <img src={selectedBDO.profile_pic || "/images/fallbackprofile.jpg"} alt={selectedBDO.name} className="h-7 w-7 rounded-full object-cover" />
@@ -797,22 +797,22 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
                 </span>
               </ListboxButton>
               <Transition as={Fragment} leave="transition ease-in duration-100" leaveFrom="opacity-100" leaveTo="opacity-0">
-                <ListboxOptions className="absolute z-50 top-full mt-1 max-h-64 w-full overflow-auto rounded-xl bg-white py-1 shadow-2xl border border-teal-100 focus:outline-none sm:text-sm">
+                <ListboxOptions className="absolute z-50 top-full mt-1 max-h-64 w-full overflow-auto rounded-xl bg-white py-1 shadow-2xl border border-blue-100 focus:outline-none sm:text-sm">
                   {staff.length > 0 ? (
                     staff.map((person) => (
                       <ListboxOption
                         key={person._id}
                         value={person}
                         className={({ active }) =>
-                          `relative cursor-pointer select-none py-2.5 pl-3 pr-4 rounded-lg mx-1 ${active ? "bg-teal-50 text-teal-900" : "text-gray-700"
+                          `relative cursor-pointer select-none py-2.5 pl-3 pr-4 rounded-lg mx-1 ${active ? "bg-blue-50 text-blue-900" : "text-gray-700"
                           }`
                         }
                       >
                         {({ selected }) => (
                           <div className="flex items-center gap-2">
                             <img src={person.profile_pic || "/images/fallbackprofile.jpg"} alt={person.name} className="h-6 w-6 rounded-full object-cover" />
-                            <span className={selected ? "font-semibold text-teal-700" : "font-normal"}>{person.name}</span>
-                            {selected && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-teal-500"></span>}
+                            <span className={selected ? "font-semibold text-blue-700" : "font-normal"}>{person.name}</span>
+                            {selected && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-blue-500"></span>}
                           </div>
                         )}
                       </ListboxOption>
@@ -837,7 +837,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
             value={formData.maxLogins}
             onChange={handleChange}
             placeholder="Enter Maximum Logins"
-            className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
+            className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
         </div>
 
@@ -868,7 +868,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
             value={formData.package_feature}
             onChange={handleChange}
             placeholder="Enter Package Features"
-            className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
+            className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
         </div>
 
@@ -885,14 +885,14 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
               value={formData.location_link}
               onChange={handleChange}
               placeholder="Paste Google Maps link or 'lat, lng'"
-              className="flex-1 rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500 bg-white"
+              className="flex-1 rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500 bg-white"
             />
             <button
               type="button"
               onClick={handleResolveLocation}
               disabled={resolving || !formData.location_link}
               className={`px-4 py-2 rounded-lg text-xs font-bold uppercase transition-all shadow-sm
-                ${resolving ? 'bg-gray-200 text-gray-400' : 'bg-teal-500 text-white hover:bg-teal-600 active:scale-95'}`}
+                ${resolving ? 'bg-gray-200 text-gray-400' : 'bg-blue-500 text-white hover:bg-blue-600 active:scale-95'}`}
               title="Find coordinates from the link"
             >
               {resolving ? "..." : "Locate"}
@@ -937,14 +937,14 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
               value={formData.proof_data}
               onChange={handleChange}
               placeholder="Enter Number"
-              className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
+              className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500"
             />) : (<input
               type="text"
               name="proof_data"
               value={formData.proof_data}
               onChange={handleChange}
               placeholder="Enter Number"
-              className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
+              className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500"
               readOnly
             />)}
           </div>
@@ -962,7 +962,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
             value={formData.comments}
             onChange={handleChange}
             placeholder="Enter comments"
-            className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500"
+            className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
         </div>
 
@@ -978,7 +978,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
               value={formData.address}
               onChange={handleChange}
               placeholder="Enter address"
-              className="w-full h-32 sm:h-40 bg-neutral-100 rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500 resize-none"
+              className="w-full h-32 sm:h-40 bg-neutral-100 rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500 resize-none"
             />
           </div>
 
@@ -988,7 +988,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
               Upload Profile Photo
             </label>
 
-            <div className="flex flex-col items-center justify-center w-full h-32 sm:h-40 border-2 border-dashed border-teal-400 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors relative">
+            <div className="flex flex-col items-center justify-center w-full h-32 sm:h-40 border-2 border-dashed border-blue-400 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors relative">
 
               <input
                 type="file"
@@ -1068,7 +1068,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
             type="submit"
             disabled={loading}
             onClick={formData.packageName === "" ? () => { toast.warn("Please select package") } : editMode ? handleEdit : handleSubmit}
-            className="w-full sm:w-auto px-6 py-2 bg-teal-500 text-white rounded-full shadow hover:bg-[rgb(var(--brand-primary-hover))] transition-colors font-medium cursor-pointer"
+            className="w-full sm:w-auto px-6 py-2 bg-blue-500 text-white rounded-full shadow hover:bg-[rgb(var(--brand-primary-hover))] transition-colors font-medium cursor-pointer"
           >
             {loading
               ? "Processing..."

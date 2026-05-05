@@ -374,7 +374,7 @@ const ViewUser = () => {
               <span className="flex items-center gap-2 flex-wrap">
                 {user.name}
                 <span
-                  className={`px-3 py-1 rounded-full text-xs sm:text-sm flex items-center gap-1 ${user.status === "active" ? "bg-[#22C55D] text-white" : "bg-gray-400 text-white"
+                  className={`px-3 py-1 rounded-full text-xs sm:text-sm flex items-center gap-1 ${user.status === "active" ? "bg-blue-500 text-white" : "bg-gray-400 text-white"
                     }`}
                 >
                   {user.status}
@@ -392,7 +392,7 @@ const ViewUser = () => {
           onClick={handleDownloadPDF}
           className="flex items-center h-fit gap-1 px-2 sm:px-3 py-2 bg-white hover:bg-gray-100 border rounded-md shadow-sm text-xs sm:text-sm font-medium text-gray-700 cursor-pointer"
         >
-          Export PDF <Upload size={15} color="#5dee89" />
+          Export PDF <Upload size={15} color="#5B7CFA" />
         </button>
       </div>
 
@@ -478,7 +478,7 @@ const ViewUser = () => {
                   {visibleServices.map((service, i) => (
                     <span
                       key={i}
-                      className="px-2 sm:px-3 py-1 bg-[#248770] text-white rounded-full text-xs sm:text-sm flex items-center gap-1"
+                      className="px-2 sm:px-3 py-1 bg-[#5B7CFA] text-white rounded-full text-xs sm:text-sm flex items-center gap-1"
                     >
                       <CircleCheckBig size={13} /> {service.name}
                     </span>
@@ -612,7 +612,7 @@ const ViewUser = () => {
         <div className="fixed inset-0 z-50000 flex items-center justify-center bg-black/40 backdrop-blur-sm ">
           <div className="bg-white w-fit rounded-lg shadow-lg">
             {/* Header */}
-            <div className="flex justify-between items-center bg-[#248770] text-white px-4 py-2 rounded-t-lg">
+            <div className="flex justify-between items-center bg-[#5B7CFA] text-white px-4 py-2 rounded-t-lg">
               <h2 className="text-lg font-semibold">Active Services</h2>
               <button onClick={() => setIsOpen(false)}>✕</button>
             </div>
@@ -650,7 +650,7 @@ const ViewUser = () => {
               {/* Add service button */}
               <button
                 onClick={addService}
-                className="flex items-center gap-1 text-[#248770] hover:underline cursor-pointer"
+                className="flex items-center gap-1 text-[#5B7CFA] hover:underline cursor-pointer"
               >
                 <Plus size={16} /> Add Service
               </button>
@@ -666,7 +666,7 @@ const ViewUser = () => {
               </button>
               <button
                 onClick={handleUpdate}
-                className="px-4 py-2 bg-[#248770] text-white rounded hover:bg-[#217864] cursor-pointer"
+                className="px-4 py-2 bg-[#5B7CFA] text-white rounded hover:bg-[#4B69DC] cursor-pointer"
               >
                 Update
               </button>
@@ -696,7 +696,7 @@ const ViewUser = () => {
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
                   <thead>
-                    <tr className="bg-[#379b84] text-white text-sm">
+                    <tr className="bg-[#5B7CFA] text-white text-sm">
                       <th className="p-3 text-left">#</th>
                       <th className="p-3 text-left">Profile</th>
                       <th className="p-3 text-left">Name</th>
@@ -736,7 +736,7 @@ const ViewUser = () => {
                           </td>
                           <td className="p-3">{report.bdo?.name}</td>
                           <td className="p-3">
-                            <span className="px-2 py-1 text-xs rounded-md bg-green-100 text-[#379b84]">
+                            <span className="px-2 py-1 text-xs rounded-md bg-blue-100 text-[#5B7CFA]">
                               {report.user?.status || "Active"}
                             </span>
                           </td>
@@ -846,7 +846,7 @@ const ViewUser = () => {
       {/* Edit Form */}
       {showForm && (
         <div className="fixed inset-0 z-5000 flex items-center justify-center bg-black/40 backdrop-blur-sm bg-opacity-50">
-          <div className="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-[#b8cecd] rounded-xl shadow-lg pt-11">
+          <div className="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-[#E0E7FF] rounded-xl shadow-lg pt-11">
             <button
               onClick={() => { setShowForm(false); }}
               className="absolute top-3 right-6 text-black hover:text-gray-700 cursor-pointer"
@@ -854,7 +854,7 @@ const ViewUser = () => {
               <X size={22} />
             </button>
 
-            <div className="min-h-screen bg-[#b8cecd] flex justify-center p-4 sm:p-6 lg:p-8">
+            <div className="min-h-screen bg-[#E0E7FF] flex justify-center p-4 sm:p-6 lg:p-8">
               <div className="w-full max-w-5xl">
                 <div className="">
                   {/* Title */}
@@ -871,7 +871,7 @@ const ViewUser = () => {
                   <div className="flex justify-center items-center mb-4 sm:mb-6">
                     {/* Manually */}
                     <button
-                      className={`px-4 sm:px-6 py-2 font-medium text-sm sm:text-base text-gray-700 border-b-2 border-teal-600 cursor-pointer
+                      className={`px-4 sm:px-6 py-2 font-medium text-sm sm:text-base text-gray-700 border-b-2 border-blue-600 cursor-pointer
                               `}
                     >
                       Manually
@@ -904,7 +904,7 @@ const ViewUser = () => {
               <select
                 value={notifitcationtype}
                 onChange={(e) => setNotifitcationtype(e.target.value)}
-                className="border-2 border-gray-300 uppercase rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#c5e8df  ]"
+                className="border-2 border-gray-300 uppercase rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-100"
               >
                 <option value="notification">Notification</option>
                 <option value="Promotion">Promotion</option>
@@ -916,14 +916,14 @@ const ViewUser = () => {
                 placeholder="Enter title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="border-2 border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#c5e8df]"
+                className="border-2 border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-100"
               />
 
               <textarea
                 placeholder="Enter message"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="border-2 border-gray-300 rounded-md px-3 py-2 h-24 resize-none focus:outline-none focus:ring-2 focus:ring-[#c5e8df]"
+                className="border-2 border-gray-300 rounded-md px-3 py-2 h-24 resize-none focus:outline-none focus:ring-2 focus:ring-blue-100"
               />
               <div className="flex justify-end gap-3 mt-3">
                 <button
@@ -935,7 +935,7 @@ const ViewUser = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#19A684] text-white rounded-lg hover:bg-[#09836a] cursor-pointer"
+                  className="px-4 py-2 bg-[#5B7CFA] text-white rounded-lg hover:bg-[#4B69DC] cursor-pointer"
                 >
                   Send
                 </button>

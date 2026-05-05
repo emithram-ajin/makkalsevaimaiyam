@@ -5,7 +5,7 @@ import Importform from '../components/Importform';
 const Newuser = () => {
     const [tab, setTab] = useState(1)
     return (
-        <div className="min-h-screen bg-[#b8cecd] flex justify-center p-4 sm:p-6 lg:p-8">
+        <div className="min-h-screen bg-[#E0E7FF] flex justify-center p-4 sm:p-6 lg:p-8">
             <div className="w-full max-w-5xl">
                 <div className="pt-4 sm:pt-8 lg:pt-12">
                     {/* Title */}
@@ -24,7 +24,7 @@ const Newuser = () => {
                         {/* Manually */}
                         <button
                             onClick={() => setTab(1)}
-                            className={`px-4 sm:px-6 py-2 font-medium text-sm sm:text-base text-gray-700 cursor-pointer ${tab === 1 ? "border-b-2 border-teal-600" : ""
+                            className={`px-4 sm:px-6 py-2 font-medium text-sm sm:text-base text-gray-700 cursor-pointer ${tab === 1 ? "border-b-2 border-blue-600" : ""
                                 }`}
                         >
                             Manually
@@ -33,7 +33,7 @@ const Newuser = () => {
                         {/* Import CSV */}
                         <button
                             onClick={() => setTab(2)}
-                            className={`px-4 sm:px-6 py-2 font-medium text-sm sm:text-base text-gray-700 cursor-pointer ${tab === 2 ? "border-b-2 border-teal-600" : ""
+                            className={`px-4 sm:px-6 py-2 font-medium text-sm sm:text-base text-gray-700 cursor-pointer ${tab === 2 ? "border-b-2 border-blue-600" : ""
                                 }`}
                         >
                             Import CSV

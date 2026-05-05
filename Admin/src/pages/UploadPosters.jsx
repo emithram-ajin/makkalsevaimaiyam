@@ -83,9 +83,9 @@ function UploadPosters() {
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Upload Box */}
-          <label className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-md p-6 cursor-pointer hover:border-[#19A684] transition">
+          <label className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-md p-6 cursor-pointer hover:border-[#5B7CFA] transition">
             <svg
-              className="w-12 h-12 text-[#19A684] mb-2"
+              className="w-12 h-12 text-[#5B7CFA] mb-2"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -120,7 +120,7 @@ function UploadPosters() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Add poster title here"
-                className="w-full border rounded-md px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-[#19A684]"
+                className="w-full border rounded-md px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-[#5B7CFA]"
               />
             </div>
 
@@ -129,7 +129,7 @@ function UploadPosters() {
               <select
                 value={selected}
                 onChange={(e) => setSelected(e.target.value)}
-                className="w-full border rounded-md px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-[#19A684]"
+                className="w-full border rounded-md px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-[#5B7CFA]"
               >
                 <option value="">Select a category</option>
                 {categories.map((cat) => (
@@ -149,7 +149,7 @@ function UploadPosters() {
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
                 placeholder="Enter Priority"
-                className="w-full border rounded-md px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-[#19A684]"
+                className="w-full border rounded-md px-3 py-2 mt-1 focus:outline-none focus:ring-2 focus:ring-[#5B7CFA]"
               />
             </div>
           </div>
@@ -173,8 +173,8 @@ function UploadPosters() {
             type="submit"
             disabled={loading}
             className={`flex items-center justify-center gap-2 px-6 py-2 rounded-md transition text-white ${loading
-                ? "bg-[#0d795f] opacity-70 cursor-not-allowed"
-                : "bg-[#19A684] hover:bg-[#0d795f]"
+                ? "bg-[#4B69DC] opacity-70 cursor-not-allowed"
+                : "bg-[#5B7CFA] hover:bg-[#4B69DC]"
               }`}
           >
             {loading ? (

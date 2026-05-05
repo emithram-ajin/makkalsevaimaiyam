@@ -285,7 +285,7 @@ const Notification = () => {
           >
             {!file ? (
               <>
-                <Upload className="w-12 h-12 mb-1 text-[#19A684]" />
+                <Upload className="w-12 h-12 mb-1 text-[#5B7CFA]" />
                 <p className="text-sm">Click to upload or drag & drop</p>
               </>
             ) : (
@@ -341,7 +341,7 @@ const Notification = () => {
 
         {/* TABLE */}
         <table className="w-full text-left border border-gray-300 rounded-lg overflow-hidden">
-          <thead className="bg-[#19A684] text-white">
+          <thead className="bg-[#5B7CFA] text-white">
             <tr>
               <th className="px-4 py-2">SL NO</th>
               <th className="px-4 py-2">Message</th>
@@ -403,7 +403,7 @@ const Notification = () => {
           <button
             onClick={() => setCurrentPage(1)}
             className={`w-8 h-8 flex items-center justify-center border rounded 
-            ${currentPage === 1 ? "bg-[#19A684] text-white" : "hover:bg-gray-100"}`}
+            ${currentPage === 1 ? "bg-[#5B7CFA] text-white" : "hover:bg-gray-100"}`}
           >
             1
           </button>
@@ -424,7 +424,7 @@ const Notification = () => {
           {/* Current Page */}
           {currentPage !== 1 && currentPage !== totalPages && (
             <button
-              className="w-8 h-8 flex items-center justify-center border rounded bg-[#19A684] text-white"
+              className="w-8 h-8 flex items-center justify-center border rounded bg-[#5B7CFA] text-white"
             >
               {currentPage}
             </button>
@@ -448,7 +448,7 @@ const Notification = () => {
             <button
               onClick={() => setCurrentPage(totalPages)}
               className={`w-8 h-8 flex items-center justify-center border rounded 
-              ${currentPage === totalPages ? "bg-[#19A684] text-white" : "hover:bg-gray-100"}`}
+              ${currentPage === totalPages ? "bg-[#5B7CFA] text-white" : "hover:bg-gray-100"}`}
             >
               {totalPages}
             </button>

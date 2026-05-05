@@ -131,7 +131,7 @@ const ViewStaff = () => {
                             <span className="flex items-center gap-2 flex-wrap">
                                 {user.user?.name}
                                 <span
-                                    className={`px-3 py-1 rounded-full text-xs sm:text-sm flex items-center gap-1 ${user.user?.status === "active" ? "bg-[#22C55D] text-white" : "bg-gray-400 text-white"
+                                    className={`px-3 py-1 rounded-full text-xs sm:text-sm flex items-center gap-1 ${user.user?.status === "active" ? "bg-blue-500 text-white" : "bg-gray-400 text-white"
                                         }`}
                                 >
                                     {user.user?.status}
@@ -245,7 +245,7 @@ const ViewStaff = () => {
                             <select
                                 value={notifitcationtype}
                                 onChange={(e) => setNotifitcationtype(e.target.value)}
-                                className="border-2 border-gray-300 uppercase rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#c5e8df  ]"
+                                className="border-2 border-gray-300 uppercase rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-100"
                             >
                                 <option value="notification">Notification</option>
                                 <option value="Promotion">Promotion</option>
@@ -257,14 +257,14 @@ const ViewStaff = () => {
                                 placeholder="Enter title"
                                 value={title}
                                 onChange={(e) => setTitle(e.target.value)}
-                                className="border-2 border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#c5e8df]"
+                                className="border-2 border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-100"
                             />
 
                             <textarea
                                 placeholder="Enter message"
                                 value={message}
                                 onChange={(e) => setMessage(e.target.value)}
-                                className="border-2 border-gray-300 rounded-md px-3 py-2 h-24 resize-none focus:outline-none focus:ring-2 focus:ring-[#c5e8df]"
+                                className="border-2 border-gray-300 rounded-md px-3 py-2 h-24 resize-none focus:outline-none focus:ring-2 focus:ring-blue-100"
                             />
                             <div className="flex justify-end gap-3 mt-3">
                                 <button
@@ -276,7 +276,7 @@ const ViewStaff = () => {
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-4 py-2 bg-[#19A684] text-white rounded-lg hover:bg-[#09836a] cursor-pointer"
+                                    className="px-4 py-2 bg-[#5B7CFA] text-white rounded-lg hover:bg-[#4B69DC] cursor-pointer"
                                 >
                                     Send
                                 </button>

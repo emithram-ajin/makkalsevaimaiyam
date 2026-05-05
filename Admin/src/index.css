@@ -4,8 +4,8 @@
 
 :root {
   --font-poppins: 'Poppins', sans-serif;
-  --brand-primary: 25 166 132;
-  --brand-primary-hover: 36 135 112;
+  --brand-primary: 91 124 250;
+  --brand-primary-hover: 75 105 220;
 }
 
 
@@ -33,7 +33,7 @@
 
 /* SimpleBar customizations */
 .simplebar-scrollbar:before {
-  background: #19A684 !important; /* green thumb */
+  background: #5B7CFA !important; /* blue thumb */
   border-radius: 6px;
 }
 

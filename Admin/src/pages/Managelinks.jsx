@@ -711,7 +711,7 @@ function Managelinks() {
                             <button
                                 type="button"
                                 onClick={handleAddForm}
-                                className="flex items-center justify-center w-8 h-8 border rounded bg-green-600 text-white text-sm cursor-pointer"
+                                className="flex items-center justify-center w-8 h-8 border rounded bg-blue-600 text-white text-sm cursor-pointer"
                             >
                                 +
                             </button>
@@ -727,7 +727,7 @@ function Managelinks() {
                             </button>
                             <button
                                 onClick={handleSubmit}
-                                className="px-4 py-1 bg-green-600 text-white rounded cursor-pointer"
+                                className="px-4 py-1 bg-blue-600 text-white rounded cursor-pointer"
                             >
                                 {editingLinkId ? "Update" : "Save"}
                             </button>

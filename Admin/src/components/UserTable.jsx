@@ -401,7 +401,7 @@ useEffect(() => {
       cell: ({ row }) => (
         <span
           className={`px-2 py-1 rounded text-xs ${row.original.status === "active"
-            ? "bg-green-100 text-green-600"
+            ? "bg-blue-100 text-blue-600"
             : row.original.status === "new"
               ? "bg-blue-100 text-blue-600"
               : "bg-red-100 text-red-600"
@@ -455,7 +455,7 @@ useEffect(() => {
                         onClick={() => { setShowForm(true); setActivemode(true); setSelectedUser(user); }}
                         className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
                       >
-                        <CheckCircleIcon className="h-5 w-5 text-green-500" />
+                        <CheckCircleIcon className="h-5 w-5 text-blue-500" />
                         Active User
                       </MenuItem>
                 }
@@ -465,7 +465,7 @@ useEffect(() => {
                   onClick={() => { setShowForm(true); setSelectedUser(user); }}
                   className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
                 >
-                  <PencilSquareIcon className="h-5 w-5 text-green-500" />
+                  <PencilSquareIcon className="h-5 w-5 text-blue-500" />
                   Edit Details
                 </MenuItem>
 
@@ -638,7 +638,7 @@ useEffect(() => {
               setGlobalFilter(value);
               fetchUsers(1, value); // always fetch page 1 with search term
             }}
-            className="w-full sm:w-2/3 md:w-3/4 lg:w-[400px]  px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#19A684] outline-none"
+            className="w-full sm:w-2/3 md:w-3/4 lg:w-[400px]  px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
           />
 
 
@@ -853,7 +853,7 @@ useEffect(() => {
                       key={option.id}
                       value={option.id}
                       className={({ active }) =>
-                        `relative cursor-pointer select-none py-2 pl-4 pr-4 rounded-lg mx-1 ${active ? "bg-green-100 text-green-900" : "text-gray-700"
+                        `relative cursor-pointer select-none py-2 pl-4 pr-4 rounded-lg mx-1 ${active ? "bg-blue-100 text-blue-900" : "text-gray-700"
                         }`
                       }
                     >
@@ -1139,7 +1139,7 @@ useEffect(() => {
               <select
                 value={bdo}
                 onChange={(e) => setBdo(e.target.value)}
-                className="w-full flex items-center justify-between rounded-lg border border-teal-400 bg-white px-3 py-2 text-sm sm:text-base text-left cursor-pointer hover:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 transition-all"
+                className="w-full flex items-center justify-between rounded-lg border border-blue-400 bg-white px-3 py-2 text-sm sm:text-base text-left cursor-pointer hover:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all"
               >
                 <option value="">Select BDO </option>
                 {staff.map((member) => {
@@ -1175,7 +1175,7 @@ useEffect(() => {
               </button>
               <button
                 onClick={handleRenew}
-                className="px-4 py-2 bg-teal-500 text-white rounded-full   hover:bg-teal-600 cursor-pointer"
+                className="px-4 py-2 bg-blue-500 text-white rounded-full   hover:bg-blue-600 cursor-pointer"
               >
                 Save
               </button>
@@ -1203,7 +1203,7 @@ useEffect(() => {
               <select
                 value={notifitcationtype}
                 onChange={(e) => setNotifitcationtype(e.target.value)}
-                className="border-2 border-gray-300 uppercase rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#c5e8df  ]"
+                className="border-2 border-gray-300 uppercase rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-100"
               >
                 <option value="notification">Notification</option>
                 <option value="Promotion">Promotion</option>
@@ -1215,14 +1215,14 @@ useEffect(() => {
                 placeholder="Enter title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="border-2 border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#c5e8df]"
+                className="border-2 border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-100"
               />
 
               <textarea
                 placeholder="Enter message"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="border-2 border-gray-300 rounded-md px-3 py-2 h-24 resize-none focus:outline-none focus:ring-2 focus:ring-[#c5e8df]"
+                className="border-2 border-gray-300 rounded-md px-3 py-2 h-24 resize-none focus:outline-none focus:ring-2 focus:ring-blue-100"
               />
               <div className="flex justify-end gap-3 mt-3">
                 <button
@@ -1234,7 +1234,7 @@ useEffect(() => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#19A684] text-white rounded-lg hover:bg-[#09836a] cursor-pointer"
+                  className="px-4 py-2 bg-[#5B7CFA] text-white rounded-lg hover:bg-[#4B69DC] cursor-pointer"
                 >
                   Send
                 </button>

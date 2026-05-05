@@ -237,7 +237,7 @@ function ViewEditTools() {
         <div className="fixed inset-0 flex items-center justify-center z-50 bg-black/40">
           <div className="bg-white rounded-lg shadow-lg w-[550px]">
             {/* Modal Header */}
-            <div className="bg-teal-600 text-white px-4 py-3 flex justify-between items-center rounded-t-lg">
+            <div className="bg-blue-600 text-white px-4 py-3 flex justify-between items-center rounded-t-lg">
               <h2 className="text-lg font-semibold">
                 {isEditMode ? "Edit tool" : "Add a new tool"}
               </h2>
@@ -272,7 +272,7 @@ function ViewEditTools() {
                   className="border rounded px-3 py-2 text-gray-600 flex items-center justify-between w-full cursor-pointer"
                 >
                   {file ? file.name : "Upload Icon"}
-                  <Upload color="#009689" className="ml-2" />
+                  <Upload color="#5B7CFA" className="ml-2" />
                 </button>
               </div>
 
@@ -324,7 +324,7 @@ function ViewEditTools() {
             {/* Modal Footer */}
             <div className="flex justify-center gap-4 pb-6">
               <button
-                className="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded cursor-pointer"
+                className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded cursor-pointer"
                 onClick={handleSave}
               >
                 Save
@@ -346,7 +346,7 @@ function ViewEditTools() {
           Category
         </label>
         <select
-          className="w-full rounded-md border border-teal-300 bg-gray-50 px-3 py-2 text-sm text-black shadow-sm focus:border-teal-500 focus:ring focus:ring-teal-200 focus:ring-opacity-50"
+          className="w-full rounded-md border border-blue-300 bg-gray-50 px-3 py-2 text-sm text-black shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
           value={selectedTool}
           onChange={(e) => setSelectedTool(e.target.value)}
         >
@@ -369,8 +369,8 @@ function ViewEditTools() {
                 key={sub._id}
                 onClick={() => setSelectedSubtool(sub._id)}
                 className={`px-3 py-1.5 text-sm rounded-md border cursor-pointer ${selectedSubtool === sub._id
-                  ? "bg-teal-500 text-white"
-                  : "border-teal-400 text-teal-500 hover:bg-teal-50"
+                  ? "bg-blue-500 text-white"
+                  : "border-blue-400 text-blue-500 hover:bg-blue-50"
                   }`}
               >
                 {sub.name}
@@ -392,7 +392,7 @@ function ViewEditTools() {
                 filteredLinks.map((item) => (
                   <div
                     key={item._id}
-                    className="bg-teal-500 text-white rounded-xl shadow-lg flex flex-col"
+                    className="bg-blue-500 text-white rounded-xl shadow-lg flex flex-col"
                   >
                     <div className="p-4 flex justify-center items-center">
                       {item.image?.contentType && item.image?.data ? (
@@ -406,13 +406,13 @@ function ViewEditTools() {
                       )}
 
                     </div>
-                    <div className="bg-white text-teal-600 text-center px-2 py-1 text-xs font-medium">
+                    <div className="bg-white text-blue-600 text-center px-2 py-1 text-xs font-medium">
                       {item.name || "Uploaded Image"}
                     </div>
                     <div className="grid grid-cols-2">
                       <button
                         onClick={() => handleEdit(item)}
-                        className="bg-teal-600 text-white py-2 flex justify-center items-center gap-1 hover:bg-teal-700 rounded-bl-xl cursor-pointer"
+                        className="bg-blue-600 text-white py-2 flex justify-center items-center gap-1 hover:bg-blue-700 rounded-bl-xl cursor-pointer"
                       >
                         <Edit size={14} /> Edit
                       </button>

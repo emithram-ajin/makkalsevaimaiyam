@@ -15,7 +15,7 @@ const SendMessage = () => {
       {/* Button to open modal */}
       <button
         onClick={() => setIsOpen(true)}
-        className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 cursor-pointer"
+        className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 cursor-pointer"
       >
         Open Popup
       </button>
@@ -31,13 +31,13 @@ const SendMessage = () => {
                 placeholder="Enter title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-400"
+                className="border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
               />
               <textarea
                 placeholder="Enter message"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="border rounded-md px-3 py-2 h-24 resize-none focus:outline-none focus:ring-2 focus:ring-green-400"
+                className="border rounded-md px-3 py-2 h-24 resize-none focus:outline-none focus:ring-2 focus:ring-blue-400"
               />
               <div className="flex justify-end gap-3 mt-3">
                 <button
@@ -49,7 +49,7 @@ const SendMessage = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 cursor-pointer"
+                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 cursor-pointer"
                 >
                   Save
                 </button>

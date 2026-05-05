@@ -131,14 +131,14 @@ const Scrollnotification = () => {
             <textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="w-[400px] sm:w-[90%] md:w-1/2 h-50 border-2 border-[#87d1c0] rounded-lg p-3 focus:ring-1 focus:ring-[#80d0bd] outline-none bg-[#EFEFEF]"
+              className="w-[400px] sm:w-[90%] md:w-1/2 h-50 border-2 border-[#A5B4FC] rounded-lg p-3 focus:ring-1 focus:ring-[#818CF8] outline-none bg-[#EFEFEF]"
               required
             />
           </div>
 
           <button
             type="submit"
-            className="px-6 py-2 bg-[#19A684] text-white rounded-lg hover:bg-[#118268] cursor-pointer"
+            className="px-6 py-2 bg-[#5B7CFA] text-white rounded-lg hover:bg-[#4A6CF0] cursor-pointer"
           >
             Send to users
           </button>
@@ -151,7 +151,7 @@ const Scrollnotification = () => {
       <div className="overflow-x-auto flex justify-start mt-20">
         <table className="w-[800px] max-w-full border-collapse rounded-lg overflow-hidden shadow-md text-sm">
           <thead>
-            <tr className="bg-[#19A684] text-white uppercase border ">
+            <tr className="bg-[#5B7CFA] text-white uppercase border ">
               <th className="px-3 py-2 text-left border border-r-emerald-50 ">Sl No</th>
               <th className="px-3 py-2 text-left border border-r-emerald-50 ">Scroll Title</th>
               <th className="px-3 py-2 text-left border border-r-emerald-50">Priority</th>
@@ -197,7 +197,7 @@ const Scrollnotification = () => {
       {isOpen && (
         <div className="fixed inset-0 flex items-center justify-center bg-black/40 backdrop-blur-sm z-50">
           <div className="bg-[#e9eef2] w-[400px] rounded-lg shadow-lg overflow-hidden">
-            <div className="flex justify-between items-center bg-[#19A684] text-white px-4 py-4">
+            <div className="flex justify-between items-center bg-[#5B7CFA] text-white px-4 py-4">
               <h2 className="font-semibold ml-20">Edit Scroll Notification</h2>
               <button onClick={() => setIsOpen(false)}>
                 <X size={18} className="text-white" />
@@ -210,14 +210,14 @@ const Scrollnotification = () => {
                 placeholder="Title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full border border-gray-400 rounded px-3 py-2 bg-[#FFFFFF] text-sm focus:outline-none focus:ring focus:ring-teal-300"
+                className="w-full border border-gray-400 rounded px-3 py-2 bg-[#FFFFFF] text-sm focus:outline-none focus:ring focus:ring-blue-300"
               />
               <input
                 type="text"
                 placeholder="Priority"
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
-                className="w-full border border-gray-400 rounded px-3 py-2 bg-[#FFFFFF] text-sm focus:outline-none focus:ring focus:ring-teal-300"
+                className="w-full border border-gray-400 rounded px-3 py-2 bg-[#FFFFFF] text-sm focus:outline-none focus:ring focus:ring-blue-300"
               />
 
               <textarea
@@ -226,7 +226,7 @@ const Scrollnotification = () => {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)} // <-- update state on change
                 rows={5}
-                className="w-full border border-gray-400 rounded px-3 py-2 bg-[#FFFFFF] text-sm focus:outline-none focus:ring focus:ring-teal-300"
+                className="w-full border border-gray-400 rounded px-3 py-2 bg-[#FFFFFF] text-sm focus:outline-none focus:ring focus:ring-blue-300"
               />
             </div>
 
@@ -234,7 +234,7 @@ const Scrollnotification = () => {
               <button
                 onClick={handleUpdate}
                 disabled={loading || !scrollId}
-                className="bg-green-500 text-white px-4 py-1 rounded hover:bg-green-600 cursor-pointer"
+                className="bg-blue-500 text-white px-4 py-1 rounded hover:bg-blue-600 cursor-pointer"
               >
                 {loading ? "Updating..." : "Update"}
               </button>

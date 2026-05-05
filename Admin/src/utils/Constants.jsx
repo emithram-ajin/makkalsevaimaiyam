@@ -4,7 +4,7 @@ import Swal from "sweetalert2";
 export function Loading1() {
     return (
         <div className="flex items-center justify-center h-64">
-            <ClipLoader color="#19A684" size={50} />
+            <ClipLoader color="#5B7CFA" size={50} />
         </div>
     );
 }
@@ -22,7 +22,7 @@ export async function Confirm1({
         icon: "warning",
         showCancelButton: true,
         confirmButtonColor: confirmColor,
-        cancelButtonColor: "#3085d6",
+        cancelButtonColor: "#5B7CFA",
         confirmButtonText: confirmText,
         cancelButtonText: cancelText,
     });
@@ -33,7 +33,7 @@ export async function ConfirmSuccess({
   message = "Do you want to continue?",
   confirmText = "Yes",
   cancelText = "No",
-  confirmColor = "#28a745", // green
+  confirmColor = "#5B7CFA", // blue
 } = {}) {
   const result = await Swal.fire({
     title,

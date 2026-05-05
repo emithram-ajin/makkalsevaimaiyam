@@ -104,7 +104,7 @@ export default function ForgotPasswordFlow() {
 
             <button
               onClick={verifyOtp}
-              className="bg-green-600 text-white px-4 py-2 rounded w-full cursor-pointer"
+              className="bg-blue-600 text-white px-4 py-2 rounded w-full cursor-pointer"
             >
               Verify OTP
             </button>

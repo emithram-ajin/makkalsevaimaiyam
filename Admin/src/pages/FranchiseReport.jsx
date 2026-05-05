@@ -223,10 +223,10 @@ function FranchiseReport() {
             <p className="text-2xl font-bold text-gray-900">
               {filteredCustomers.length}
             </p>
-            <span className="text-xs font-semibold text-[rgb(var(--brand-primary))] bg-green-50 px-2 py-0.5 rounded-full">
+            <span className="text-xs font-semibold text-[rgb(var(--brand-primary))] bg-blue-50 px-2 py-0.5 rounded-full">
               +12%
             </span>
-            <div className="bg-green-50 p-1.5 rounded-md text-[rgb(var(--brand-primary))]">
+            <div className="bg-blue-50 p-1.5 rounded-md text-[rgb(var(--brand-primary))]">
               <Users size={18} />
             </div>
           </div>
@@ -244,10 +244,10 @@ function FranchiseReport() {
                 .reduce((sum, c) => sum + c.payment, 0)
                 .toLocaleString()}
             </p>
-            <span className="text-xs font-semibold text-[rgb(var(--brand-primary))] bg-green-50 px-2 py-0.5 rounded-full">
+            <span className="text-xs font-semibold text-[rgb(var(--brand-primary))] bg-blue-50 px-2 py-0.5 rounded-full">
               +18%
             </span>
-            <div className="bg-green-50 p-1.5 rounded-md text-[rgb(var(--brand-primary))]">
+            <div className="bg-blue-50 p-1.5 rounded-md text-[rgb(var(--brand-primary))]">
               <IndianRupee size={18} />
             </div>
           </div>

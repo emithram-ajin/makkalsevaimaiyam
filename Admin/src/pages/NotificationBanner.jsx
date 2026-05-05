@@ -103,7 +103,7 @@ function NotificationBanner() {
             return (
               <span
                 key={opt}
-                className="flex items-center gap-1 bg-emerald-600 text-white px-3 py-1 rounded-full text-sm"
+                className="flex items-center gap-1 bg-blue-600 text-white px-3 py-1 rounded-full text-sm"
               >
                 {label}
                 <button onClick={() => removeOption(opt)}>
@@ -142,7 +142,7 @@ function NotificationBanner() {
                   <>
                     <button
                       onClick={handleAddInput}
-                      className="p-2 bg-green-500 text-white rounded-md hover:bg-[rgb(var(--brand-primary-hover))] cursor-pointer"
+                      className="p-2 bg-blue-500 text-white rounded-md hover:bg-[rgb(var(--brand-primary-hover))] cursor-pointer"
                     >
                       <Plus size={18} />
                     </button>

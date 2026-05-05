@@ -64,7 +64,7 @@ const TrainingTable = ({ filter = {} }) => {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search by User or Trainer"
-                    className="px-3 py-2 border rounded-md w-64 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="px-3 py-2 border rounded-md w-64 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
                 <button
                     onClick={() => setSearch("")}
@@ -81,7 +81,7 @@ const TrainingTable = ({ filter = {} }) => {
                         <table className="min-w-full bg-white">
                             {/* mb-[50px] */}
                             <thead>
-                                <tr className="bg-[#19A684] text-white text-sm">
+                                <tr className="bg-[#5B7CFA] text-white text-sm">
                                     <th className="p-3  text-left border-r">User Profile</th>
                                     <th className="p-3 text-left border-r">Trainer Profile</th>
                                     <th className="p-3 text-left border-r">Rating</th>
@@ -129,7 +129,7 @@ const TrainingTable = ({ filter = {} }) => {
                                         {/* Status */}
                                         <td className="p-3">
                                             {tr.status === "completed" ? (
-                                                <span className="flex items-center gap-1 text-green-600 font-semibold">
+                                                <span className="flex items-center gap-1 text-blue-600 font-semibold">
                                                     <CheckCircle2 className="h-5 w-5" />
                                                     Completed
                                                 </span>

@@ -32,7 +32,7 @@ function ServiceItem({ title, icon }) {
 
 export default function ServicesSection() {
   return (
-    <section id="services-section" className="py-24 bg-white">
+    <section className="pt-6 pb-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="mb-16 space-y-6">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900">

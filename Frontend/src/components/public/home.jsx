@@ -28,7 +28,7 @@ function Home() {
       <ToastContainer position="top-right" autoClose={3000} />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[#F8FAFF] h-[calc(100vh-5rem)] md:h-[calc(100vh-6rem)] flex items-center border-b border-gray-100">
+      <section id="hero-section" className="relative overflow-hidden bg-[#F8FAFF] h-[calc(100vh-5rem)] md:h-[calc(100vh-6rem)] flex items-center border-b-8 border-[rgb(var(--brand-primary))]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             {/* Left Content */}
@@ -79,12 +79,12 @@ function Home() {
             </div>
 
             {/* Right Image */}
-            <div className="relative hidden lg:block">
+            <div className="hidden lg:block absolute bottom-0 right-[5%] h-[85%] xl:h-[90%] w-auto z-0">
               <div className="absolute inset-0 bg-blue-100 rounded-full blur-3xl opacity-20 -z-10 transform scale-110"></div>
               <img
                 src="/Asset 39@2x.webp"
                 alt="DigiMitram Team"
-                className="w-full h-auto max-h-[70vh] object-contain rounded-2xl transform hover:scale-[1.02] transition-transform duration-500"
+                className="h-full w-auto object-contain object-bottom transform hover:scale-[1.02] transition-transform duration-500"
                 onError={(e) => {
                   e.target.onerror = null;
                   e.target.src = "/Asset 39@2x.webp";
@@ -96,13 +96,19 @@ function Home() {
       </section>
 
       {/* Render About Component as a Section */}
-      <div id="about-section">
+      <div id="about-section" className="pt-4 scroll-mt-24">
         <About isSection={true} />
       </div>
 
-      <ServicesSection />
+      <div id="services-section" className="scroll-mt-24">
+        <ServicesSection />
+      </div>
+      
       <Testimonials />
-      <Contact isSection={true} />
+      
+      <div id="contact-section" className="scroll-mt-24">
+        <Contact isSection={true} />
+      </div>
     </div>
   );
 }

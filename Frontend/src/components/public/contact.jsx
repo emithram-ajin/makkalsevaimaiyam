@@ -102,7 +102,7 @@ function Contact({ isSection = false }) {
   };
 
   return (
-    <div id="contact-section" className="bg-white min-h-screen">
+    <div className={`bg-white ${!isSection ? "min-h-screen" : "h-auto"}`}>
       <ToastContainer position="top-right" autoClose={3000} />
       
       {!isSection && (
@@ -130,7 +130,7 @@ function Contact({ isSection = false }) {
             
             <div className="space-y-6">
               {[
-                { icon: Phone, title: "Phone", content: ["+91 95392 71222", "+91 96452 70444"] },
+                { icon: Phone, title: "Phone", content: ["+91 70257 47777", "+91 90488 53222"] },
                 { icon: Mail, title: "Email", content: ["digimitram@gmail.com"] },
                 { icon: MapPin, title: "Address", content: ["DD Vyapar Bhavan, KP Vallon Rd", "Kadavanthra, Kochi, Ernakulam", "Pincode: 682020"] },
                 { icon: Clock, title: "Business Hours", content: ["Mon - Sat: 9:00 AM - 6:00 PM", "Sunday: Closed"] }

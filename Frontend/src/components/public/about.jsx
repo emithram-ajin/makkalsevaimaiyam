@@ -73,8 +73,8 @@ function About({ isSection = false }) {
 
   return (
     <div className="bg-white min-h-screen font-outfit">
-      {/* Blue Horizontal Line */}
-      <div className="w-full h-2 bg-[rgb(var(--brand-primary))]"></div>
+      {/* Blue Horizontal Line - Only for standalone page */}
+      {!isSection && <div className="w-full h-2 bg-[rgb(var(--brand-primary))]"></div>}
 
       {!isSection && (
         <div className="bg-gray-50 py-4 px-4 md:px-12 border-b border-gray-100">
@@ -130,7 +130,7 @@ function About({ isSection = false }) {
       )}
 
       {/* Why Choose Us */}
-      <section className="py-12 bg-white">
+      <section className={`${isSection ? "pt-4 pb-12" : "py-12"} bg-white`}>
         <div className="max-w-7xl mx-auto px-4 md:px-12 text-center">
           <div className="mb-10 space-y-6">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900">

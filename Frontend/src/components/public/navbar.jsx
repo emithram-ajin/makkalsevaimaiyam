@@ -1,59 +1,72 @@
-import React, { useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { NavLink, useNavigate, useLocation } from "react-router-dom";
 
 export default function Navbar() {
   const navItems = [
-    { label: "Home", path: "/" },
-    { label: "About", path: "/about" },
-    { label: "Services", path: "/services" },
-    { label: "Contact", path: "/contact" },
+    { label: "Home", path: "/", id: "hero-section" },
+    { label: "About", path: "/about", id: "about-section" },
+    { label: "Services", path: "/services", id: "services-section" },
+    { label: "Contact", path: "/contact", id: "contact-section" },
   ];
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("Home");
   const navigate = useNavigate();
+  const location = useLocation();
 
-  const handleAboutClick = (e) => {
-    const aboutSection = document.getElementById("about-section");
-    if (window.location.pathname === "/" && aboutSection) {
+  // Track active section on scroll
+  useEffect(() => {
+    if (location.pathname !== "/") return;
+
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 100;
+
+      for (const item of navItems) {
+        const section = document.getElementById(item.id);
+        if (section) {
+          const { offsetTop, offsetHeight } = section;
+          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+            setActiveSection(item.label);
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [location.pathname]);
+
+  const handleNavClick = (e, item) => {
+    if (item.label === "Home") {
       e.preventDefault();
-      aboutSection.scrollIntoView({ behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setActiveSection("Home");
       setMenuOpen(false);
+      return;
     }
-  };
 
-  const handleServicesClick = (e) => {
-    const servicesSection = document.getElementById("services-section");
-    if (window.location.pathname === "/" && servicesSection) {
+    const section = document.getElementById(item.id);
+    if (location.pathname === "/" && section) {
       e.preventDefault();
-      servicesSection.scrollIntoView({ behavior: "smooth" });
+      section.scrollIntoView({ behavior: "smooth" });
+      setActiveSection(item.label);
       setMenuOpen(false);
-    }
-  };
-
-  const handleContactClick = (e) => {
-    const contactSection = document.getElementById("contact-section");
-    if (window.location.pathname === "/" && contactSection) {
-      e.preventDefault();
-      contactSection.scrollIntoView({ behavior: "smooth" });
+    } else {
       setMenuOpen(false);
     }
   };
 
   return (
-    <nav className="bg-white w-full sticky top-0 z-50 transition-all duration-300">
+    <nav className="bg-white w-full sticky top-0 z-50 transition-all duration-300 border-b border-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20 md:h-24">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
-            <NavLink to="/" className="flex items-center gap-2">
+            <NavLink to="/" onClick={() => setActiveSection("Home")} className="flex items-center gap-2">
               <img
                 src="/digimithramlogo.png"
                 alt="DigiMitram Logo"
                 className="h-10 md:h-12 w-auto object-contain"
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.src = "/digimithramlogo.png";
-                }}
               />
             </NavLink>
           </div>
@@ -65,18 +78,10 @@ export default function Navbar() {
                 <NavLink
                   key={item.label}
                   to={item.path}
-                  onClick={
-                    item.label === "About"
-                      ? handleAboutClick
-                      : item.label === "Services"
-                      ? handleServicesClick
-                      : item.label === "Contact"
-                      ? handleContactClick
-                      : undefined
-                  }
-                  className={({ isActive }) =>
+                  onClick={(e) => handleNavClick(e, item)}
+                  className={() =>
                     `text-[15px] lg:text-base font-medium transition-colors duration-200 ${
-                      isActive && item.label !== "About" && item.label !== "Services" && item.label !== "Contact"
+                      activeSection === item.label
                         ? "text-[rgb(var(--brand-primary))] font-semibold"
                         : "text-gray-600 hover:text-[rgb(var(--brand-primary))]"
                     }`
@@ -126,21 +131,11 @@ export default function Navbar() {
             <NavLink
               key={item.label}
               to={item.path}
-              onClick={(e) => {
-                if (item.label === "About") {
-                  handleAboutClick(e);
-                } else if (item.label === "Services") {
-                  handleServicesClick(e);
-                } else if (item.label === "Contact") {
-                  handleContactClick(e);
-                } else {
-                  setMenuOpen(false);
-                }
-              }}
-              className={({ isActive }) =>
+              onClick={(e) => handleNavClick(e, item)}
+              className={() =>
                 `block px-3 py-3 rounded-md text-base font-medium ${
-                  isActive && item.label !== "About" && item.label !== "Services" && item.label !== "Contact"
-                    ? "text-[rgb(var(--brand-primary))] bg-blue-50"
+                  activeSection === item.label
+                    ? "text-[rgb(var(--brand-primary))] bg-blue-50 font-semibold"
                     : "text-gray-600 hover:text-[rgb(var(--brand-primary))] hover:bg-gray-50"
                 }`
               }

@@ -114,11 +114,11 @@ const Downloadform = () => {
       <div className="bg-white rounded-lg w-full max-w-[800px] p-4 sm:p-6 mx-3 sm:mx-0">
 
         {/* Title */}
-        <h1 className="text-2xl sm:text-3xl font-bold text-center text-[#31C4A8]">
+        <h1 className="text-2xl sm:text-3xl font-bold text-center text-[#3B82F6]">
           Download Forms
         </h1>
 
-        <div className="w-24 sm:w-32 h-0.5 bg-[#31C4A8] mx-auto my-2"></div>
+        <div className="w-24 sm:w-32 h-0.5 bg-[#3B82F6] mx-auto my-2"></div>
 
         {/* Search */}
         <div className="flex items-center gap-3 mt-6">
@@ -144,9 +144,9 @@ const Downloadform = () => {
             <div key={pdf._id} className="flex gap-3 items-center">
 
               {/* File Name */}
-              <div className="flex-1 bg-[#EEF8F7] border border-[#31C4A8] rounded-lg px-3 py-2 shadow-sm hover:shadow-md transition">
+              <div className="flex-1 bg-[#F0F7FF] border border-[#3B82F6] rounded-lg px-3 py-2 shadow-sm hover:shadow-md transition">
                 <span
-                  className="text-sm font-medium text-[#31C4A8] truncate block"
+                  className="text-sm font-medium text-[#3B82F6] truncate block"
                   title={pdf.name}
                 >
                   {pdf.name || "Untitled PDF"}
@@ -157,10 +157,10 @@ const Downloadform = () => {
               <button
                 onClick={() => handleDownload(pdf._id, pdf.name)}
                 disabled={downloadingId === pdf._id}
-                className="flex items-center justify-center w-10 h-10 rounded-md bg-[#EEF8F7] border border-[#31C4A8] text-[#31C4A8] hover:bg-[#E6F7F4] transition shadow-sm hover:shadow-md disabled:opacity-50 cursor-pointer"
+                className="flex items-center justify-center w-10 h-10 rounded-md bg-[#F0F7FF] border border-[#3B82F6] text-[#3B82F6] hover:bg-[#E0EBFF] transition shadow-sm hover:shadow-md disabled:opacity-50 cursor-pointer"
               >
                 {downloadingId === pdf._id ? (
-                  <div className="w-4 h-4 border-2 border-[#31C4A8] border-t-transparent rounded-full animate-spin"></div>
+                  <div className="w-4 h-4 border-2 border-[#3B82F6] border-t-transparent rounded-full animate-spin"></div>
                 ) : (
                   <Download size={20} />
                 )}
@@ -172,7 +172,7 @@ const Downloadform = () => {
           {/* Loading */}
           {loading && (
             <div className="flex justify-center items-center py-4">
-              <div className="w-8 h-8 border-2 border-[#31C4A8] border-t-transparent rounded-full animate-spin"></div>
+               <div className="w-8 h-8 border-2 border-[#3B82F6] border-t-transparent rounded-full animate-spin"></div>
             </div>
           )}
 

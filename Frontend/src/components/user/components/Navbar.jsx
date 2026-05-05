@@ -125,17 +125,17 @@ export default function Navbar() {
                 {/* Desktop/Tablet Middle Section - Show all buttons (768px and above) */}
                 <div className="hidden md:flex items-center gap-3 lg:gap-5 flex-grow justify-center">
                     <a onClick={() => { navigate("") }} className="inline-block">
-                        <Home className="w-6 h-6 text-[#2FC0AB] cursor-pointer" />
+                        <Home className="w-6 h-6 text-[#3B82F6] cursor-pointer" />
                     </a>
                     <a
                         href="https://course.eservicetraining.com/web/login"
                         target="_blank"
-                        className="px-4 py-1 rounded-md transition text-md font-semibold cursor-pointer whitespace-nowrap bg-[#EEF8F7] text-[#2FC0AB] border-2 border-[#B3E5DA] hover:bg-[#64CCB3] hover:text-white">
+                        className="px-4 py-1 rounded-md transition text-md font-semibold cursor-pointer whitespace-nowrap bg-[#F0F7FF] text-[#3B82F6] border-2 border-[#BEE3F8] hover:bg-[#3B82F6] hover:text-white">
                         Courses
                     </a>
 
                     <button
-                        className=" px-4 py-1 rounded-md transition text-md font-semibold cursor-pointer whitespace-nowrap bg-[#EEF8F7] text-[#2FC0AB] border-2 border-[#B3E5DA] hover:bg-[#64CCB3] hover:text-white "
+                        className=" px-4 py-1 rounded-md transition text-md font-semibold cursor-pointer whitespace-nowrap bg-[#F0F7FF] text-[#3B82F6] border-2 border-[#BEE3F8] hover:bg-[#3B82F6] hover:text-white "
                         onClick={() => setOpenModal({ component: <Downloadform /> })}
                     >
                         Forms
@@ -143,33 +143,25 @@ export default function Navbar() {
 
 
                     <button
-                        className="px-4 py-1 rounded-md transition text-md font-semibold cursor-pointer whitespace-nowrap bg-[#EEF8F7] text-[#2FC0AB] border-2 border-[#B3E5DA] hover:bg-[#64CCB3] hover:text-white"
+                        className="px-4 py-1 rounded-md transition text-md font-semibold cursor-pointer whitespace-nowrap bg-[#F0F7FF] text-[#3B82F6] border-2 border-[#BEE3F8] hover:bg-[#3B82F6] hover:text-white"
                         onClick={() => setOpenModal({ component: <Posters />, size: "lg" })}
                     >
                         Posters
                     </button>
 
                     <button
-                        className="px-4 py-1 rounded-md transition text-md font-semibold cursor-pointer whitespace-nowrap bg-[#EEF8F7] text-[#2FC0AB] border-2 border-[#B3E5DA] hover:bg-[#64CCB3] hover:text-white"
+                        className="px-4 py-1 rounded-md transition text-md font-semibold cursor-pointer whitespace-nowrap bg-[#F0F7FF] text-[#3B82F6] border-2 border-[#BEE3F8] hover:bg-[#3B82F6] hover:text-white"
                         onClick={() => setOpenModal({ component: <Receipt />, size: "ml" })}
                     >
                         Receipt
                     </button>
                 </div>
 
-                <PopupModal
-                    isOpen={!!openModal}
-                    onClose={() => setOpenModal(null)}
-                    size={openModal?.size || "md"}
-                >
-                    {openModal?.component}
-                </PopupModal>
-
 
                 {/* Mobile Middle Section - Only Home Icon (below 768px) */}
                 <div className="flex md:hidden items-center flex-grow justify-center">
                     <a href="/user" className="inline-block">
-                        <Home className="w-6 h-6 text-[#64CCB3] cursor-pointer" />
+                        <Home className="w-6 h-6 text-[#3B82F6] cursor-pointer" />
                     </a>
                 </div>
 
@@ -191,7 +183,7 @@ export default function Navbar() {
                     </button>
 
                     {/* Profile Image */}
-                    <div className="w-12 h-12 relative rounded-full border-3 border-[#E8F5F4] overflow-hidden flex-shrink-0 cursor-pointer animate-flipWithDelay"
+                    <div className="w-12 h-12 relative rounded-full border-3 border-[#EBF4FF] overflow-hidden flex-shrink-0 cursor-pointer animate-flipWithDelay"
                         onClick={() => setOpenModal({ component: <Userprofile Click={() => setOpenModal(false)} /> })}
                     >
                         {!imgLoaded && (
@@ -217,7 +209,7 @@ export default function Navbar() {
                 <div className="flex md:hidden items-center gap-3 flex-shrink-0">
                     {/* Profile Image */}
                     <div
-                        className="w-10 h-10 relative rounded-full border-3 border-[#E8F5F4] overflow-hidden flex-shrink-0 animate-profilePulse cursor-pointer"
+                        className="w-10 h-10 relative rounded-full border-3 border-[#EBF4FF] overflow-hidden flex-shrink-0 animate-profilePulse cursor-pointer"
                         onClick={() =>
                             setOpenModal({
                                 component: <Userprofile Click={() => setOpenModal(false)} />,
@@ -246,7 +238,7 @@ export default function Navbar() {
                     {/* Dropdown Toggle Button */}
                     <button
                         onClick={toggleDropdown}
-                        className="p-1 text-gray-500 hover:text-[#64CCB3] transition-colors cursor-pointer"
+                        className="p-1 text-gray-500 hover:text-[#3B82F6] transition-colors cursor-pointer"
                         aria-label="Menu"
                     >
                         {isDropdownOpen ? (
@@ -279,7 +271,7 @@ export default function Navbar() {
                         </div>
 
                         {/* Download Forms Button */}
-                        <button className="w-full border border-[#2FC0AB] text-[#2FC0AB] px-2 py-1 rounded-md hover:bg-[#64CCB3] hover:text-white transition font-semibold bg-[#EEF8F7] text-md cursor-pointer"
+                        <button className="w-full border border-[#3B82F6] text-[#3B82F6] px-2 py-1 rounded-md hover:bg-[#3B82F6] hover:text-white transition font-semibold bg-[#F0F7FF] text-md cursor-pointer"
                             onClick={() => {
                                 setIsDropdownOpen(false);
                                 setTimeout(() => {
@@ -291,7 +283,7 @@ export default function Navbar() {
                         </button>
 
                         {/* Posters Button */}
-                        <button className="w-full border border-[#2FC0AB] text-[#2FC0AB] px-2 py-1 rounded-md hover:bg-[#64CCB3] hover:text-white transition font-semibold bg-[#EEF8F7] text-md cursor-pointer"
+                        <button className="w-full border border-[#3B82F6] text-[#3B82F6] px-2 py-1 rounded-md hover:bg-[#3B82F6] hover:text-white transition font-semibold bg-[#F0F7FF] text-md cursor-pointer"
                             onClick={() => {
                                 setIsDropdownOpen(false);
                                 setTimeout(() => {
@@ -302,7 +294,7 @@ export default function Navbar() {
                             Posters
                         </button>
                         <button
-                            className="w-full px-4 py-1 rounded-md transition text-md font-semibold cursor-pointer whitespace-nowrap bg-[#EEF8F7] text-[#2FC0AB] border-2 border-[#B3E5DA] hover:bg-[#64CCB3] hover:text-white "
+                            className="w-full px-4 py-1 rounded-md transition text-md font-semibold cursor-pointer whitespace-nowrap bg-[#F0F7FF] text-[#3B82F6] border-2 border-[#BEE3F8] hover:bg-[#3B82F6] hover:text-white "
                             onClick={() => {
                                 setIsDropdownOpen(false);
                                 setTimeout(() => {
@@ -313,7 +305,7 @@ export default function Navbar() {
                             Receipt
                         </button>
                         <button
-                            className="w-full border border-[#2FC0AB] text-[#2FC0AB] px-2 py-1 rounded-md hover:bg-[#64CCB3] hover:text-white transition font-semibold bg-[#EEF8F7] text-md cursor-pointer"
+                            className="w-full border border-[#3B82F6] text-[#3B82F6] px-2 py-1 rounded-md hover:bg-[#3B82F6] hover:text-white transition font-semibold bg-[#F0F7FF] text-md cursor-pointer"
                             onClick={() => {
                                 window.open("https://course.eservicetraining.com/web/login", "_blank");
                             }}
@@ -323,8 +315,8 @@ export default function Navbar() {
                     </div>
                 </div>
             )}
-            <div className="w-full flex items-center justify-between py-3 bg-gradient-to-r from-[#24BD6F] to-[#3595C9] shadow-sm">
-                <span className="flex items-center gap-2 bg-white font-semibold text-lg text-[#268778] pl-4 pr-2 rounded-r-full">
+            <div className="w-full flex items-center justify-between py-3 bg-gradient-to-r from-[#3B82F6] to-[#6366F1] shadow-sm">
+                <span className="flex items-center gap-2 bg-white font-semibold text-lg text-[#3B82F6] pl-4 pr-2 rounded-r-full">
                     <TfiAnnouncement className="text-2xl " />
                     <span className="pl-2 pr-1">Latest Updates</span>
                 </span>
@@ -376,7 +368,14 @@ export default function Navbar() {
                     )}
                 </div>
             </div>
+            {/* Modal at the VERY END of the component */}
+            <PopupModal
+                isOpen={!!openModal}
+                onClose={() => setOpenModal(null)}
+                size={openModal?.size || "md"}
+            >
+                {openModal?.component}
+            </PopupModal>
         </div>
-
     );
 }

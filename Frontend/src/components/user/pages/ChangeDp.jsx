@@ -116,7 +116,7 @@ const ProfileCard = () => {
 
                     <div className="flex justify-center mb-8">
                         <div 
-                            className="relative w-[230px] h-[230px] rounded-full border-4 border-[#379b84] p-1 shadow-lg cursor-pointer group overflow-hidden"
+                            className="relative w-[230px] h-[230px] rounded-full border-4 border-[#3B82F6] p-1 shadow-lg cursor-pointer group overflow-hidden"
                             onClick={() => setShowPreview(true)}
                         >
                             <div className="w-full h-full rounded-full overflow-hidden relative">
@@ -150,7 +150,7 @@ const ProfileCard = () => {
                     <div className="flex justify-center gap-2.5">
                         <button
                             onClick={handleChoose}
-                            className="w-[180px] h-[40px] rounded-md bg-[#379b84] flex justify-center items-center font-bold text-white cursor-pointer"
+                            className="w-[180px] h-[40px] rounded-md bg-[#3B82F6] flex justify-center items-center font-bold text-white cursor-pointer"
                         >
                             Change DP
                         </button>
@@ -160,7 +160,7 @@ const ProfileCard = () => {
                             className={`w-[180px] h-[40px] rounded-md flex justify-center font-bold items-center text-white transition-all 
                                 ${loading || !selectedFile 
                                     ? "bg-gray-400 cursor-not-allowed" 
-                                    : "bg-[#379b84] hover:bg-[#2d826e] cursor-pointer"}`}
+                                    : "bg-[#3B82F6] hover:bg-[#2563EB] cursor-pointer"}`}
                         >
                             {loading ? "Updating..." : "Confirm DP"}
                         </button>
@@ -177,8 +177,8 @@ const ProfileCard = () => {
                     />
                 </div>
                 <div className="w-full max-w-[900px] px-4 ">
-                    <div className="flex items-start gap-3 rounded-lg border-t-4 border-green-400 bg-green-50 px-4 py-2 text-md text-green-800">
-                        <CircleAlert className="h-6 w-6 mt-0.5 text-green-600 flex-shrink-0" />
+                    <div className="flex items-start gap-3 rounded-lg border-t-4 border-blue-400 bg-blue-50 px-4 py-2 text-md text-blue-800">
+                        <CircleAlert className="h-6 w-6 mt-0.5 text-blue-600 flex-shrink-0" />
                         <p className="leading-relaxed">
                             <strong>Important:</strong> This photo is used in <strong>certificates</strong> and for major <strong>official purposes.</strong>
                             Please upload your <strong>own clear image.</strong> The image will be <strong>auto-cropped to 500 &times; 500 pixels.</strong>

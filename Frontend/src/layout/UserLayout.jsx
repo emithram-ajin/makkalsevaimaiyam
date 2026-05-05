@@ -9,7 +9,7 @@ export default function UserLayout() {
 
     <div className="flex flex-col h-screen w-full overflow-hidden">
       {/* Navbar always at top */}
-      <div className="flex-shrink-0 z-10">
+      <div className="flex-shrink-0 z-[100]">
         <Navbar />
       </div>
 

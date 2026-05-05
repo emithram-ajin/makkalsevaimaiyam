@@ -105,7 +105,7 @@ export default function ResetPassword() {
 
             <div className="flex justify-between">
               <button
-                className="bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 transition cursor-pointer"
+                className="bg-[#3B82F6] text-white py-2 px-4 rounded hover:bg-[#2563EB] transition cursor-pointer"
                 onClick={handleSubmit}
               >
                 Submit

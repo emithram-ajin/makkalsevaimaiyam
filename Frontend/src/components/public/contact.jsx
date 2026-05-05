@@ -18,16 +18,9 @@ function Contact({ isSection = false }) {
   const siteKey = "6LebTYYrAAAAACUW4X0bOsRWh4ZBkWxStx0uBPww";
   const recaptchaRef = useRef(null);
 
-  const handleRecaptchaChange = (token) => {
-    setFormData((prev) => ({
-      ...prev,
-      recaptchaToken: token,
-    }));
-  };
 
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isFormValid, setIsFormValid] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -47,33 +40,34 @@ function Contact({ isSection = false }) {
   const validateForm = () => {
     const newErrors = {};
     if (!formData.name.trim()) newErrors.name = "Full name is required";
-    if (formData.phone.trim() && !/^\+?[\d\s\-\(\)]{10,15}$/.test(formData.phone.trim())) {
-      newErrors.phone = "Please enter a valid phone number";
+    if (!formData.phone.trim()) {
+      newErrors.phone = "Phone number is required";
+    } else if (!/^\d{10}$/.test(formData.phone.trim().replace(/[\s\-\(\)\+]/g, ""))) {
+      newErrors.phone = "Please enter a valid 10-digit phone number";
     }
     if (!formData.message.trim()) newErrors.message = "Message is required";
     return newErrors;
   };
 
-  useEffect(() => {
-    const validationErrors = validateForm();
-    const noErrors = Object.keys(validationErrors).length === 0;
-    setIsFormValid(noErrors && !!formData.recaptchaToken);
-  }, [formData]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validateForm();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
-      toast.error("Please fix the errors before submitting.");
       return;
     }
+
     if (!formData.recaptchaToken) {
       toast.error("Please complete the reCAPTCHA.");
       return;
     }
-
+    
     setIsSubmitting(true);
+    sendFormData(formData.recaptchaToken);
+  };
+
+  const sendFormData = async (token) => {
     try {
       const response = await fetch(`${API_URL}/api/auth/register`, {
         method: "POST",
@@ -83,14 +77,14 @@ function Contact({ isSection = false }) {
           mobile: formData.phone.trim(),
           remark: formData.message.trim(),
           email: "",
-          source: "",
+          source: "Contact Form",
         }),
       });
 
       const result = await response.json();
-      if (!response.ok) throw new Error(result.message || "Registration failed");
+      if (!response.ok) throw new Error(result.message || "Message delivery failed");
 
-      toast.success(result.message || "Registered successfully!");
+      toast.success(result.message || "Message sent successfully!");
       setFormData({ name: "", phone: "", message: "", recaptchaToken: null });
       if (recaptchaRef.current) recaptchaRef.current.reset();
       setErrors({});
@@ -99,6 +93,13 @@ function Contact({ isSection = false }) {
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleRecaptchaChange = (token) => {
+    setFormData((prev) => ({
+      ...prev,
+      recaptchaToken: token,
+    }));
   };
 
   return (
@@ -173,8 +174,9 @@ function Contact({ isSection = false }) {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Name"
-                  className="w-full px-5 py-3 bg-[#F5F8FF] border-none rounded-xl focus:ring-2 focus:ring-blue-500 font-medium text-gray-900 placeholder:text-gray-400 transition-all text-sm"
+                  className={`w-full px-5 py-3 bg-[#F5F8FF] border-none rounded-xl focus:ring-2 font-medium text-gray-900 placeholder:text-gray-400 transition-all text-sm ${errors.name ? 'ring-2 ring-red-400' : 'focus:ring-blue-500'}`}
                 />
+                {errors.name && <p className="text-[10px] text-red-500 font-bold mt-1 px-1">{errors.name}</p>}
               </div>
 
               <div>
@@ -185,8 +187,9 @@ function Contact({ isSection = false }) {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="Phone"
-                  className="w-full px-5 py-3 bg-[#F5F8FF] border-none rounded-xl focus:ring-2 focus:ring-blue-500 font-medium text-gray-900 placeholder:text-gray-400 transition-all text-sm"
+                  className={`w-full px-5 py-3 bg-[#F5F8FF] border-none rounded-xl focus:ring-2 font-medium text-gray-900 placeholder:text-gray-400 transition-all text-sm ${errors.phone ? 'ring-2 ring-red-400' : 'focus:ring-blue-500'}`}
                 />
+                {errors.phone && <p className="text-[10px] text-red-500 font-bold mt-1 px-1">{errors.phone}</p>}
               </div>
 
               <div>
@@ -197,8 +200,9 @@ function Contact({ isSection = false }) {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="How can we help you?"
-                  className="w-full px-5 py-3 bg-[#F5F8FF] border-none rounded-xl focus:ring-2 focus:ring-blue-500 font-medium text-gray-900 placeholder:text-gray-400 transition-all resize-none text-sm"
+                  className={`w-full px-5 py-3 bg-[#F5F8FF] border-none rounded-xl focus:ring-2 font-medium text-gray-900 placeholder:text-gray-400 transition-all resize-none text-sm ${errors.message ? 'ring-2 ring-red-400' : 'focus:ring-blue-500'}`}
                 ></textarea>
+                {errors.message && <p className="text-[10px] text-red-500 font-bold mt-1 px-1">{errors.message}</p>}
               </div>
 
               <div className="flex justify-center py-2">
@@ -213,9 +217,9 @@ function Contact({ isSection = false }) {
 
               <button
                 type="submit"
-                disabled={!isFormValid || isSubmitting}
-                className={`w-full py-5 rounded-2xl font-black text-lg text-white shadow-xl transition-all flex items-center justify-center gap-3 cursor-pointer ${
-                  !isFormValid || isSubmitting
+                disabled={isSubmitting}
+                className={`w-full py-3.5 rounded-2xl font-black text-lg text-white shadow-xl transition-all flex items-center justify-center gap-3 cursor-pointer ${
+                  isSubmitting
                     ? "bg-gray-300 shadow-none cursor-not-allowed"
                     : "bg-gradient-to-r from-[#5B7CFA] to-[#2E21A1] hover:scale-[1.02] active:scale-[0.98] shadow-blue-200"
                 }`}

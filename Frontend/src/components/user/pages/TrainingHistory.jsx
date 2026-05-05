@@ -98,10 +98,10 @@ const TrainingHistory = ({ }) => {
                         <p className=''> Designation: Technical Training Officer</p>
                         <p className=''> Phone: +91 {data?.trainer?.mobile ?? ""}</p>
                         {data && data.trainer && data.status === "completed" && !data.rate &&
-                            (<button onClick={() => { setRateModal(true) }} className="mt-2 bg-gradient-to-r from-green-400 to-green-600 text-white cursor-pointer rounded-md w-fit px-5 py-2 ">Rate Trainer</button>)}
+                            (<button onClick={() => { setRateModal(true) }} className="mt-2 bg-gradient-to-r from-blue-400 to-blue-600 text-white cursor-pointer rounded-md w-fit px-5 py-2 ">Rate Trainer</button>)}
                     </div>
                 </div>
-                <h2 className="text-2xl font-semibold text-teal-600 my-6">Training Details</h2>
+                <h2 className="text-2xl font-semibold text-[#3B82F6] my-6">Training Details</h2>
                 {rateModal && (
                     <Mypopup
                         onClose={() => setRateModal(false)}
@@ -126,7 +126,7 @@ const TrainingHistory = ({ }) => {
                                 {/* Feedback Textarea */}
                                 <textarea
                                     rows={4}
-                                    className="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-teal-400 focus:outline-none"
+                                    className="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-400 focus:outline-none"
                                     placeholder="Write your feedback..."
                                     value={feedback}
                                     onChange={(e) => setFeedback(e.target.value)}
@@ -135,7 +135,7 @@ const TrainingHistory = ({ }) => {
                                 {/* Submit Button */}
                                 <button
                                     onClick={handleFeedback}
-                                    className="bg-teal-600 text-white py-2 px-4 rounded-lg hover:bg-teal-700 transition"
+                                    className="bg-[#3B82F6] text-white py-2 px-4 rounded-lg hover:bg-[#2563EB] transition"
                                 >
                                     Submit Feedback
                                 </button>
@@ -166,7 +166,7 @@ const TrainingHistory = ({ }) => {
 
                                     {/* Date */}
                                     <div className="flex flex-wrap items-center gap-2 text-gray-600 text-sm mb-1">
-                                        <CalendarIcon className="h-5 w-5 text-teal-500" />
+                                        <CalendarIcon className="h-5 w-5 text-[#3B82F6]" />
                                         <span>
                                             {training.date
                                                 ? new Date(training.date).toLocaleDateString("en-GB", {
@@ -180,7 +180,7 @@ const TrainingHistory = ({ }) => {
 
                                     {/* Time */}
                                     <div className="flex flex-wrap items-center gap-2 text-gray-600 text-sm mb-1">
-                                        <ClockIcon className="h-5 w-5 text-teal-500" />
+                                        <ClockIcon className="h-5 w-5 text-[#3B82F6]" />
                                         <span>{training.timeSlot ?? "10:00"}</span>
                                     </div>
                                 </div>

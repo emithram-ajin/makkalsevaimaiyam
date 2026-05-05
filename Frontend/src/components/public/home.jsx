@@ -28,11 +28,11 @@ function Home() {
       <ToastContainer position="top-right" autoClose={3000} />
 
       {/* Hero Section */}
-      <section id="hero-section" className="relative overflow-hidden bg-[#F8FAFF] h-[calc(100vh-5rem)] md:h-[calc(100vh-6rem)] flex items-center border-b-8 border-[rgb(var(--brand-primary))]">
+      <section id="hero-section" className="relative overflow-hidden bg-white h-[calc(100vh-5rem)] md:h-[calc(100vh-6rem)] flex items-center border-b-8 border-[rgb(var(--brand-primary))]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             {/* Left Content */}
-            <div className="z-10 py-2">
+            <div className="z-10 py-12 md:py-20">
               <div className="space-y-4 md:space-y-6 font-anek">
                 <div className="space-y-0 md:space-y-1">
                   <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[#2D3142]">
@@ -79,12 +79,16 @@ function Home() {
             </div>
 
             {/* Right Image */}
-            <div className="hidden lg:block absolute bottom-0 right-[5%] h-[85%] xl:h-[90%] w-auto z-0">
-              <div className="absolute inset-0 bg-blue-100 rounded-full blur-3xl opacity-20 -z-10 transform scale-110"></div>
+            {/* Right Image */}
+            <div className="hidden lg:block absolute bottom-0 right-[-5%] h-[95%] w-[60%] z-0">
+              {/* Background Circle */}
+              {/* Background Circle */}
+              <div className="absolute top-[60%] right-[15%] -translate-y-1/2 w-[650px] h-[650px] bg-blue-100/80 rounded-full -z-10"></div>
+              
               <img
                 src="/Asset 39@2x.webp"
                 alt="DigiMitram Team"
-                className="h-full w-auto object-contain object-bottom transform hover:scale-[1.02] transition-transform duration-500"
+                className="absolute bottom-0 right-0 h-full w-full object-contain object-bottom transform hover:scale-[1.02] transition-transform duration-500"
                 onError={(e) => {
                   e.target.onerror = null;
                   e.target.src = "/Asset 39@2x.webp";

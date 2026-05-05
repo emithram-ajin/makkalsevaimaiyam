@@ -118,7 +118,7 @@ function Receipts() {
     return (
         <div className="min-h-screen bg-gray-50 flex flex-col  p-6 ">
             <div >
-                <div className="bg-[#19A684] text-white text-center py-4 rounded-t-lg ">
+                <div className="bg-[#3B82F6] text-white text-center py-4 rounded-t-lg ">
                     <h1 className="text-2xl font-semibold">Generate Receipts</h1>
                 </div>
 
@@ -130,7 +130,7 @@ function Receipts() {
                                 type="text"
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
-                                className="mt-1 w-full px-2 py-1 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                                className="mt-1 w-full px-2 py-1 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                             />
                         </div>
                         <div>
@@ -139,7 +139,7 @@ function Receipts() {
                                 type="text"
                                 value={mobile}
                                 onChange={(e) => setMobile(e.target.value)}
-                                className="mt-1 w-full px-2 py-1 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                                className="mt-1 w-full px-2 py-1 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                             />
                         </div>
                     </div>
@@ -151,7 +151,7 @@ function Receipts() {
                                 type="text"
                                 value={serviceName}
                                 onChange={(e) => setServiceName(e.target.value)}
-                                className="mt-1 w-full px-2 py-1 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#19A684]"
+                                className="mt-1 w-full px-2 py-1 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#3B82F6]"
                             />
                         </div>
                         <div>
@@ -160,7 +160,7 @@ function Receipts() {
                                 type="number"
                                 value={amount}
                                 onChange={(e) => setAmount(e.target.value)}
-                                className="mt-1 w-full px-2 py-1 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#19A684]"
+                                className="mt-1 w-full px-2 py-1 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#3B82F6]"
                             />
                         </div>
                     </div>
@@ -178,13 +178,13 @@ function Receipts() {
                         <div className="flex gap-4 mt-5">
                             <button
                                 onClick={handleAdd}
-                                className="px-2  bg-[#19A684] text-white rounded-lg hover:bg-[#139d7d] cursor-pointer"
+                                className="px-2  bg-[#3B82F6] text-white rounded-lg hover:bg-[#2563EB] cursor-pointer"
                             >
                                 + Add
                             </button>
                             <button
                                 onClick={makeReciept}
-                                className="px-2 py-2 bg-[#19A684] text-white rounded-lg hover:bg-[#139d7d] cursor-pointer"
+                                className="px-2 py-2 bg-[#3B82F6] text-white rounded-lg hover:bg-[#2563EB] cursor-pointer"
                             >
                                 {loading ? (
                                     <ClipLoader size={20} color="#fff" />

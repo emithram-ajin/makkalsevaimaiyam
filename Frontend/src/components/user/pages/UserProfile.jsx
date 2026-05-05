@@ -39,7 +39,7 @@ import "leaflet/dist/leaflet.css";
 import { Loading1 } from "../utils/Constants.jsx";
 
 const markerIcon = new L.Icon({
-  iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png",
+  iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png",
   shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png",
   iconSize: [25, 41],
   iconAnchor: [12, 41],
@@ -249,7 +249,7 @@ const Userprofile = ({ Click }) => {
     >
       {/* ... all your other code unchanged ... */}
       {!(user.trainingScheduled) && (<div className="flex justify-end">
-        <button onClick={() => { navigate("/schedule-training") }} className="px-2 py-1 cursor-pointer border border-[#22BCA6] text-[#22BCA6] font-medium rounded-lg bg-[#EEF8F7]">
+        <button onClick={() => { navigate("/schedule-training") }} className="px-2 py-1 cursor-pointer border border-[#3B82F6] text-[#3B82F6] font-medium rounded-lg bg-[#F0F7FF]">
           Schedule Training
         </button>
       </div>)}
@@ -272,7 +272,7 @@ const Userprofile = ({ Click }) => {
             {user.name || "-"}
             <span
               className={`px-3 py-1 rounded-full text-xs sm:text-sm ${user.status === "active"
-                ? "bg-green-500 text-white"
+                ? "bg-blue-500 text-white"
                 : "bg-gray-400 text-white"
                 }`}
             >
@@ -374,7 +374,7 @@ const Userprofile = ({ Click }) => {
           <div>
             <h3 className="text-lg font-semibold uppercase text-gray-500 mb-3">Quick Actions</h3>
             <div className="flex flex-col sm:flex-col gap-2 w-full">
-              <button className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[#22BCA6] text-white rounded-md text-sm hover:bg-[#1cad97] cursor-pointer w-full"
+              <button className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[#3B82F6] text-white rounded-md text-sm hover:bg-[#2563EB] cursor-pointer w-full"
                 onClick={
                   () => {
                     Click()
@@ -384,7 +384,7 @@ const Userprofile = ({ Click }) => {
                 <History size={18} /> Recent Activity
               </button>
               {/* {user.profile_pic && user.profile_pic !== "" && */}
-              <button onClick={downloadcetrificate} className="flex items-center gap-2 px-4 py-2 bg-[#22BCA6] text-white rounded-md text-sm hover:bg-[#1cad97] cursor-pointer w-full">
+              <button onClick={downloadcetrificate} className="flex items-center gap-2 px-4 py-2 bg-[#3B82F6] text-white rounded-md text-sm hover:bg-[#2563EB] cursor-pointer w-full">
                 <Download size={18} />
                 {certificateLoading ? (
                   <ClipLoader size={20} color="#fff" />
@@ -393,7 +393,7 @@ const Userprofile = ({ Click }) => {
                 )}
               </button>
               {/* } */}
-              <button className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[#22BCA6] text-white rounded-md text-sm hover:bg-[#1cad97] cursor-pointer w-full"
+              <button className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[#3B82F6] text-white rounded-md text-sm hover:bg-[#2563EB] cursor-pointer w-full"
                 onClick={
                   () => {
                     Click()
@@ -402,7 +402,7 @@ const Userprofile = ({ Click }) => {
               >
                 <Key size={18} /> Change Password
               </button>
-              <button className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[#22BCA6] text-white rounded-md text-sm hover:bg-[#1cad97] cursor-pointer w-full"
+              <button className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[#3B82F6] text-white rounded-md text-sm hover:bg-[#2563EB] cursor-pointer w-full"
                 onClick={
                   () => {
                     Click()
@@ -411,7 +411,7 @@ const Userprofile = ({ Click }) => {
                 <Image size={18} /> Change DP
               </button>
               {user.agreementSigned === true && user.agreement?.signature?.data &&
-                <button className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[#22BCA6] text-white rounded-md text-sm hover:bg-[#1cad97] cursor-pointer w-full"
+                <button className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[#3B82F6] text-white rounded-md text-sm hover:bg-[#2563EB] cursor-pointer w-full"
                   onClick={() => handleDownload(user._id)}
                   disabled={agreementLoading}
                 >
@@ -422,7 +422,7 @@ const Userprofile = ({ Click }) => {
                     "Download Agreement"
                   )}
                 </button>}
-              {user.trainingScheduled && (<button onClick={() => { navigate("training-history"); Click(); }} className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[#22BCA6] text-white rounded-md text-sm hover:bg-[#1cad97] cursor-pointer w-full">
+              {user.trainingScheduled && (<button onClick={() => { navigate("training-history"); Click(); }} className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[#3B82F6] text-white rounded-md text-sm hover:bg-[#2563EB] cursor-pointer w-full">
                 <GraduationCap size={18} /> Training Status
               </button>)}
             </div>
@@ -439,7 +439,7 @@ const Userprofile = ({ Click }) => {
             </h3>
             <button 
               onClick={() => setIsInfoModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1 bg-teal-50 text-teal-600 rounded-full text-[10px] font-bold uppercase tracking-wider hover:bg-teal-100 transition-all cursor-pointer border border-teal-200 animate-pulse-subtle shadow-sm"
+              className="flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-[10px] font-bold uppercase tracking-wider hover:bg-blue-100 transition-all cursor-pointer border border-blue-200 animate-pulse-subtle shadow-sm"
               title="How to update location?"
             >
               <Info size={14} className="animate-bounce-subtle" />
@@ -452,7 +452,7 @@ const Userprofile = ({ Click }) => {
                 setMapLink("");
                 setIsLocationModalOpen(true);
               }}
-              className="text-xs font-bold text-teal-600 hover:text-teal-700 flex items-center gap-1 cursor-pointer"
+              className="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1 cursor-pointer"
             >
               <Pen size={12} /> Update My Location
             </button>
@@ -475,7 +475,7 @@ const Userprofile = ({ Click }) => {
                 <Marker position={[lat, lng]} icon={markerIcon}>
                   <Popup>
                     <div className="text-center">
-                      <p className="font-bold text-teal-700">{user?.name || ""}</p>
+                      <p className="font-bold text-blue-700">{user?.name || ""}</p>
                       <p className="text-xs text-gray-500">{user?.centre_id || ""}</p>
                     </div>
                   </Popup>
@@ -485,7 +485,7 @@ const Userprofile = ({ Click }) => {
           </>
         ) : (
           <div className="w-full py-10 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200 flex flex-col items-center justify-center gap-4">
-            <div className="p-4 bg-teal-50 rounded-full text-teal-500">
+            <div className="p-4 bg-blue-50 rounded-full text-blue-500">
               <MapPinPlus size={32} />
             </div>
             <div className="text-center">
@@ -494,7 +494,7 @@ const Userprofile = ({ Click }) => {
             </div>
             <button 
               onClick={() => setIsLocationModalOpen(true)}
-              className="mt-2 flex items-center justify-center gap-2 px-8 py-2.5 bg-teal-500 text-white font-bold rounded-xl hover:bg-teal-600 transition-all cursor-pointer shadow-md shadow-teal-500/20"
+              className="mt-2 flex items-center justify-center gap-2 px-8 py-2.5 bg-blue-500 text-white font-bold rounded-xl hover:bg-blue-600 transition-all cursor-pointer shadow-md shadow-blue-500/20"
             >
               <Plus size={20} />
               Add My Franchise Location
@@ -507,7 +507,7 @@ const Userprofile = ({ Click }) => {
       {isLocationModalOpen && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300">
           <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300">
-            <div className="bg-teal-500 p-6 flex justify-between items-center">
+            <div className="bg-blue-500 p-6 flex justify-between items-center">
               <h3 className="text-xl font-bold text-white flex items-center gap-2">
                 <Globe size={24} />
                 {user.location_link?.lat ? "Update Location" : "Add Location"}
@@ -533,9 +533,9 @@ const Userprofile = ({ Click }) => {
                         setResolvedCoords(null);
                       }}
                       placeholder="Paste Google Maps URL here..."
-                      className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-4 focus:ring-teal-500/10 focus:border-teal-500 outline-none transition-all font-medium text-gray-700"
+                      className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 outline-none transition-all font-medium text-gray-700"
                     />
-                    <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-teal-500">
+                    <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-blue-500">
                       <Globe size={18} />
                     </div>
                   </div>
@@ -544,23 +544,23 @@ const Userprofile = ({ Click }) => {
                     onClick={handleResolveLocation}
                     disabled={resolving || !mapLink.trim()}
                     className={`px-4 py-3 rounded-2xl text-xs font-bold uppercase transition-all shadow-sm flex items-center justify-center min-w-[80px]
-                      ${resolving ? 'bg-gray-100 text-gray-400' : 'bg-teal-500 text-white hover:bg-teal-600 active:scale-95 cursor-pointer'}`}
+                      ${resolving ? 'bg-gray-100 text-gray-400' : 'bg-blue-500 text-white hover:bg-blue-600 active:scale-95 cursor-pointer'}`}
                   >
                     {resolving ? "..." : "Locate"}
                   </button>
                 </div>
                 
                 {resolvedCoords ? (
-                  <div className="mt-2 p-3 bg-green-50 border border-green-200 rounded-2xl flex items-center justify-between animate-in slide-in-from-top-2 duration-300">
+                  <div className="mt-2 p-3 bg-blue-50 border border-blue-200 rounded-2xl flex items-center justify-between animate-in slide-in-from-top-2 duration-300">
                     <div className="flex items-center gap-2">
-                      <div className="bg-green-500 text-white p-1 rounded-full">
+                      <div className="bg-blue-500 text-white p-1 rounded-full">
                         <CheckBadgeIcon className="w-3 h-3" />
                       </div>
-                      <span className="text-[11px] font-bold text-green-700">
+                      <span className="text-[11px] font-bold text-blue-700">
                         Location Found: {resolvedCoords.lat}, {resolvedCoords.lng}
                       </span>
                     </div>
-                    <span className="text-[10px] font-bold text-green-600 bg-white px-2 py-0.5 rounded-lg border border-green-100 shadow-sm">
+                    <span className="text-[10px] font-bold text-blue-600 bg-white px-2 py-0.5 rounded-lg border border-blue-100 shadow-sm">
                       READY
                     </span>
                   </div>
@@ -571,11 +571,11 @@ const Userprofile = ({ Click }) => {
                 )}
               </div>
 
-              <div className="bg-teal-50 p-4 rounded-2xl border border-teal-100 flex gap-3">
-                <div className="text-teal-500 flex-shrink-0 mt-0.5">
+              <div className="bg-blue-50 p-4 rounded-2xl border border-blue-100 flex gap-3">
+                <div className="text-blue-500 flex-shrink-0 mt-0.5">
                   <MapPinHouse size={18} />
                 </div>
-                <p className="text-xs text-teal-700 font-semibold leading-relaxed">
+                <p className="text-xs text-blue-700 font-semibold leading-relaxed">
                   {resolvedCoords 
                     ? "Great! The location is resolved. You can now save it to your profile."
                     : "Go to Google Maps, find your shop, click \"Share\", and copy the link to paste here. Then click 'Locate' to verify."}
@@ -586,7 +586,7 @@ const Userprofile = ({ Click }) => {
                 <button 
                   onClick={handleUpdateLocation}
                   disabled={updatingLocation || !resolvedCoords}
-                  className="flex-1 bg-teal-500 text-white font-bold py-3.5 rounded-2xl hover:bg-teal-600 shadow-lg shadow-teal-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:bg-gray-300 disabled:shadow-none"
+                  className="flex-1 bg-blue-500 text-white font-bold py-3.5 rounded-2xl hover:bg-blue-600 shadow-lg shadow-blue-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:bg-gray-300 disabled:shadow-none"
                 >
                   {updatingLocation ? "Saving..." : "Save Location"}
                 </button>
@@ -606,7 +606,7 @@ const Userprofile = ({ Click }) => {
       {isInfoModalOpen && (
         <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-300 mb-0">
           <div className="bg-white w-full max-w-2xl rounded-[2.5rem] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300">
-            <div className="bg-teal-500 p-6 flex justify-between items-center">
+            <div className="bg-blue-500 p-6 flex justify-between items-center">
               <h3 className="text-xl font-bold text-white flex items-center gap-2">
                 <Info size={24} />
                 How to Update Your Location
@@ -623,30 +623,30 @@ const Userprofile = ({ Click }) => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                 <div className="space-y-6">
                   <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-8 h-8 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center font-bold">1</div>
+                    <div className="flex-shrink-0 w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold">1</div>
                     <p className="text-sm text-gray-600 leading-relaxed">
-                      Open <strong className="text-teal-700">Google Maps</strong> on your phone or computer and search for your franchise location.
+                      Open <strong className="text-blue-700">Google Maps</strong> on your phone or computer and search for your franchise location.
                     </p>
                   </div>
                   
                   <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-8 h-8 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center font-bold">2</div>
+                    <div className="flex-shrink-0 w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold">2</div>
                     <p className="text-sm text-gray-600 leading-relaxed">
-                      Click the <strong className="text-teal-700">"Share"</strong> button on the location details panel.
+                      Click the <strong className="text-blue-700">"Share"</strong> button on the location details panel.
                     </p>
                   </div>
                   
                   <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-8 h-8 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center font-bold">3</div>
+                    <div className="flex-shrink-0 w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold">3</div>
                     <p className="text-sm text-gray-600 leading-relaxed">
-                      Select <strong className="text-teal-700">"Copy link"</strong> to get the unique Google Maps URL.
+                      Select <strong className="text-blue-700">"Copy link"</strong> to get the unique Google Maps URL.
                     </p>
                   </div>
                   
                   <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-8 h-8 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center font-bold">4</div>
+                    <div className="flex-shrink-0 w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold">4</div>
                     <p className="text-sm text-gray-600 leading-relaxed">
-                      Return to this page, click <strong className="text-teal-700">"Update My Location"</strong>, paste the link, and click <strong className="text-teal-700">"Locate"</strong>.
+                      Return to this page, click <strong className="text-blue-700">"Update My Location"</strong>, paste the link, and click <strong className="text-blue-700">"Locate"</strong>.
                     </p>
                   </div>
                 </div>
@@ -661,13 +661,13 @@ const Userprofile = ({ Click }) => {
                 </div>
               </div>
 
-              <div className="mt-10 p-6 bg-teal-50 rounded-3xl border border-teal-100 flex gap-4">
-                <div className="bg-teal-500 text-white p-2 rounded-xl h-fit">
+              <div className="mt-10 p-6 bg-blue-50 rounded-3xl border border-blue-100 flex gap-4">
+                <div className="bg-blue-500 text-white p-2 rounded-xl h-fit">
                   <MapPin size={20} />
                 </div>
                 <div className="space-y-1">
-                  <h4 className="font-bold text-teal-900 text-sm">Why is this important?</h4>
-                  <p className="text-xs text-teal-700 leading-relaxed">
+                  <h4 className="font-bold text-blue-900 text-sm">Why is this important?</h4>
+                  <p className="text-xs text-blue-700 leading-relaxed">
                     Setting your precise location helps customers find you easily through our interactive directory and provides them with accurate directions.
                   </p>
                 </div>
@@ -675,7 +675,7 @@ const Userprofile = ({ Click }) => {
 
               <button 
                 onClick={() => setIsInfoModalOpen(false)}
-                className="w-full mt-8 bg-teal-500 text-white font-bold py-4 rounded-2xl hover:bg-teal-600 shadow-lg shadow-teal-500/20 transition-all active:scale-[0.98] cursor-pointer"
+                className="w-full mt-8 bg-blue-500 text-white font-bold py-4 rounded-2xl hover:bg-blue-600 shadow-lg shadow-blue-500/20 transition-all active:scale-[0.98] cursor-pointer"
               >
                 Got it, thanks!
               </button>

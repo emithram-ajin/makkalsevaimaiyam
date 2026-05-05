@@ -13,7 +13,7 @@ function PopupModal({ isOpen, onClose, children, size = "md" }) {
   };
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black/40 z-50 p-4">
+    <div className="fixed inset-0 flex items-center justify-center bg-black/40 z-[200] p-4">
       <div
         className={`bg-white rounded-2xl shadow-lg w-full max-h-[90vh] relative flex flex-col ${sizeClasses[size]}`}
       >

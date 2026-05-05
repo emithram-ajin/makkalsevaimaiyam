@@ -83,7 +83,7 @@
 
 /* Selected day */
 .react-calendar__tile--active {
-  background: #14b8a6 !important; /* teal-500 */
+  background: #3B82F6 !important; /* blue-500 */
   color: white;
   font-weight: bold;
 }

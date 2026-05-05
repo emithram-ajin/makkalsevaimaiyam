@@ -50,17 +50,17 @@ function NotificationBanner() {
     e.preventDefault();
 
     try {
-      const res = await instance("/send", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages, selectedOptions }),
-      });
+      // Backend expects a `message` string and `selectedOptions`.
+      // Join multiple inputs into one message string so the server receives
+      // the expected shape.
+      const payload = { message: messages.filter(Boolean).join("\n"), selectedOptions };
 
-      const data = await res.json();
+      const res = await instance.post("/send", payload);
 
-      if (data.success) {
+      if (res.data && res.data.success) {
         setMessages([""]); // reset messages
         setSelectedOptions([]); // reset filters
+        toast.success("Notification sent to users");
       } else {
         toast.error("server error");
       }

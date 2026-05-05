@@ -107,11 +107,10 @@ const Notification = () => {
   // FETCH ALL
   const fetchAllMessages = async () => {
     try {
-      const res = await instance.get("/notification/all-messages", {
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
-      });
+      // Let axios instance add the Authorization header (uses accessToken)
+      const res = await instance.get("/notification/all-messages");
 
-      if (res.data.success) setAllMessages(res.data.messages);
+      if (res.data && res.data.success) setAllMessages(res.data.messages);
     } catch (err) {
       console.error("Fetch error:", err);
     }

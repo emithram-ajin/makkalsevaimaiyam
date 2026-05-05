@@ -58,10 +58,8 @@ function Notifications({ userId }) {
       );
 
       if (response.data.success) {
-        // update frontend state too
-        setNotifications((prev) =>
-          prev.map((n) => ({ ...n, isRead: true }))
-        );
+        // remove read notifications from the UI
+        setNotifications([]);
       }
     } catch (error) {
       console.error("❌ Error marking notifications:", error);
@@ -169,11 +167,8 @@ function Notifications({ userId }) {
                       `/notification/notifications/${userId}/mark-read/${msg.message?._id}`
                     );
                     if (res.data.success) {
-                      setNotifications((prev) =>
-                        prev.map((n) =>
-                          n._id === msg._id ? { ...n, isRead: true } : n
-                        )
-                      );
+                      // remove the notification from the list so it disappears
+                      setNotifications((prev) => prev.filter((n) => n._id !== msg._id));
                     }
                   } catch (err) {
                     console.error("Error marking notification as read:", err);

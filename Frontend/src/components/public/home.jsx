@@ -1,119 +1,558 @@
-import React from "react";
+import React, { useState, useRef, useEffect } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
+import ReCAPTCHA from "react-google-recaptcha";
+import Whydigimitram from "./whyemitram";
+import Servicesection from "./Servicesection";
+import { useTranslation } from "react-i18next";
+import Languageselecor from "./languageselector";
 import { useNavigate } from "react-router-dom";
-import { ToastContainer } from "react-toastify";
+import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import About from "./about";
-import ServicesSection from "./services";
-import Testimonials from "./testimonials";
-import Contact from "./contact";
+const API_URL = import.meta.env.VITE_API;
+const site_key = import.meta.env.VITE_CAPTCHA_KEY;
 
-function StatItem({ value, label }) {
+function RegistrationForm({
+  formData,
+  handleChange,
+  handleSubmit,
+  handleMouseEnter,
+  handleMouseLeave,
+  onRecaptchaChange,
+  siteKey,
+  showRecaptcha,
+}) {
   return (
-    <div className="flex flex-col items-start">
-      <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-[rgb(var(--brand-primary))] leading-none">
-        {value}
-      </h2>
-      <p className="text-[10px] md:text-[11px] text-gray-500 font-semibold uppercase tracking-wider mt-1 md:mt-2">
-        {label}
-      </p>
+    <div className="flex items-center justify-center font-poppins h-full">
+      <div
+        className="bg-white rounded-3xl shadow-2xl p-4 sm:p-6 md:p-8 w-full max-w-[300px] sm:max-w-xs mx-auto"
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
+        <div className="flex items-center justify-between mb-3 sm:mb-4 text-center">
+          <h3 className="w-full text-center text-base sm:text-sm md:text-sm lg:text-lg font-semibold bg-gradient-to-r from-blue-600 to-teal-400 bg-clip-text text-transparent mb-3">
+            Registration Form
+          </h3>
+        </div>
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-3 sm:space-y-4 md:space-y-5 text-xs sm:text-sm"
+        >
+          <div>
+            <input
+              type="text"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="Name"
+              className="w-full placeholder-black border-b border-teal-400 focus:outline-none focus:border-blue-500 pb-1 px-2 text-xs sm:text-xs"
+              required
+            />
+          </div>
+          <div>
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="Email address"
+              className="w-full placeholder-black border-b border-teal-400 focus:outline-none focus:border-blue-500 pb-1 px-2 text-xs sm:text-xs"
+              required
+            />
+          </div>
+          <div>
+            <input
+              type="tel"
+              name="phone"
+              value={formData.phone}
+              onChange={handleChange}
+              placeholder="Phone"
+              className="w-full placeholder-black border-b border-teal-400 focus:outline-none focus:border-blue-500 pb-1 px-2 text-xs sm:text-xs"
+              required
+            />
+          </div>
+          <div>
+            <input
+              type="text"
+              name="district"
+              value={formData.district}
+              onChange={handleChange}
+              placeholder="District"
+              className="w-full placeholder-black border-b border-teal-400 focus:outline-none focus:border-blue-500 pb-1 px-2 text-xs sm:text-xs"
+              required
+            />
+          </div>
+
+          {/* Original checkbox - only show when reCAPTCHA is not visible */}
+          {!showRecaptcha && (
+            <div className="flex items-start justify-center gap-2 mt-2">
+              <input
+                type="checkbox"
+                name="agree"
+                checked={formData.agree}
+                onChange={handleChange}
+                className="w-4 h-4 flex-shrink-0"
+                required
+              />
+              <p className="text-[10px] sm:text-[8px] md:text-[10px] text-gray-500">
+                I accept the Terms and Conditions and Privacy Policy.
+              </p>
+            </div>
+          )}
+
+          {/* reCAPTCHA component - only show when triggered */}
+          {showRecaptcha && (
+            <div className="flex justify-center mt-4">
+              <div
+                className="transform origin-center"
+                style={{
+                  transform: "scale(0.6)",
+                  transformOrigin: "center",
+                }}
+              >
+                <ReCAPTCHA
+                  sitekey={siteKey}
+                  onChange={onRecaptchaChange}
+                  theme="light"
+                  size="normal"
+                  style={{
+                    width: "100%",
+                    maxWidth: "300px",
+                  }}
+                />
+              </div>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            className="w-[140px] sm:w-[140px] md:w-[170px] bg-gradient-to-r from-blue-500 to-cyan-500 text-white py-2 sm:py-2.5 font-bold text-xs sm:text-sm hover:opacity-90 transition-opacity mx-auto block font-poppins rounded-lg tracking-wide disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            disabled={showRecaptcha && !formData.recaptchaToken}
+          >
+            {showRecaptcha ? "GET AFFILIATION" : "GET AFFILIATION"}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+function TextContent({ isLargeScreen = false }) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+
+  const titleSizes = isLargeScreen
+    ? "text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl"
+    : "text-2xl sm:text-3xl md:text-4xl";
+  const businessSizes = isLargeScreen
+    ? "text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-8xl"
+    : "text-3xl sm:text-4xl md:text-5xl";
+  const subtitleSizes = isLargeScreen
+    ? "text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl"
+    : "text-sm sm:text-base md:text-lg";
+  const descSizes = isLargeScreen
+    ? "text-sm sm:text-sm md:text-base lg:text-lg"
+    : "text-xs sm:text-sm md:text-base";
+  const alignment = isLargeScreen ? "text-left" : "text-center md:text-left";
+
+  return (
+    <div
+      className={`text-white flex flex-col justify-center space-y-1 sm:space-y-2 md:space-y-3
+    ${isLargeScreen ? "space-y-4" : ""}
+    max-w-2xl
+    ${isLargeScreen ? "" : "mx-auto md:mx-0"}
+    ${alignment}`}
+    >
+      <div>
+        <h1 className={`${titleSizes} font-bold leading-tight`}>
+          {t("hero.title.line1")}
+          <br />
+          <span className="text-[#f2ff3d] font-extrabold leading-none block">
+            {t("hero.title.highlight")}
+          </span>
+        </h1>
+        <p className={`${subtitleSizes} inline-block pb-2 sm:pb-3 font-bold`}>
+          {t("hero.tagline")}
+        </p>
+        <div
+          className={`h-[4px] sm:h-[4px] md:h-[4px] w-[25%] bg-[#D9E535] 
+        ${isLargeScreen ? "" : "mx-auto md:mx-0"}`}
+        ></div>
+      </div>
+
+      <div className="space-y-1 sm:space-y-2 md:space-y-3">
+        <p className={`${descSizes} font-bold`}>
+          {t("hero.description.line1")}
+          {isLargeScreen && <br className="hidden sm:block" />}
+          {isLargeScreen && <span className="sm:hidden"> </span>}
+          {t("hero.description.line2")}
+        </p>
+      </div>
+
+      <div className="flex justify-center md:justify-start pt-6 sm:pt-2 md:pt-4 lg:pt-6 ">
+        <button
+          className=" cursor-pointer w-[160px] sm:w-[140px] sm:py-1 text-[12px] xl:text-[18px] bg-white border border-white text-teal-900 font-semibold rounded-tl-xl rounded-tr-xl rounded-bl-xl hover:bg-teal-900 hover:text-white transition-all duration-300 "
+          onClick={() => {
+            navigate("/services");
+          }}
+        >
+          Explore More
+        </button>
+      </div>
     </div>
   );
 }
 
 function Home() {
-  const navigate = useNavigate();
+  const [images, setImages] = useState();
+  useEffect(() => {
+    fetch(`${API_URL}/api/uploads?page=home`)
+      .then((res) => res.json())
+      .then((data) => {
+        const grouped = {};
+        data.forEach((img) => {
+          grouped[img.position] = img;
+        });
+
+        setImages(grouped);
+      })
+      .catch((err) => toast.error(err.response?.data?.message || err.message));
+  }, []);
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    district: "",
+    agree: false,
+    recaptchaToken: null,
+  });
+
+  const [showRecaptcha, setShowRecaptcha] = useState(false);
+
+  const swiperRef = useRef(null);
+  const recaptchaRef = useRef(null);
+
+  const handleFormMouseEnter = () => {
+    if (swiperRef.current && swiperRef.current.swiper) {
+      swiperRef.current.swiper.autoplay.stop();
+    }
+  };
+
+  const handleFormMouseLeave = () => {
+    if (swiperRef.current && swiperRef.current.swiper) {
+      swiperRef.current.swiper.autoplay.start();
+    }
+  };
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+  };
+
+  const handleRecaptchaChange = (token) => {
+    setFormData((prev) => ({
+      ...prev,
+      recaptchaToken: token,
+    }));
+  };
+
+  const isFormValid = () => {
+    return (
+      formData.name &&
+      formData.email &&
+      formData.phone &&
+      formData.district &&
+      formData.agree
+    );
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!isFormValid()) {
+      toast.error("Please fill all fields and accept the terms and conditions");
+      return;
+    }
+
+    if (!showRecaptcha) {
+      setShowRecaptcha(true);
+      return;
+    }
+
+    if (!formData.recaptchaToken) {
+      toast.error("Please complete the reCAPTCHA verification");
+      return;
+    }
+
+    try {
+      const response = await fetch(`${API_URL}/api/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          location: {
+            state: "Kerala",
+            district: formData.district,
+            place: "Place",
+          },
+          mobile: formData.phone,
+          email: formData.email,
+          source: "Others",
+        }),
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        toast.success(result.message || "Registered successfully!");
+        // reset form and hide captcha
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          district: "",
+          agree: false,
+          recaptchaToken: null,
+        });
+        setShowRecaptcha(false);
+      } else {
+        toast.error(result.message || "Registration failed");
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  const containerClasses =
+    "relative w-full min-h-[450px] sm:min-h-[500px] md:h-[600px] lg:h-[550px] xl:h-[600px] bg-cover bg-center overflow-hidden bg-[#1D7675]";
+  const mainContainerClasses =
+    "relative w-full max-w-7xl mx-auto  sm:px-4 md:px-6 lg:px-0 xl:px-4 min-h-[450px] sm:min-h-[500px] md:h-[600px] lg:h-[550px] xl:h-[600px] grid grid-cols-1 lg:grid-cols-12 gap-2 sm:gap-4 lg:gap-0 font-anek";
 
   return (
-    <div className="bg-white min-h-screen">
+    <>
       <ToastContainer position="top-right" autoClose={3000} />
 
-      {/* Hero Section */}
-      <section id="hero-section" className="relative overflow-hidden bg-white h-[calc(100vh-5rem)] md:h-[calc(100vh-6rem)] flex items-center border-b-8 border-[rgb(var(--brand-primary))]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-            {/* Left Content */}
-            <div className="z-10 py-12 md:py-20">
-              <div className="space-y-4 md:space-y-6 font-anek">
-                <div className="space-y-0 md:space-y-1">
-                  <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[#2D3142]">
-                    ആരംഭിക്കൂ ഒരു
-                  </h1>
-                  <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-[rgb(var(--brand-primary))] leading-tight whitespace-nowrap">
-                    ഡിജിറ്റൽ ബിസിനസ്
-                  </h1>
-                  <h1 className="text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold text-[#2D3142] leading-tight whitespace-nowrap">
-                    നിങ്ങളുടെ നാട്ടിൽത്തന്നെ
-                  </h1>
-                </div>
-                
-                <p className="text-base md:text-lg text-gray-700 font-bold max-w-lg leading-relaxed">
-                  വിജയിച്ച 3000ൽ അധികം ഡിജിറ്റൽ സംരംഭകരോടൊപ്പം നിങ്ങളും ചേരൂ
-                </p>
+      <div className="relative min-h-[450px] sm:min-h-[500px] md:h-[600px] lg:h-[550px] xl:h-[600px] w-full overflow-hidden">
+        <div className="fixed bottom-2 right-2 xs:bottom-3 xs:right-3 sm:bottom-4 sm:right-4 md:bottom-5 md:right-5 lg:bottom-6 lg:right-6 z-50 group">
+          {/* Sliding help message div */}
+          <div className="absolute right-full bottom-1/2 translate-y-1/2 translate-x-1 xs:translate-x-2 sm:translate-x-3 opacity-0 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500 bg-green-500 text-white px-2 py-1 xs:px-3 xs:py-1.5 sm:px-2 sm:py-1 rounded-full whitespace-nowrap shadow-lg text-xs xs:text-sm sm:text-base md:text-md">
+            How Can I help
+          </div>
 
-                <div className="flex flex-wrap gap-3">
-                  <button
-                    onClick={() => navigate("/register")}
-                    className="bg-[rgb(var(--brand-primary))] text-white px-6 py-3 rounded-full font-bold text-base hover:bg-[rgb(var(--brand-primary-hover))] transition-all duration-300 shadow-lg shadow-blue-200 flex items-center gap-2 cursor-pointer"
-                  >
-                    Get Started
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </button>
-                  
-                  <button
-                    onClick={() => window.open("https://wa.me/9539271222", "_blank")}
-                    className="bg-blue-50 text-[rgb(var(--brand-primary))] px-6 py-3 rounded-full font-bold text-base hover:bg-blue-100 transition-all duration-300 cursor-pointer"
-                  >
-                    Talk to an Expert
-                  </button>
+          {/* WhatsApp icon button with enhanced responsive size */}
+          <a
+            href="https://wa.me/9539270777"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-10 h-10 xs:w-12 xs:h-12 sm:w-14 sm:h-14 md:w-14 md:h-14  bg-green-500 text-black rounded-full flex items-center justify-center   transition-all duration-800 group-hover:rotate-[360deg] group-hover:scale-110"
+          >
+            <img
+              src={images?.support?.image || "/support.png"}
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.src = "/Asset 31@2x.webp";
+              }}
+              alt="Support Icon"
+              className="w-4 h-4 xs:w-5 xs:h-5 sm:w-6 sm:h-6 md:w-7 md:h-7  object-contain"
+            />
+          </a>
+        </div>
+
+        <div className="absolute top-4 right-2 sm:right-4 md:right-[130px] z-30">
+          <Languageselecor />
+        </div>
+
+        <Swiper
+          ref={swiperRef}
+          modules={[Autoplay, Pagination]}
+          autoplay={{
+            delay: 3000,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: false,
+          }}
+          loop={true}
+          spaceBetween={0}
+          slidesPerView={1}
+          speed={3000}
+          pagination={{ clickable: true }}
+          onSwiper={(swiper) => {
+            if (swiperRef.current) {
+              swiperRef.current.swiper = swiper;
+            }
+          }}
+          className="!w-screen !max-w-none !ml-0 !overflow-hidden"
+        >
+          {/* --- Slide 1 --- */}
+          <SwiperSlide className="!w-screen !max-w-none !px-0">
+            <div
+              className={containerClasses}
+              style={{ backgroundImage: "url('/banner1.png')" }}
+            >
+              <div className={mainContainerClasses}>
+                <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 py-4 sm:py-6 items-start md:items-center md:min-h-[400px] w-full">
+                  <div className="w-full px-2  pr-4">
+                    <TextContent />
+                  </div>
+                  <div className="w-full px-2">
+                    <RegistrationForm
+                      formData={formData}
+                      handleChange={handleChange}
+                      handleSubmit={handleSubmit}
+                      handleMouseEnter={handleFormMouseEnter}
+                      handleMouseLeave={handleFormMouseLeave}
+                      onRecaptchaChange={handleRecaptchaChange}
+                      siteKey={site_key}
+                      showRecaptcha={showRecaptcha}
+                    />
+                  </div>
                 </div>
 
-                {/* Stats */}
-                <div className="pt-8 md:pt-12 grid grid-cols-3 gap-4">
-                  <StatItem value="500+" label="Active Centers" />
-                  <StatItem value="10+" label="Years Experience" />
-                  <StatItem value="200+" label="Services Offered" />
+                <div className="hidden lg:contents">
+                  <div className="col-span-5 h-full flex flex-col justify-center pl-4 pr-2">
+                    <TextContent isLargeScreen={true} />
+                  </div>
+                  <div
+                    className="col-span-4 flex items-end justify-center z-60 w-full min-h-[450px] sm:min-h-[500px] md:h-[600px] lg:h-[550px] xl:h-[600px] bg-no-repeat bg-bottom bg-cover px-0"
+                    style={{
+                      backgroundImage: images?.herobanner?.image
+                        ? `url(${images.herobanner.image})`
+                        : "url('/Asset 39@2x.webp')",
+                    }}
+                  ></div>
+
+                  <div className="col-span-3 h-full flex items-center justify-center py-4 pl-2 pr-4">
+                    <RegistrationForm
+                      formData={formData}
+                      handleChange={handleChange}
+                      handleSubmit={handleSubmit}
+                      handleMouseEnter={handleFormMouseEnter}
+                      handleMouseLeave={handleFormMouseLeave}
+                      onRecaptchaChange={handleRecaptchaChange}
+                      siteKey={site_key}
+                      showRecaptcha={showRecaptcha}
+                    />
+                  </div>
                 </div>
               </div>
             </div>
+          </SwiperSlide>
 
-            {/* Right Image */}
-            {/* Right Image */}
-            <div className="hidden lg:block absolute bottom-0 right-[-5%] h-[95%] w-[60%] z-0">
-              {/* Background Circle */}
-              {/* Background Circle */}
-              <div className="absolute top-[60%] right-[15%] -translate-y-1/2 w-[650px] h-[650px] bg-blue-100/80 rounded-full -z-10"></div>
-              
-              <img
-                src="/Asset 39@2x.webp"
-                alt="DigiMitram Team"
-                className="absolute bottom-0 right-0 h-full w-full object-contain object-bottom transform hover:scale-[1.02] transition-transform duration-500"
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.src = "/Asset 39@2x.webp";
-                }}
-              />
+          <SwiperSlide className="!w-screen !max-w-none !px-0">
+            <div
+              className={containerClasses}
+              style={{ backgroundImage: "url('/banner1.png')" }}
+            >
+              <div className={mainContainerClasses}>
+                <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 py-4 sm:py-6 items-start md:items-center md:min-h-[400px] w-full">
+                  <div className="w-full px-2  pr-4">
+                    <TextContent />
+                  </div>
+                  <div className="w-full px-2">
+                    <RegistrationForm
+                      formData={formData}
+                      handleChange={handleChange}
+                      handleSubmit={handleSubmit}
+                      handleMouseEnter={handleFormMouseEnter}
+                      handleMouseLeave={handleFormMouseLeave}
+                      onRecaptchaChange={handleRecaptchaChange}
+                      siteKey={site_key}
+                      showRecaptcha={showRecaptcha}
+                    />
+                  </div>
+                </div>
+
+                <div className="hidden lg:contents">
+                  <div className="col-span-5 h-full flex flex-col justify-center pl-4 pr-2">
+                    <TextContent isLargeScreen={true} />
+                  </div>
+                  <div
+                    className="col-span-4 flex items-end justify-center z-60 w-full min-h-[450px] sm:min-h-[500px] md:h-[600px] lg:h-[550px] xl:h-[600px] bg-no-repeat bg-bottom bg-cover px-0"
+                    style={{
+                      backgroundImage: images?.herobanner?.image
+                        ? `url(${images.herobanner.image})`
+                        : "url('/Asset 39@2x.webp')",
+                    }}
+                  ></div>
+                  <div className="col-span-3 h-full flex items-center justify-center py-4 pl-2 pr-4">
+                    <RegistrationForm
+                      formData={formData}
+                      handleChange={handleChange}
+                      handleSubmit={handleSubmit}
+                      handleMouseEnter={handleFormMouseEnter}
+                      handleMouseLeave={handleFormMouseLeave}
+                      onRecaptchaChange={handleRecaptchaChange}
+                      siteKey={site_key}
+                      showRecaptcha={showRecaptcha}
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </SwiperSlide>
 
-      {/* Render About Component as a Section */}
-      <div id="about-section" className="pt-4 scroll-mt-24">
-        <About isSection={true} />
-      </div>
+          <SwiperSlide className="!w-screen !max-w-none !px-0">
+            <div
+              className={containerClasses}
+              style={{ backgroundImage: "url('/banner1.png')" }}
+            >
+              <div className={mainContainerClasses}>
+                <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 py-4 sm:py-6 items-start md:items-center md:min-h-[400px] w-full">
+                  <div className="w-full px-2  pr-4">
+                    <TextContent />
+                  </div>
+                  <div className="w-full px-2">
+                    <RegistrationForm
+                      formData={formData}
+                      handleChange={handleChange}
+                      handleSubmit={handleSubmit}
+                      handleMouseEnter={handleFormMouseEnter}
+                      handleMouseLeave={handleFormMouseLeave}
+                      onRecaptchaChange={handleRecaptchaChange}
+                      siteKey={site_key}
+                      showRecaptcha={showRecaptcha}
+                    />
+                  </div>
+                </div>
 
-      <div id="services-section" className="scroll-mt-24">
-        <ServicesSection />
+                <div className="hidden lg:contents">
+                  <div className="col-span-5 h-full flex flex-col justify-center pl-4 pr-2">
+                    <TextContent isLargeScreen={true} />
+                  </div>
+                  <div
+                    className="col-span-4 flex items-end justify-center z-60 w-full min-h-[450px] sm:min-h-[500px] md:h-[600px] lg:h-[550px] xl:h-[600px] bg-no-repeat bg-bottom bg-cover px-0"
+                    style={{
+                      backgroundImage: images?.herobanner?.image
+                        ? `url(${images.herobanner.image})`
+                        : "url('/Asset 39@2x.webp')",
+                    }}
+                  ></div>
+                  <div className="col-span-3 h-full flex items-center justify-center py-4 pl-2 pr-4">
+                    <RegistrationForm
+                      formData={formData}
+                      handleChange={handleChange}
+                      handleSubmit={handleSubmit}
+                      handleMouseEnter={handleFormMouseEnter}
+                      handleMouseLeave={handleFormMouseLeave}
+                      onRecaptchaChange={handleRecaptchaChange}
+                      siteKey={site_key}
+                      showRecaptcha={showRecaptcha}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </SwiperSlide>
+        </Swiper>
       </div>
-      
-      <Testimonials />
-      
-      <div id="contact-section" className="scroll-mt-24">
-        <Contact isSection={true} />
-      </div>
-    </div>
+      <Whydigimitram />
+      <Servicesection />
+    </>
   );
 }
 

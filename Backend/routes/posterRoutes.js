@@ -37,6 +37,17 @@ function wrapText(text, maxChars = 25) {
   return text.match(regex) || [];
 }
 
+// Escape XML special chars to safely embed user text into SVG
+function escapeXml(unsafe) {
+  if (unsafe === undefined || unsafe === null) return "";
+  return String(unsafe)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
 /**
  * 🔧 Helper function to generate final poster with text + footer
  */
@@ -51,8 +62,20 @@ async function generateFullPoster(
   const baseImage = sharp(buffer);
   const metadata = await baseImage.metadata();
   const stampResized = await sharp(stampBuffer, { density: 100 }) // high quality
-    .resize(400, 50) // keep space for text + logo
+    // Resize stamp to at most 400px wide but never larger than poster width
+    .resize({ width: Math.min(400, metadata.width), fit: 'inside' })
     .toBuffer();
+
+  const stampMeta = await sharp(stampResized).metadata();
+  // Compute safe position so stamp doesn't extend outside the base image
+  let stampLeft = 600;
+  let stampTop = 420;
+  if (stampLeft + stampMeta.width > metadata.width) {
+    stampLeft = Math.max(0, metadata.width - stampMeta.width);
+  }
+  if (stampTop + stampMeta.height > metadata.height) {
+    stampTop = Math.max(0, metadata.height - stampMeta.height);
+  }
 
   // --- Text overlay (centre_id in poster body)
   const textSvg = `
@@ -66,7 +89,7 @@ async function generateFullPoster(
       font-family="Arial"
       font-weight="bold"
     >
-      ${text}
+      ${escapeXml(text)}
     </text>
   </svg>
 `;
@@ -76,8 +99,7 @@ async function generateFullPoster(
   const wrappedAddress = wrapText(userInfo.address || "Unknown Address", 30);
   let addressTspans = "";
   wrappedAddress.forEach((line, i) => {
-    addressTspans += `<tspan x="${metadata.width - 430}" dy="${i === 0 ? 0 : 26
-      }">${line.trim()}</tspan>`;
+    addressTspans += `<tspan x="${metadata.width - 430}" dy="${i === 0 ? 0 : 26}">${escapeXml(line.trim())}</tspan>`;
   });
 
   // --- Footer (logo + © + user info)
@@ -97,11 +119,11 @@ async function generateFullPoster(
 </svg>
 
 
-   <text x="${metadata.width - 350}" y="60"
+  <text x="${metadata.width - 350}" y="60"
       font-size="36" font-weight="bold"
       font-family="Arial" fill="#003366"
       textLength="400" lengthAdjust="spacingAndGlyphs" >
-  ${userInfo.place || "Unknown Place"}
+  ${escapeXml(userInfo.place || "Unknown Place")}
 </text>
 
 
@@ -120,7 +142,7 @@ async function generateFullPoster(
     </svg>
     <text x="120" y="150" font-size="18" font-family="Arial" fill="white">For More Info</text>
     <text x="120" y="177" font-size="30" font-family="Arial" font-weight="bold" fill="white" letter-spacing="2">
-      ${userInfo.phone || "+91 00000 00000"}
+      ${escapeXml(userInfo.phone || "+91 00000 00000")}
     </text>
 
     <!-- Location Section -->
@@ -151,8 +173,8 @@ async function generateFullPoster(
       { input: Buffer.from(footerSvg), top: metadata.height, left: 0 },
       {
         input: stampResized,
-        top: 420,
-        left: 600,
+        top: stampTop,
+        left: stampLeft,
         blend: "overlay",
         opacity: 0.3,
       },
@@ -296,7 +318,17 @@ posterRouter.get("/poster/full/:id", async (req, res) => {
     res.set("Content-Type", "image/png");
     res.send(finalImage);
   } catch (err) {
-    console.error(err);
+    console.error(err.stack || err);
+    // In development return the error details to help debugging.
+    if (process.env.NODE_ENV !== "production") {
+      return res.status(500).json({
+        success: false,
+        message: "Error generating poster with text + footer",
+        error: err.message,
+        stack: err.stack,
+      });
+    }
+
     res.status(500).send("Error generating poster with text + footer");
   }
 });

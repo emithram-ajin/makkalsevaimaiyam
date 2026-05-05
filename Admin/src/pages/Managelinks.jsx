@@ -104,6 +104,11 @@ function Managelinks() {
             const updatedLinks = [];
 
             for (const data of formList) {
+                // Client-side validation for required fields
+                if (!data.name || !data.link || !data.category || data.package === "" || data.package === undefined || data.priority === "" || data.priority === undefined) {
+                    toast.error("Please provide name, link, category, priority and package for all entries");
+                    return;
+                }
                 const formData = new FormData();
                 formData.append("name", data.name);
                 formData.append("link", data.link);

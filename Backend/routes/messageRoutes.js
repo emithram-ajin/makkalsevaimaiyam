@@ -176,14 +176,25 @@ router.patch('/notifications/:userId/mark-all-read', verifyUser, async (req, res
   try {
     const { userId } = req.params;
 
+    // Find user's notification document
+    const notification = await Notification.findOne({ userId });
+
+    // If there's no document or no messages, treat as idempotent success
+    if (!notification || !Array.isArray(notification.messages) || notification.messages.length === 0) {
+      return res.json({ success: true, message: "No notifications to update" });
+    }
+
+    // If all messages already read, return success (idempotent)
+    const hasUnread = notification.messages.some((m) => !m.isRead);
+    if (!hasUnread) {
+      return res.json({ success: true, message: "All notifications already read" });
+    }
+
+    // Mark all as read
     const result = await Notification.updateOne(
       { userId },
       { $set: { "messages.$[].isRead": true } }
     );
-
-    if (result.modifiedCount === 0) {
-      return res.status(404).json({ success: false, message: "No notifications to update" });
-    }
 
     res.json({ success: true, message: "All notifications marked as read", result });
   } catch (err) {
@@ -195,14 +206,41 @@ router.patch('/notifications/:userId/mark-all-read', verifyUser, async (req, res
 router.patch('/notifications/:userId/mark-read/:messageId', verifyUser, async (req, res) => {
   try {
     const { userId, messageId } = req.params;
+    // Try to find the notification entry by either the referenced Message id
+    // or the notifications subdocument id. This makes the endpoint tolerant
+    // to frontend sending either `msg.message._id` or the subdocument `msg._id`.
+    const notification = await Notification.findOne({
+      userId,
+      $or: [ { "messages.message": messageId }, { "messages._id": messageId } ]
+    });
 
+    if (!notification) {
+      return res.status(404).json({ success: false, message: "Notification not found" });
+    }
+
+    // Locate the particular message subdocument
+    const msgDoc = notification.messages.find((m) => {
+      const mMessageId = m.message ? m.message.toString() : null;
+      const mSubId = m._id ? m._id.toString() : null;
+      return mMessageId === messageId || mSubId === messageId;
+    });
+
+    if (!msgDoc) {
+      return res.status(404).json({ success: false, message: "Notification message not found" });
+    }
+
+    if (msgDoc.isRead) {
+      return res.json({ success: true, message: "Notification already read" });
+    }
+
+    // Update the specific subdocument to mark as read
     const result = await Notification.updateOne(
-      { userId, "messages.message": messageId },
+      { userId, "messages._id": msgDoc._id },
       { $set: { "messages.$.isRead": true } }
     );
 
     if (result.modifiedCount === 0) {
-      return res.status(404).json({ success: false, message: "Notification not found or already read" });
+      return res.status(500).json({ success: false, message: "Failed to mark notification as read" });
     }
 
     res.json({ success: true, message: "Notification marked as read" });

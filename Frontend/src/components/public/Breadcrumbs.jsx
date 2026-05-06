@@ -3,12 +3,12 @@ import { ChevronRight } from "lucide-react";
 import { toast } from "react-toastify";
 
 const routeNameMap = {
-  "/": "Home",
-  "/about": "About",
-  "/contact": "Contact",
-  "/services": "Services",
-  "/services/govt": "Government Services",
-  "/register": "Register",
+  // "/": "Home",
+  // "/about": "About",
+  // "/contact": "Contact",
+  // "/services": "Services",
+  // "/services/govt": "Government Services",
+  // "/register": "Register",
 };
 
 
@@ -46,7 +46,7 @@ function Breadcrumbs() {
   const fullCrumbs = [{ path: "/", label: "Home" }, ...breadcrumbs];
 
   return (
-    <nav className="max-w-8xl mx-auto text-sm sm:text-base text-[#1AA39D] font-poppins" aria-label="breadcrumb">
+    <nav className="max-w-8xl mx-auto text-sm sm:text-base text-black font-poppins" aria-label="breadcrumb">
       <ol className="flex flex-wrap items-center gap-x-2">
         {fullCrumbs.map((item, index) => {
           // Additional safety check
@@ -59,9 +59,9 @@ function Breadcrumbs() {
             <li key={item.path || index} className="flex items-center gap-x-2">
               {index !== 0 && <ChevronRight className="w-4 h-4 text-[#1AA39D]" />}
               {index === fullCrumbs.length - 1 ? (
-                <span className="text-[#1AA39D]">{item.label}</span>
+                <span className="text-black">{item.label}</span>
               ) : (
-                <Link to={item.path} className="text-[#1AA39D] hover:underline">
+                <Link to={item.path} className="text-black hover:underline">
                   {item.label}
                 </Link>
               )}

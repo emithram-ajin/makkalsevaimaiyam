@@ -288,18 +288,11 @@ const Formpage = () => {
           className="rounded-2xl mt-8 lg:mt-[50px] w-full max-w-[350px] sm:max-w-[500px] md:max-w-[700px] lg:max-w-[900px] aspect-[16/9] mx-auto flex items-center overflow-hidden"
           style={{ boxShadow: "0 10px 30px rgba(0, 0, 0, 0.3)" }}
         >
-          {Array.isArray(images.banners) &&
-            images.banners.map((item, index) => (
-              <div
-                key={index}
-                className="w-full h-full bg-center bg-cover"
-                style={{
-                  backgroundImage: item?.image
-                    ? `url(${item.image})`
-                    : "url('/Mobile Banner@2x.webp')",
-                }}
-              />
-            ))}
+          <img
+            src="/footerbanner.png"
+            alt="Banner"
+            className="w-full h-full object-cover"
+          />
         </div>
       </div>
     </>

@@ -1,6 +1,6 @@
 import React from "react";
 import { Facebook, Twitter, Instagram, Linkedin, Phone, Mail, MapPin } from "lucide-react";
-import { NavLink } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 
 export default function Footer() {
   const handleScrollTo = (id) => {
@@ -24,9 +24,9 @@ export default function Footer() {
           </p>
           <div className="flex gap-3">
             {[Facebook, Twitter, Instagram, Linkedin].map((Icon, i) => (
-              <a 
-                key={i} 
-                href="#" 
+              <a
+                key={i}
+                href="#"
                 className="w-10 h-10 rounded-xl bg-[#1E293B] flex items-center justify-center hover:bg-[#5B7CFA] transition-all duration-300 group shadow-lg"
               >
                 <Icon className="w-5 h-5 text-gray-400 group-hover:text-white" />
@@ -50,15 +50,15 @@ export default function Footer() {
               ].map((link, i) => (
                 <li key={i}>
                   {link.action ? (
-                    <button 
+                    <button
                       onClick={link.action}
                       className="text-gray-400 hover:text-white transition-colors text-sm md:text-base font-medium"
                     >
                       {link.label}
                     </button>
                   ) : (
-                    <NavLink 
-                      to={link.path} 
+                    <NavLink
+                      to={link.path}
                       className="text-gray-400 hover:text-white transition-colors text-sm md:text-base font-medium"
                     >
                       {link.label}
@@ -101,10 +101,24 @@ export default function Footer() {
           © 2026 DigiMitram. All rights reserved.
         </p>
         <div className="flex gap-6 md:gap-8">
-          {["Privacy Policy", "Terms of Service", "Cookie Policy"].map((item, i) => (
-            <a key={i} href="#" className="text-gray-500 hover:text-white text-xs md:text-sm font-medium transition-colors">
-              {item}
-            </a>
+          {[
+            { label: "Privacy Policy", path: "/privacy-policy" },
+            { label: "Terms of Service", path: "/terms-of-service" },
+            { label: "Cookie Policy", path: "/cookie-policy" },
+          ].map((item, i) => (
+            <Link
+              key={i}
+              to={item.path}
+              className="text-gray-500 hover:text-white text-xs md:text-sm font-medium transition-colors"
+              onClick={() =>
+                window.scrollTo({
+                  top: 0,
+                  behavior: "smooth",
+                })
+              }
+            >
+              {item.label}
+            </Link>
           ))}
         </div>
       </div>

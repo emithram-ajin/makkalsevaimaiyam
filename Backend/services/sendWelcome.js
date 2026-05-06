@@ -62,7 +62,7 @@ export async function sendWelcomeEmail(userId) {
 
     const __filename = fileURLToPath(import.meta.url);
     const __dirname = path.dirname(__filename);
-    const logoPath = path.join(__dirname, "../uploads/digimitramlogo.png");
+    const logoPath = path.join(__dirname, "../uploads/digimithramlogo.png");
     const hero = path.join(__dirname, "../uploads/emailer.png")
     const phone = path.join(__dirname, "../uploads/phone.png")
     const facebook = path.join(__dirname, "../uploads/facebook.png")
@@ -90,7 +90,7 @@ export async function sendWelcomeEmail(userId) {
           <tr>
             <!-- Left: Logo -->
             <td align="left" style="vertical-align:middle;">
-              <img src="cid:digimitramlogo"
+              <img src="cid:digimithramlogo"
                alt="Digimitram"
                style="display:block; border:0; outline:none; text-decoration:none; width:200px; height:auto; max-height:70px;"">
             </td>
@@ -306,7 +306,7 @@ export async function sendWelcomeEmail(userId) {
 
     // 8. Send email with attachment
     await transporter.sendMail({
-      from: '"DigiMithram" <digimitram@gmail.com>',
+      from: '"DigiMithram" <digimitramofficial@gmail.com>',
       to: email,
       subject: "🎉 Welcome Kit",
       html: htmlContent,

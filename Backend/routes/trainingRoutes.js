@@ -135,39 +135,39 @@ router.get("/getall", verifyStaffAdmin, async (req, res) => {
             .sort({ createdAt: -1 });
 
         // Convert profile_pic buffer → base64
-       const formatted = training.map((t) => {
-    const obj = t.toObject();
+        const formatted = training.map((t) => {
+            const obj = t.toObject();
 
-    // USER IMAGE
-    if (obj.user?.profile_pic) {
-        // New Cloudinary image
-        if (typeof obj.user.profile_pic === "string") {
-            obj.user.profile_pic = obj.user.profile_pic;
-        }
-        // Old MongoDB buffer image
-        else if (obj.user.profile_pic?.data) {
-            obj.user.profile_pic = `data:${obj.user.profile_pic.contentType};base64,${obj.user.profile_pic.data.toString("base64")}`;
-        } else {
-            obj.user.profile_pic = null;
-        }
-    }
+            // USER IMAGE
+            if (obj.user?.profile_pic) {
+                // New Cloudinary image
+                if (typeof obj.user.profile_pic === "string") {
+                    obj.user.profile_pic = obj.user.profile_pic;
+                }
+                // Old MongoDB buffer image
+                else if (obj.user.profile_pic?.data) {
+                    obj.user.profile_pic = `data:${obj.user.profile_pic.contentType};base64,${obj.user.profile_pic.data.toString("base64")}`;
+                } else {
+                    obj.user.profile_pic = null;
+                }
+            }
 
-    // TRAINER IMAGE
-    if (obj.trainer?.profile_pic) {
-        // New Cloudinary image
-        if (typeof obj.trainer.profile_pic === "string") {
-            obj.trainer.profile_pic = obj.trainer.profile_pic;
-        }
-        // Old MongoDB buffer image
-        else if (obj.trainer.profile_pic?.data) {
-            obj.trainer.profile_pic = `data:${obj.trainer.profile_pic.contentType};base64,${obj.trainer.profile_pic.data.toString("base64")}`;
-        } else {
-            obj.trainer.profile_pic = null;
-        }
-    }
+            // TRAINER IMAGE
+            if (obj.trainer?.profile_pic) {
+                // New Cloudinary image
+                if (typeof obj.trainer.profile_pic === "string") {
+                    obj.trainer.profile_pic = obj.trainer.profile_pic;
+                }
+                // Old MongoDB buffer image
+                else if (obj.trainer.profile_pic?.data) {
+                    obj.trainer.profile_pic = `data:${obj.trainer.profile_pic.contentType};base64,${obj.trainer.profile_pic.data.toString("base64")}`;
+                } else {
+                    obj.trainer.profile_pic = null;
+                }
+            }
 
-    return obj;
-});
+            return obj;
+        });
         res.status(200).json({ success: true, message: "Fetched Successfully", training: formatted });
     }
     catch (err) {
@@ -178,36 +178,70 @@ router.get("/getall", verifyStaffAdmin, async (req, res) => {
 
 router.get("/", verifyUser, async (req, res) => {
     try {
-        const user = req.user
+        const user = req.user;
+
         if (user.role === "user") {
             const training = await Training.findOne({ user: user._id })
                 .populate("user", "_id name")
-                .populate("trainer", "_id name mobile profile_pic").lean();;
+                .populate("trainer", "_id name mobile profile_pic")
+                .lean();
 
-            // Convert profile_pic to base64 string
-            if (training.trainer && training.trainer.profile_pic && training.trainer.profile_pic.data) {
-                training.trainer.profile_pic = `data:${training.trainer.profile_pic.contentType};base64,${training.trainer.profile_pic.data.toString('base64')}`;
+            // no training found
+            if (!training) {
+                return res.status(200).json({
+                    success: true,
+                    message: "No training assigned yet",
+                    training: null,
+                    processCount: 0,
+                });
             }
-            const scheduleCount = await TrainingSchedule.countDocuments({ trainingId: training._id });
+
+            // convert trainer image
+            if (
+                training.trainer &&
+                training.trainer.profile_pic &&
+                training.trainer.profile_pic.data
+            ) {
+                training.trainer.profile_pic = `data:${training.trainer.profile_pic.contentType};base64,${training.trainer.profile_pic.data.toString(
+                    "base64"
+                )}`;
+            }
+
+            const scheduleCount = await TrainingSchedule.countDocuments({
+                trainingId: training._id,
+            });
 
             return res.status(200).json({
                 success: true,
-                message: "user training retrieved successfully",
+                message: "User training retrieved successfully",
                 training,
-                processCount: scheduleCount
+                processCount: scheduleCount,
             });
         }
 
-        else if (user.role === "staff") {
-            const training = await Training.find({ trainer: user._id }).populate("user", "_id name ").populate("trainer", "_id name")
-            return res.status(200).json({ success: true, message: "trainer training Successfully", training });
+        if (user.role === "staff") {
+            const training = await Training.find({ trainer: user._id })
+                .populate("user", "_id name")
+                .populate("trainer", "_id name");
+
+            return res.status(200).json({
+                success: true,
+                message: "Trainer training successfully",
+                training,
+            });
         }
-        res.status(404).json({ success: false, message: "training not found" });
+
+        return res.status(404).json({
+            success: false,
+            message: "Training not found",
+        });
+    } catch (err) {
+        return res.status(500).json({
+            success: false,
+            message: err.message,
+        });
     }
-    catch (err) {
-        res.status(500).json({ success: false, message: err.message });
-    }
-})
+});
 
 router.post("/schedule/:trid", verifyUser, async (req, res) => {
     try {
@@ -516,7 +550,7 @@ router.get("/schedules/dash-count", verifyUser, async (req, res) => {
                 }
             }
             const avgRate = count > 0 ? Number((total / count).toFixed(1)) : 5;
-            
+
             return res.status(200).json({ success: true, message: "Fetched successfully", counts, latest, avgRate })
         }
         else {

@@ -19,6 +19,7 @@ const TrainingHistory = ({ }) => {
     const [rateModal, setRateModal] = useState(false)
     const [rating, setRating] = useState(0);
     const [feedback, setFeedback] = useState("");
+    const [noTraining, setNoTraining] = useState(false);
 
     useEffect(() => {
         fetch()
@@ -31,20 +32,37 @@ const TrainingHistory = ({ }) => {
 
     const fetch = async () => {
         setMainLoading(true);
+        setNoTraining(false);
+
         try {
             const res = await api.get(`/training`);
-            if (res.data.success) {
-                setData(res.data.training)
-                if (res.data.training?.feedback) setFeedback(res.data.training?.feedback)
-                if (res.data.training?.rate) setFeedback(res.data.training?.rate)
+
+            if (res.data.success && res.data.training) {
+                setData(res.data.training);
+
+                if (res.data.training.feedback) {
+                    setFeedback(res.data.training.feedback);
+                }
+
+                if (res.data.training.rate) {
+                    setRating(res.data.training.rate);
+                }
+            } else {
+                setNoTraining(true);
             }
         } catch (err) {
-            toast.error(err.response?.data?.message || "Error while fetching datas, try again");
+            if (err.response?.status === 500 || err.response?.status === 404) {
+                setNoTraining(true);
+            } else {
+                toast.error(
+                    err.response?.data?.message ||
+                    "Error while fetching training data"
+                );
+            }
         } finally {
             setMainLoading(false);
         }
-    }
-
+    };
     const fetchTrainings = async () => {
         setIsLoading(true);
         try {
@@ -80,6 +98,15 @@ const TrainingHistory = ({ }) => {
             {mainLoading ? (
                 <div className="w-full h-screen flex justify-center items-center">
                     <Loading1 />
+                </div>
+            ) : noTraining ? (
+                <div className="w-full h-[70vh] flex flex-col justify-center items-center text-center px-4">
+                    <h2 className="text-2xl font-bold text-blue-600">
+                        No Training Assigned Yet
+                    </h2>
+                    <p className="text-gray-500 mt-2">
+                        Your training details will appear here once assigned.
+                    </p>
                 </div>
             ) : (<div className="px-30 max-md:px-15 max-lg:px-20 max-xl:px-25 max-sm:px-10 py-6 mt-7">
                 <div className="flex flex-wrap p-5 shadow-lg w-fit rounded-2xl gap-5 bg-gradient-to-r from-blue-400 to-purple-400">

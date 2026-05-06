@@ -19,24 +19,24 @@ function Privacypolicy() {
         <div className="order-2 lg:order-1 p-2 sm:p-4 w-full lg:w-[850px] h-auto rounded text-[#008C7E] mb-8 lg:mb-[80px] font-poppins">
           <div className="max-w-4xl mx-auto px-2 sm:px-4 py-4 sm:py-8 space-y-6 sm:space-y-8">
             {/* Heading */}
-            <h1 className="text-2xl sm:text-3xl lg:text-5xl text-[#008C7E] font-medium">
+            <h1 className="text-2xl sm:text-3xl lg:text-5xl text-black font-medium">
               Privacy Policy
             </h1>
 
             {/* Introduction Paragraph */}
-            <p className="text-sm sm:text-base lg:text-lg text-[#008C7E]">
+            <p className="text-sm sm:text-base lg:text-lg text-black">
               This Privacy Policy explains how digimitram.com ("we,") collects, uses, and discloses information about you when you use our website, mobile applications, and other online services (collectively, the "Services").
             </p>
 
             {/* Section 1 */}
             <div>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-semibold mb-4">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-semibold mb-4 text-black">
                 1. Information We Collect
               </h2>
-              <p className="text-sm sm:text-base lg:text-lg text-[#008C7E]">
+              <p className="text-sm sm:text-base lg:text-lg text-black">
                 We may collect the following types of information:
               </p>
-              <ul className="list-disc pl-4 sm:pl-6 space-y-3 text-sm sm:text-base lg:text-lg text-[#008C7E] mt-4 sm:mt-[20px] font-poppins">
+              <ul className="list-disc pl-4 sm:pl-6 space-y-3 text-sm sm:text-base lg:text-lg text-black mt-4 sm:mt-[20px] font-poppins">
                 <li>
                   Personal Information: This may include your name, email address, phone number, billing address, shipping address, and other information you provide to us when you register for an account,
                   make a purchase, contact us, or otherwise interact with our Services.
@@ -55,13 +55,13 @@ function Privacypolicy() {
 
             {/* Section 2 */}
             <div>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl text-[#008C7E] font-semibold mb-4">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl text-black font-semibold mb-4">
                 2. How We Use Your Information
               </h2>
-              <p className="text-sm sm:text-base lg:text-lg text-[#008C7E]">
+              <p className="text-sm sm:text-base lg:text-lg text-black">
                 We may collect the following types of information:
               </p>
-              <ul className="list-disc pl-4 sm:pl-6 space-y-3 text-sm sm:text-base lg:text-lg mt-4 sm:mt-[20px] text-[#008C7E] font-poppins">
+              <ul className="list-disc pl-4 sm:pl-6 space-y-3 text-sm sm:text-base lg:text-lg mt-4 sm:mt-[20px] text-black font-poppins">
                 <li>To provide and improve our Services.</li>
                 <li>To process your orders and payments.</li>
                 <li>To communicate with you about your account and our Services.</li>
@@ -74,13 +74,13 @@ function Privacypolicy() {
 
             {/* Section 3 */}
             <div>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl text-[#008C7E] font-semibold mb-4">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl text-black font-semibold mb-4">
                 3. How We Share Your Information
               </h2>
-              <p className="text-sm sm:text-base lg:text-lg text-[#008C7E]">
+              <p className="text-sm sm:text-base lg:text-lg text-black">
                 We may share your information with the following third parties:
               </p>
-              <ul className="list-disc pl-4 sm:pl-6 space-y-3 text-sm sm:text-base lg:text-lg mt-4 sm:mt-[20px] text-[#008C7E] font-poppins">
+              <ul className="list-disc pl-4 sm:pl-6 space-y-3 text-sm sm:text-base lg:text-lg mt-4 sm:mt-[20px] text-black font-poppins">
                 <li>
                   Service providers who help us operate our Services, such as payment processors, shipping carriers, and marketing platforms.
                 </li>
@@ -95,10 +95,10 @@ function Privacypolicy() {
 
             {/* Section 4 */}
             <div>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl text-[#008C7E] font-semibold mb-4">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl text-black font-semibold mb-4">
                 4. Data Security
               </h2>
-              <p className="text-sm sm:text-base lg:text-lg text-[#008C7E]">
+              <p className="text-sm sm:text-base lg:text-lg text-black">
                 We take reasonable measures to protect your information from unauthorized access, use, and disclosure. However,
                 no method of transmission over the internet or method of electronic storage is completely secure.
               </p>
@@ -106,40 +106,40 @@ function Privacypolicy() {
 
             {/* Section 5 */}
             <div>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl text-[#008C7E] font-semibold mb-4">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl text-black font-semibold mb-4">
                 5. Cookies and Tracking Technologies
               </h2>
-              <p className="text-sm sm:text-base lg:text-lg text-[#008C7E]">
+              <p className="text-sm sm:text-base lg:text-lg text-black">
                 We use cookies and other tracking technologies to collect information about your use of our Services. You can control the use of cookies through your browser settings.
               </p>
             </div>
 
             {/* Section 6 */}
             <div>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl text-[#008C7E] font-semibold mb-4">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl text-black font-semibold mb-4">
                 6. Children's Privacy
               </h2>
-              <p className="text-sm sm:text-base lg:text-lg text-[#008C7E]">
+              <p className="text-sm sm:text-base lg:text-lg text-black">
                 Our Services are not intended for children under the age of 13. We do not knowingly collect personal information from children under 13.
               </p>
             </div>
 
             {/* Section 7 */}
             <div>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl text-[#008C7E] font-semibold mb-4">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl text-black font-semibold mb-4">
                 7. Changes to This Privacy Policy
               </h2>
-              <p className="text-sm sm:text-base lg:text-lg text-[#008C7E]">
+              <p className="text-sm sm:text-base lg:text-lg text-black">
                 We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the updated policy on our website.
               </p>
             </div>
 
             {/* Section 8 */}
             <div>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl text-[#008C7E] font-semibold mb-4">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl text-black font-semibold mb-4">
                 8. Contact Us
               </h2>
-              <p className="text-sm sm:text-base lg:text-lg text-[#008C7E]">
+              <p className="text-sm sm:text-base lg:text-lg text-black">
                 If you have any questions about this Privacy Policy, please contact us at digimitramcare@gmail.com.
               </p>
             </div>

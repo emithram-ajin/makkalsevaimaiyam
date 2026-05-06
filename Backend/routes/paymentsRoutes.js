@@ -36,7 +36,7 @@ paymentsRouter.post("/payments", verifyUser, async (req, res) => {
 
         const __filename = fileURLToPath(import.meta.url);
         const __dirname = path.dirname(__filename);
-        const logoPath = path.join(__dirname, "../uploads/digimitramlogo.png");
+        const logoPath = path.join(__dirname, "../uploads/digimithramlogo.png");
         if (!fs.existsSync(logoPath)) throw new Error("Logo file not found");
         const logoBuffer = fs.readFileSync(logoPath);
 
@@ -46,7 +46,7 @@ paymentsRouter.post("/payments", verifyUser, async (req, res) => {
         const contentWidth = doc.page.width - left - right;
 
         const colors = {
-            primary: "#009688",        // teal header + footer
+            primary: "#0056F3",        // teal header + footer
             stripe: "#E9FFFB",        // light bar
             text: "#111827",        // main text
             muted: "#6B7280",        // secondary text
@@ -71,7 +71,7 @@ paymentsRouter.post("/payments", verifyUser, async (req, res) => {
         // Company block under logo
         let companyY = 50;
         doc.fillColor("white").font("Helvetica-Bold").fontSize(12)
-            .text("DigiMitram CSP", logoX, companyY);
+            // .text("DigiMitram CSP", logoX, companyY);
 
         companyY += 18;
         const capitalize = (str) => {

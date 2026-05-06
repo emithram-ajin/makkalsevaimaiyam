@@ -16,7 +16,26 @@ export default function Navbar() {
   const location = useLocation();
 
   useEffect(() => {
-    if (location.pathname !== "/") return;
+    // Handle scrolling to section if passed via navigation state
+    if (location.pathname === "/" && location.state?.scrollTo) {
+      const sectionId = location.state.scrollTo;
+      setTimeout(() => {
+        const section = document.getElementById(sectionId);
+        if (section) {
+          section.scrollIntoView({ behavior: "smooth" });
+          // Find label for active section
+          const item = navItems.find(n => n.id === sectionId);
+          if (item) setActiveSection(item.label);
+        }
+      }, 100);
+      // Clear state after handling
+      window.history.replaceState({}, document.title);
+    }
+
+    if (location.pathname !== "/") {
+      setActiveSection("");
+      return;
+    }
 
     const handleScroll = () => {
       setScrolled(window.scrollY > 10);
@@ -40,24 +59,26 @@ export default function Navbar() {
     handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [location.pathname]);
+  }, [location.pathname, location.state]);
 
   const handleNavClick = (e, item) => {
-    if (item.label === "Home") {
+    if (location.pathname === "/") {
+      // If already on home page, scroll smoothly
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      setActiveSection("Home");
-      setMenuOpen(false);
-      return;
-    }
-
-    const section = document.getElementById(item.id);
-    if (location.pathname === "/" && section) {
-      e.preventDefault();
-      section.scrollIntoView({ behavior: "smooth" });
+      if (item.label === "Home") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        const section = document.getElementById(item.id);
+        if (section) {
+          section.scrollIntoView({ behavior: "smooth" });
+        }
+      }
       setActiveSection(item.label);
       setMenuOpen(false);
     } else {
+      // If on another page, navigate to home with scroll state
+      e.preventDefault();
+      navigate("/", { state: { scrollTo: item.id } });
       setMenuOpen(false);
     }
   };

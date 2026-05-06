@@ -1,14 +1,17 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import api from '../api/axios';
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { Loader2 } from "lucide-react";
 
 export default function Login() {
     const navigate = useNavigate();
     const [phone, setPhone] = useState("");
     const [password, setPassword] = useState("");
     const [visible, setVisible] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const passwordRef = useRef(null);
 
 
     useEffect(() => {
@@ -24,6 +27,7 @@ export default function Login() {
 
     };
     const login = async (mobile, password) => {
+        setLoading(true);
         try {
             const res = await api.post(
                 `/auth/login`,
@@ -52,71 +56,116 @@ export default function Login() {
             }
         } catch (err) {
             toast.error(err.response?.data?.message || err.message);
+        } finally {
+            setLoading(false);
         }
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br bg-white ">
+        <div className="min-h-screen flex items-center justify-center bg-slate-50 relative overflow-hidden">
+            {/* Background decorative elements */}
+            <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-50 rounded-full blur-3xl opacity-50"></div>
+            <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-indigo-50 rounded-full blur-3xl opacity-50"></div>
+
             <ToastContainer position="top-right" autoClose={3000} />
-            <div className="bg-white/90 backdrop-blur-md p-8 rounded-2xl shadow-2xl w-full max-w-md">
-                {/* Header */}
-                <h2 className="text-3xl font-bold text-gray-800 text-center mb-6">
-                    Welcome Back 
-                </h2>
-                <p className="text-gray-500 text-center mb-8">
-                    Login with your phone number and password
-                </p>
-
-                {/* Form */}
-                <form onSubmit={handleSubmit} className="space-y-6">
-                    {/* Phone Input */}
-                    <div>
-                        <label className="block text-gray-700 font-medium mb-2">
-                            Phone Number
-                        </label>
-                        <input
-                            type="tel"
-                            value={phone}
-                            onChange={(e) => setPhone(e.target.value)}
-                            placeholder="Enter your phone number"
-                            className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-1 focus:ring-[#25C1A3] focus:outline-none"
-                            required
-                        />
-                    </div>
-
-                    {/* Password Input */}
-                    <div>
-                        <label className="block text-gray-700 font-medium mb-2">
-                            Password
-                        </label>
-                        <div className="relative">
-                            <input
-                                type={visible ? "text" : "password"}
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                                placeholder="Enter your password"
-                                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-1 focus:ring-[#25C1A3] focus:outline-none"
-                                required
+            
+            <div className="w-full max-w-md px-4 relative z-10">
+                <div className="bg-white p-8 sm:p-10 rounded-3xl shadow-[0_20px_50px_rgba(8_112_184_0.1)] border border-gray-100">
+                    {/* Logo & Header */}
+                    <div className="flex flex-col items-center mb-10">
+                        <div className="mb-6 p-3 bg-blue-50 rounded-2xl">
+                            <img 
+                                src="/images/digimithramlogo.png" 
+                                alt="DigiMithram" 
+                                className="h-16 w-auto object-contain"
                             />
-                            <button
-                                type="button"
-                                onClick={() => setVisible((prev) => !prev)}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-600"
-                            >
-                                {visible ? <FaEye /> : <FaEyeSlash />}
-                            </button>
                         </div>
+                        <h2 className="text-3xl font-bold text-gray-900 text-center tracking-tight">
+                            Admin Portal
+                        </h2>
+                        <p className="text-gray-500 text-center mt-2 font-medium">
+                            Secure access to your dashboard
+                        </p>
                     </div>
 
-                    {/* Submit Button */}
-                    <button
-                        type="submit"
-                        className="w-full py-3 bg-[#25C1A3] hover:bg-[#16947b] text-white font-semibold rounded-xl shadow-lg transition duration-300 cursor-pointer"
-                    >
-                        Login
-                    </button>
-                    <a href="/forgotpassword" className="text-blue-600 hover:underline">forgot password?</a>
-                </form>
+                    {/* Form */}
+                    <form onSubmit={handleSubmit} className="space-y-6">
+                        {/* Phone Input */}
+                        <div>
+                            <label className="block text-sm font-semibold text-gray-700 mb-2 ml-1">
+                                Phone Number
+                            </label>
+                            <div className="relative">
+                                <input
+                                    type="tel"
+                                    value={phone}
+                                    onChange={(e) => setPhone(e.target.value)}
+                                    placeholder="Enter your phone number"
+                                    className="w-full px-4 py-3.5 rounded-2xl border border-gray-200 focus:border-[#5B7CFA] focus:ring-4 focus:ring-blue-500/10 focus:outline-none transition-all duration-200 bg-gray-50/50 hover:bg-white"
+                                    required
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter") {
+                                            e.preventDefault();
+                                            passwordRef.current.focus();
+                                        }
+                                    }}
+                                />
+                            </div>
+                        </div>
+
+                        {/* Password Input */}
+                        <div>
+                            <div className="flex justify-between items-center mb-2 ml-1">
+                                <label className="text-sm font-semibold text-gray-700">
+                                    Password
+                                </label>
+                                <a href="/forgotpassword" className="text-xs font-semibold text-[#5B7CFA] hover:text-blue-700 transition-colors">
+                                    Forgot Password?
+                                </a>
+                            </div>
+                            <div className="relative">
+                                <input
+                                    type={visible ? "text" : "password"}
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    placeholder="••••••••"
+                                    className="w-full px-4 py-3.5 rounded-2xl border border-gray-200 focus:border-[#5B7CFA] focus:ring-4 focus:ring-blue-500/10 focus:outline-none transition-all duration-200 bg-gray-50/50 hover:bg-white"
+                                    required
+                                    ref={passwordRef}
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setVisible((prev) => !prev)}
+                                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
+                                >
+                                    {visible ? <FaEye size={20} /> : <FaEyeSlash size={20} />}
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Submit Button */}
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className={`w-full py-4 bg-[#5B7CFA] hover:bg-blue-600 text-white font-bold rounded-2xl shadow-[0_10px_20px_rgba(91_124,250,0.3)] hover:shadow-[0_15px_25px_rgba(91_124,250,0.4)] transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer flex items-center justify-center gap-3 ${loading ? 'opacity-80 cursor-not-allowed' : ''}`}
+                        >
+                            {loading ? (
+                                <>
+                                    <Loader2 className="w-5 h-5 animate-spin" />
+                                    <span>Signing in...</span>
+                                </>
+                            ) : (
+                                "Sign In"
+                            )}
+                        </button>
+                    </form>
+
+                    <div className="mt-8 pt-8 border-t border-gray-50 text-center">
+                        <p className="text-gray-400 text-xs">
+                            &copy; {new Date().getFullYear()} DigiMithram. All rights reserved.
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
     );

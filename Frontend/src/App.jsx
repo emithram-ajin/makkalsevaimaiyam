@@ -12,18 +12,19 @@ import "react-toastify/dist/ReactToastify.css";
 // Lazy load components
 const Home = lazy(() => import("./components/public/home"));
 const About = lazy(() => import("./components/public/about"));
-const Certifications = lazy(() => import("./components/public/certifications"));
+// const Certifications = lazy(() => import("./components/public/certifications"));
 const Franchise = lazy(() => import("./components/public/franchise"));
 const Gallery = lazy(() => import("./components/public/gallery"));
 const Contact = lazy(() => import("./components/public/contact"));
 const Registration = lazy(() => import("./components/public/Registration"));
 const Privacypolicy = lazy(() => import("./components/public/Privacypolicy"));
-const Refundpolicy = lazy(() => import("./components/public/Refundpolicy"));
+// const Refundpolicy = lazy(() => import("./components/public/Refundpolicy"));
 const Termsconditions = lazy(() => import("./components/public/Termsconditions"));
 const Testimonials = lazy(() => import("./components/public/Testimonials"));
 const Services = lazy(() => import("./components/public/services"));
-const Disclaimer = lazy(() => import("./components/public/Disclaimer"));
-const Shop = lazy(() => import("./components/public/shop"));
+// const Disclaimer = lazy(() => import("./components/public/Disclaimer"));
+// const Shop = lazy(() => import("./components/public/shop"));
+const Cookiepolicy = lazy(() => import("./components/public/Cookiepolicy"));
 
 
 
@@ -83,18 +84,19 @@ function App() {
           <Route element={<PublicLayout />}>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
-            <Route path="/certifications" element={<Certifications />} />
+            {/* <Route path="/certifications" element={<Certifications />} /> */}
             <Route path="/franchise" element={<Franchise />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/register" element={<Registration />} />
             <Route path="/privacy-policy" element={<Privacypolicy />} />
-            <Route path="/refund-policy" element={<Refundpolicy />} />
+            {/* <Route path="/refund-policy" element={<Refundpolicy />} /> */}
             <Route path="/terms-of-service" element={<Termsconditions />} />
-            <Route path="/disclaimer" element={<Disclaimer />} />
+            {/* <Route path="/disclaimer" element={<Disclaimer />} /> */}
             <Route path="/testimonial" element={<Testimonials />} />
             <Route path="/services" element={<Services />} />
-            <Route path="/shop" element={<Shop />} />
+            {/* <Route path="/shop" element={<Shop />} /> */}
+            <Route path="/cookie-policy" element={<Cookiepolicy />} />
           </Route>
 
           {/* User Layout */}

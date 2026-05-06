@@ -6,26 +6,29 @@ const testimonials = [
     name: "Rajesh Kumar",
     role: "Franchise Owner",
     text: "Starting my DigiMitram center was the best decision. The setup was simple and I started getting regular customers within a short time.",
+    image: "/testimonials1.png"
   },
   {
     name: "Anjali M",
     role: "Franchise Owner",
     text: "Training and support are very helpful. Even without prior experience, I was able to manage all services",
+    image: "/testimonials2.png"
   },
   {
     name: "Niyas K",
     role: "Franchise Owner",
     text: "Good income opportunity with continuous support. Customers trust our center for all digital and government services.",
+    image: "/testimonials3.png"
   },
 ];
 
-function TestimonialCard({ name, role, text }) {
+function TestimonialCard({ name, role, text, image }) {
   return (
     <div className="bg-white p-10 rounded-[2rem] shadow-sm border border-[#EBEFFF] flex flex-col justify-between h-full relative group hover:shadow-md transition-all duration-500">
       <div className="absolute top-10 right-10">
         <Quote className="text-[#C0D1FF] w-10 h-10 transform rotate-180 opacity-40" />
       </div>
-      
+
       <div>
         <div className="flex gap-1 mb-6">
           {[...Array(5)].map((_, i) => (
@@ -38,9 +41,18 @@ function TestimonialCard({ name, role, text }) {
       </div>
 
       <div className="flex items-center gap-4">
-        <div className="w-14 h-14 rounded-full bg-[#475569] flex-shrink-0"></div>
+        <div className="w-14 h-14 rounded-full overflow-hidden flex-shrink-0">
+          <img
+            src={image}
+            alt={name}
+            className="w-full h-full object-cover"
+          />
+        </div>
+
         <div className="text-left">
-          <h4 className="text-[#1A1A1A] font-bold text-lg leading-tight">{name}</h4>
+          <h4 className="text-[#1A1A1A] font-bold text-lg leading-tight">
+            {name}
+          </h4>
           <p className="text-gray-400 text-sm font-semibold">{role}</p>
         </div>
       </div>
@@ -87,7 +99,7 @@ export default function Testimonials() {
           </div>
         </div>
       </div>
-      
+
     </section>
   );
 }

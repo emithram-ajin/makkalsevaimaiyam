@@ -4,7 +4,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import About from "./about";
 import ServicesSection from "./services";
-import Testimonials from "./testimonials";
+import Testimonials from "./Testimonials";
 import Contact from "./contact";
 
 function StatItem({ value, label }) {

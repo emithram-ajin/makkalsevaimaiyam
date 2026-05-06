@@ -66,7 +66,12 @@ app.use(express.urlencoded({ extended: true, limit: "50mb" }));
 // }));
 
 app.use(cors({
-  origin: ["http://localhost:5175", "http://localhost:5176"],
+  origin: ["http://localhost:5175",
+  "http://localhost:5176",
+  "https://digimitram.in",
+  "https://www.digimitram.in",
+  "https://api.digimitram.in",
+  "https://admin.digimitram.in",],
   credentials: true,
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
 }));

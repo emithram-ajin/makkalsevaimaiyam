@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import About from "./about";
-import ServicesSection from "./services";
+import ServicesSection from "./Services";
 import Testimonials from "./Testimonials";
 import Contact from "./contact";
 

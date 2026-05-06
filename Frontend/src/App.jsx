@@ -21,7 +21,7 @@ const Privacypolicy = lazy(() => import("./components/public/Privacypolicy"));
 // const Refundpolicy = lazy(() => import("./components/public/Refundpolicy"));
 const Termsconditions = lazy(() => import("./components/public/Termsconditions"));
 const Testimonials = lazy(() => import("./components/public/Testimonials"));
-const Services = lazy(() => import("./components/public/services"));
+const Services = lazy(() => import("./components/public/Services"));
 // const Disclaimer = lazy(() => import("./components/public/Disclaimer"));
 // const Shop = lazy(() => import("./components/public/shop"));
 const Cookiepolicy = lazy(() => import("./components/public/Cookiepolicy"));

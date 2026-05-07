@@ -66,7 +66,7 @@ export default function Testimonials() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="mb-20 space-y-6">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
-            What Our <span className="text-[rgb(var(--brand-primary))]">Partners Say</span>
+            What Our <span className="gradient-text">Partners Say</span>
           </h2>
           <p className="text-gray-500 max-w-2xl mx-auto text-lg font-medium">
             Real experiences from DigiMitram franchise owners building successful Janasevana Kendrams.

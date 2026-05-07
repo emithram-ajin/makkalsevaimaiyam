@@ -109,7 +109,7 @@ export default function Navbar() {
                 <NavLink
                   key={item.label}
                   to={item.path}
-                  onClick={(e) => handleNavClick(e, item)}
+                  onClick={(e) => handleNavClick(e, item)}  
                   className={() =>
                     `text-[15px] lg:text-base font-medium transition-colors duration-200 ${
                       activeSection === item.label

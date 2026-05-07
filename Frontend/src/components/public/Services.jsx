@@ -23,7 +23,7 @@ function ServiceItem({ title, icon }) {
           className="w-full h-full object-contain relative z-10" 
         />
       </div>
-      <p className="text-[rgb(var(--brand-primary))] font-bold text-base md:text-lg max-w-[160px] leading-tight">
+      <p className="text-[rgb(var(--brand-primary))] font-medium text-base md:text-lg max-w-[160px] leading-tight">
         {title}
       </p>
     </div>
@@ -36,7 +36,7 @@ export default function ServicesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="mb-16 space-y-6">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
-            Our <span className="text-[rgb(var(--brand-primary))]">Services</span>
+            Our <span className="gradient-text">Services</span>
           </h2>
           <p className="text-gray-500 max-w-3xl mx-auto text-sm md:text-base font-medium leading-relaxed">
             Our business model works with the objective of expanding the scope of entrepreneurship among the common class of people by providing them with an ocean of opportunities under Common Services segment. Our businesses have expanded all over the Kerala state with the increase

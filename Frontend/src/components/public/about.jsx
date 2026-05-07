@@ -12,7 +12,7 @@ function FeatureCard({ icon: Icon, title, description }) {
       <div className="w-16 h-16 bg-[#EFF3FF] rounded-2xl flex items-center justify-center mb-8 group-hover:scale-105 transition-transform duration-500">
         <Icon className="text-[#5B7CFA] w-8 h-8" />
       </div>
-      <h3 className="text-xl font-bold text-gray-900 mb-4 whitespace-nowrap">{title}</h3>
+      <h3 className="text-xl font-bold text-gray-900 mb-4">{title}</h3>
       <p className="text-gray-500 text-sm leading-relaxed font-medium">{description}</p>
     </div>
   );
@@ -72,7 +72,7 @@ function About({ isSection = false }) {
   }, []);
 
   return (
-    <div className="bg-white min-h-screen font-outfit">
+    <div className="bg-white min-h-screen">
       {/* Blue Horizontal Line - Only for standalone page */}
       {!isSection && <div className="w-full h-2 bg-[rgb(var(--brand-primary))]"></div>}
 
@@ -130,11 +130,11 @@ function About({ isSection = false }) {
       )}
 
       {/* Why Choose Us */}
-      <section className={`${isSection ? "pt-4 pb-12" : "py-12"} bg-white`}>
+      <section className={`${isSection ? "pt-16 pb-12" : "py-12"} bg-white`}>
         <div className="max-w-7xl mx-auto px-4 md:px-12 text-center">
           <div className="mb-10 space-y-6">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
-              Why Choose <span className="text-[rgb(var(--brand-primary))]">DigiMitram?</span>
+              Why Choose <span className="gradient-text">DigiMitram?</span>
             </h2>
             <p className="text-gray-500 max-w-2xl mx-auto text-lg font-medium leading-relaxed">
               Start your own digital service business and become a trusted service provider in your community with DigiMitram.

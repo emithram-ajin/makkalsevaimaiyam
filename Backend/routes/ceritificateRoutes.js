@@ -47,40 +47,47 @@ certificateRouter.post(
 
 certificateRouter.put(
   "/certificate",
-  upload.single("certificateImage"),
+  upload.fields([
+    { name: "certificateImage", maxCount: 1 },
+    { name: "stampImage", maxCount: 1 },
+  ]),
   async (req, res) => {
     try {
-      if (!req.file) {
-        return res.status(400).json({
-          success: false,
-          message: "Please upload a certificate image",
-        });
-      }
-
-      // Fetch the latest certificate template
       const cert = await Certificate.findOne().sort({ createdAt: -1 });
 
       if (!cert) {
         return res.status(404).json({
           success: false,
-          message: "No certificate template found to update",
+          message: "No certificate template found",
         });
       }
 
-      // Update only the certificate image
-      cert.certificateImage = {
-        data: req.file.buffer,
-        contentType: req.file.mimetype,
-      };
+      // Update certificate image if uploaded
+      if (req.files["certificateImage"]) {
+        cert.certificateImage = {
+          data: req.files["certificateImage"][0].buffer,
+          contentType: req.files["certificateImage"][0].mimetype,
+        };
+      }
+
+      // Update stamp image if uploaded
+      if (req.files["stampImage"]) {
+        cert.stampImage = {
+          data: req.files["stampImage"][0].buffer,
+          contentType: req.files["stampImage"][0].mimetype,
+        };
+      }
 
       await cert.save();
 
       res.status(200).json({
         success: true,
-        message: "Certificate image updated successfully",
+        message: "Certificate updated successfully",
       });
+
     } catch (error) {
       console.error("CERTIFICATE UPDATE ERROR:", error);
+
       res.status(500).json({
         success: false,
         message: "Failed to update certificate",
@@ -89,7 +96,6 @@ certificateRouter.put(
     }
   }
 );
-
 
 
 
@@ -160,15 +166,12 @@ certificateRouter.get("/certificate", verifyUser, async (req, res) => {
     // === Dynamic text fields ===
     doc.fontSize(14).fillColor("red").text(`${user.centre_id || ""}`, 140, 66);
 
-    doc.fontSize(16).fillColor("red").text(user.name, 277, 223);
-
-    doc.fontSize(16)
-      .fillColor("red")
-      .text(
+    doc.fontSize(16).fillColor("red").text(user.name?.toLowerCase().replace(/\b\w/g, (char) => char.toUpperCase()), 322, 222);
+    doc.fontSize(16).fillColor("red").text(
         `${user.location.place || ""}, ${user.location.district || ""}, ${user.location.state || ""
         }`,
-        185,
-        245,
+        165,
+        242,
         { width: 300 }
       );
 

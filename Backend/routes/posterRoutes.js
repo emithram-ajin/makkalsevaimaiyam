@@ -15,12 +15,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // go up one folder (..), then into uploads
-const logoPath = path.join(__dirname, "../uploads", "Digigramam Logo.svg");
+const logoPath = path.join(__dirname, "../uploads", "Digimithram Logo.svg");
 
 const logoBase64 = fs.readFileSync(logoPath).toString("base64");
 
 // stamp path
-const stampPath = path.join(__dirname, "../uploads", "Digigramam Logo.svg");
+const stampPath = path.join(__dirname, "../uploads", "Digimithram Logo.svg");
 
 // read and convert to buffer
 const stampBuffer = fs.readFileSync(stampPath);
@@ -82,7 +82,7 @@ async function generateFullPoster(
   <svg width="${metadata.width}" height="${metadata.height}">
     <text
       x="690"   
-      y="500"
+      y="520"
       font-size="33"
       fill="black"
       opacity="0.2"
@@ -112,14 +112,14 @@ async function generateFullPoster(
 
     <!-- Top Row -->
     <image href="data:image/svg+xml;base64,${logoBase64}"
-           x="70" y="-200" height="500" width="500" />
+           x="70" y="-30" height="170" width="500" />
 
            <svg viewBox="0 0 10 100" xmlns="http://www.w3.org/2000/svg" style="width:20px; height:100px;" x="670" y="15">
   <line x1="5" y1="0" x2="5" y2="70" stroke="#2F2C68" stroke-width="3" stroke-linecap="round" />
 </svg>
 
 
-  <text x="${metadata.width - 350}" y="60"
+  <text x="${metadata.width - 350}" y="70"
       font-size="36" font-weight="bold"
       font-family="Arial" fill="#003366"
       textLength="400" lengthAdjust="spacingAndGlyphs" >
@@ -153,7 +153,7 @@ async function generateFullPoster(
       <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
       <circle cx="12" cy="10" r="3"/>
     </svg>
-    <text x="${metadata.width - 240}" y="155" font-size="22" font-family="Arial" fill="white" font-weight="bold">
+    <text x="${metadata.width - 240}" y="160" font-size="22" font-family="Arial" fill="white" font-weight="bold">
       ${addressTspans}
     </text>
   </svg>

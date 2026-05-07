@@ -39,7 +39,7 @@ const Formpage = () => {
   });
   const [showRecaptcha, setShowRecaptcha] = useState(false);
 
-  const siteKey = "6LebTYYrAAAAACUW4X0bOsRWh4ZBkWxStx0uBPww";
+  const siteKey = "6Lcxid0sAAAAAMyz05gh6ZOQTEm8KD2NJrqROnii";
   const recaptchaRef = useRef(null);
 
   const handleRecaptchaChange = (token) => {

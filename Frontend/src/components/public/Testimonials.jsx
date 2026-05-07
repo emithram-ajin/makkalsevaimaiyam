@@ -6,19 +6,19 @@ const testimonials = [
     name: "Rajesh Kumar",
     role: "Franchise Owner",
     text: "Starting my DigiMitram center was the best decision. The setup was simple and I started getting regular customers within a short time.",
-    image: "/testimonials1.png"
+    image: "/testimonial1.png"
   },
   {
-    name: "Anjali M",
+    name: "Sumesh A S ",
     role: "Franchise Owner",
     text: "Training and support are very helpful. Even without prior experience, I was able to manage all services",
-    image: "/testimonials2.png"
+    image: "/testimonial2.png"
   },
   {
-    name: "Niyas K",
+    name: "Jyothi V Pillai",
     role: "Franchise Owner",
     text: "Good income opportunity with continuous support. Customers trust our center for all digital and government services.",
-    image: "/testimonials3.png"
+    image: "/testimonial3.png"
   },
 ];
 
@@ -45,7 +45,7 @@ function TestimonialCard({ name, role, text, image }) {
           <img
             src={image}
             alt={name}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-top"
           />
         </div>
 

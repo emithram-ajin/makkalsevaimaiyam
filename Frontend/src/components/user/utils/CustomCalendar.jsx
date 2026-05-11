@@ -111,16 +111,15 @@ const CustomCalendar = ({
 
   const handleDayClick = (day, isCurrent) => {
     if (!isCurrent) return;
-    setTempSelected(new Date(viewYear, viewMonth, day));
-  };
-
-  const handleConfirm = () => {
-    if (tempSelected) {
-      const y = tempSelected.getFullYear();
-      const m = String(tempSelected.getMonth() + 1).padStart(2, "0");
-      const d = String(tempSelected.getDate()).padStart(2, "0");
-      onChange(`${y}-${m}-${d}`);
-    }
+    
+    const selectedDate = new Date(viewYear, viewMonth, day);
+    setTempSelected(selectedDate);
+    
+    // Automatically apply value without confirm
+    const y = selectedDate.getFullYear();
+    const m = String(selectedDate.getMonth() + 1).padStart(2, "0");
+    const d = String(selectedDate.getDate()).padStart(2, "0");
+    onChange(`${y}-${m}-${d}`);
     setOpen(false);
   };
 
@@ -136,7 +135,7 @@ const CustomCalendar = ({
   };
 
   const yearRange = [];
-  for (let y = today.getFullYear() - 126 ; y <= today.getFullYear() + 50; y++) {
+  for (let y = 1900; y <= today.getFullYear() + 20; y++) {
     yearRange.push(y);
   }
 
@@ -262,20 +261,13 @@ const CustomCalendar = ({
           </div>
 
           {/* Footer Buttons */}
-          <div className="flex items-center justify-between px-4 pb-4 pt-1">
+          <div className="flex items-center justify-center px-4 pb-4 pt-1">
             <button
               type="button"
               onClick={handleClose}
-              className="px-5 py-1.5 rounded-full text-sm font-medium text-rose-500 bg-rose-50 hover:bg-rose-100 transition-colors cursor-pointer"
+              className="w-full px-5 py-1.5 rounded-full text-sm font-medium text-rose-500 bg-rose-50 hover:bg-rose-100 transition-colors cursor-pointer"
             >
-              Close
-            </button>
-            <button
-              type="button"
-              onClick={handleConfirm}
-              className="px-5 py-1.5 rounded-full text-sm font-medium text-white bg-emerald-500 hover:bg-emerald-600 shadow-sm transition-colors cursor-pointer"
-            >
-              Confirm
+              Cancel
             </button>
           </div>
         </div>

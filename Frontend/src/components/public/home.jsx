@@ -28,7 +28,7 @@ function Home() {
       <ToastContainer position="top-right" autoClose={3000} />
 
       {/* Hero Section */}
-      <section id="hero-section" className="relative overflow-hidden bg-white h-[calc(100vh-5rem)] md:h-[calc(100vh-6rem)] flex items-center border-b-8 border-[rgb(var(--brand-primary))]">
+      <section id="hero-section" className="relative overflow-hidden bg-white h-screen flex items-center pt-24 md:pt-32 border-b-8 border-[rgb(var(--brand-primary))]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-8 items-center">
             {/* Left Content */}

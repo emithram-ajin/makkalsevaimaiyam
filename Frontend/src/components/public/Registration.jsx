@@ -5,7 +5,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { User, MapPin, Building2, Phone, Mail, Search, ArrowRight, Loader2, ChevronDown } from 'lucide-react';
 
 const API_URL = import.meta.env.VITE_API;
-const site_key = import.meta.env.VITE_CAPTCHA_KEY;
+const site_key = "6Lcxid0sAAAAAMyz05gh6ZOQTEm8KD2NJrqROnii";
 
 // Custom Select Component
 function CustomSelect({ label, icon: Icon, options, value, onChange, placeholder, error }) {

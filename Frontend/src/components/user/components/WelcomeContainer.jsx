@@ -85,7 +85,7 @@ const WelcomeContainer = () => {
                                             alt="profile"
                                         />
                                     </div>
-                                    <CheckBadgeIcon className="absolute bottom-0 right-[-6px] w-6 h-6 text-blue-500" />
+                                    <CheckBadgeIcon className="absolute top-0 right-[-8px] w-6 h-6 text-blue-500" />
                                 </div>
 
                                 <div>

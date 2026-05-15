@@ -25,7 +25,6 @@ import {
   X,
   Globe,
   Info,
-  ShieldPlus,
 } from "lucide-react";
 import { CheckBadgeIcon } from "@heroicons/react/24/solid";
 import { useNavigate } from "react-router-dom";
@@ -40,10 +39,8 @@ import "leaflet/dist/leaflet.css";
 import { Loading1 } from "../utils/Constants.jsx";
 
 const markerIcon = new L.Icon({
-  iconUrl:
-    "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png",
-  shadowUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png",
+  iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png",
+  shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png",
   iconSize: [25, 41],
   iconAnchor: [12, 41],
   popupAnchor: [1, -34],
@@ -69,23 +66,20 @@ const Userprofile = ({ Click }) => {
   const [resolvedCoords, setResolvedCoords] = useState(null);
   const [isInfoModalOpen, setIsInfoModalOpen] = useState(false);
 
+
+
   const handleResolveLocation = async () => {
     if (!mapLink.trim()) return toast.warn("Please paste a link first");
     setResolving(true);
     setResolvedCoords(null);
     try {
-      const response = await instance.post("/user/resolve-location", {
-        url: mapLink,
-      });
+      const response = await instance.post("/user/resolve-location", { url: mapLink });
       if (response.data.success) {
         setResolvedCoords(response.data.coordinates);
         toast.success("Location Resolved! 🎯");
       }
     } catch (err) {
-      toast.error(
-        err.response?.data?.message ||
-          "Could not resolve link. Please try a different link.",
-      );
+      toast.error(err.response?.data?.message || "Could not resolve link. Please try a different link.");
     } finally {
       setResolving(false);
     }
@@ -100,11 +94,11 @@ const Userprofile = ({ Click }) => {
     try {
       // Use resolvedCoords if available, otherwise fallback to mapLink string
       const payload = {
-        location_link: resolvedCoords || mapLink,
+        location_link: resolvedCoords || mapLink
       };
 
       await instance.put(`/user/update/${user._id}`, payload);
-
+      
       toast.success("Location updated successfully! 📍");
       setIsLocationModalOpen(false);
       setMapLink("");
@@ -112,10 +106,7 @@ const Userprofile = ({ Click }) => {
       fetchUsers();
     } catch (err) {
       console.error("Update error:", err);
-      toast.error(
-        err.response?.data?.message ||
-          "Failed to update location. Please try again.",
-      );
+      toast.error(err.response?.data?.message || "Failed to update location. Please try again.");
     } finally {
       setUpdatingLocation(false);
     }
@@ -138,7 +129,7 @@ const Userprofile = ({ Click }) => {
         currentUser.active_services?.map((s) => ({
           name: s.service_name,
           date: s.start_date,
-        })) || [],
+        })) || []
       );
 
       return currentUser;
@@ -189,6 +180,7 @@ const Userprofile = ({ Click }) => {
       window.URL.revokeObjectURL(url);
 
       setCertificateLoading(false);
+
     } catch (error) {
       toast.error("Please upload your photo to download certificate");
     }
@@ -198,7 +190,7 @@ const Userprofile = ({ Click }) => {
     setAgreementLoading(true);
     try {
       const { data } = await instance.get(
-        `/agreement/download-agreement/${userId}`,
+        `/agreement/download-agreement/${userId}`
       );
       if (!data.pdf) return toast.error("PDF not found");
 
@@ -212,25 +204,23 @@ const Userprofile = ({ Click }) => {
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `DigiMithram Franchise Agreement.pdf`;
+      link.download = `emithram-franchise-Agreement.pdf`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
 
       setAgreementLoading(false);
+
     } catch (err) {
       toast.error(err.response?.data?.message || err.message);
     }
   };
 
   // Loading and error UI
-  if (loading)
-    return (
-      <div className="w-full h-full flex justify-center items-center">
-        <Loading1 />
-      </div>
-    );
+  if (loading) return <div className="w-full h-full flex justify-center items-center">
+    <Loading1 />
+  </div>;
   if (error) return <p className="text-center text-red-500 mt-10">{error}</p>;
   if (!user)
     return <p className="text-center text-gray-500 mt-10">No users found.</p>;
@@ -241,7 +231,7 @@ const Userprofile = ({ Click }) => {
   const today = new Date();
   const diffDays = Math.max(
     0,
-    Math.ceil((expiry - today) / (1000 * 60 * 60 * 24)),
+    Math.ceil((expiry - today) / (1000 * 60 * 60 * 24))
   );
 
   // ✅ Coordinates from DB
@@ -258,43 +248,33 @@ const Userprofile = ({ Click }) => {
       className="bg-white rounded-2xl p-4 sm:p-6 space-y-6 w-full overflow-hidden"
     >
       {/* ... all your other code unchanged ... */}
-      {!user.trainingScheduled && (
-        <div className="flex justify-end">
-          <button
-            onClick={() => {
-              navigate("/schedule-training");
-            }}
-            className="px-2 py-1 cursor-pointer border border-[#3B82F6] text-[#3B82F6] font-medium rounded-lg bg-[#F0F7FF]"
-          >
-            Schedule Training
-          </button>
-        </div>
-      )}
+      {!(user.trainingScheduled) && (<div className="flex justify-end">
+        <button onClick={() => { navigate("/schedule-training") }} className="px-2 py-1 cursor-pointer border border-[#22BCA6] text-[#22BCA6] font-medium rounded-lg bg-[#EEF8F7]">
+          Schedule Training
+        </button>
+      </div>)}
 
       {/* User Info */}
-      <div className="flex flex-col sm:flex-row sm:items-center items-center sm:justify-start justify-center gap-4 border-b border-gray-300 pb-4 uppercase text-center sm:text-left">
-        {" "}
-        <div className="relative w-[90px] h-[90px]">
-          <div className="w-full h-full bg-gray-100 rounded-full flex items-center justify-center shadow-md ">
-            <img
-              src={user?.profile_pic ?? "/fallbackprofile.jpg"}
-              alt={user?.name || "User"}
-              className="w-[90px] h-[90px] rounded-full border-2 border-white object-cover"
-            />
-          </div>
-          {verified && (
-            <CheckBadgeIcon className="absolute top-[-1px] right-[-12px] w-7 h-7 text-blue-500 max-sm:w-6 max-sm:h-6" />
-          )}
+      <div className="flex flex-col sm:flex-row sm:items-center items-center sm:justify-start justify-center gap-4 border-b border-gray-300 pb-4 uppercase text-center sm:text-left">        <div className="relative w-[90px] h-[90px]">
+        <div className="w-full h-full bg-gray-100 rounded-full flex items-center justify-center shadow-md ">
+          <img
+            src={user?.profile_pic ?? "/fallbackprofile.jpg"}
+            alt={user?.name || "User"}
+            className="w-[90px] h-[90px] rounded-full border-2 border-white object-cover"
+          />
         </div>
+        {verified && (
+          <CheckBadgeIcon className='absolute top-[-1px] right-[-12px] w-7 h-7 text-blue-500 max-sm:w-6 max-sm:h-6' />
+        )}
+      </div>
         <div className="text-center sm:text-left">
           <h2 className="text-xl sm:text-2xl font-semibold flex items-center gap-2 text-gray-600">
             {user.name || "-"}
             <span
-              className={`px-3 py-1 rounded-full text-xs sm:text-sm ${
-                user.status === "active"
-                  ? "bg-blue-500 text-white"
-                  : "bg-gray-400 text-white"
-              }`}
+              className={`px-3 py-1 rounded-full text-xs sm:text-sm ${user.status === "active"
+                ? "bg-green-500 text-white"
+                : "bg-gray-400 text-white"
+                }`}
             >
               {user.status || "-"}
             </span>
@@ -324,12 +304,10 @@ const Userprofile = ({ Click }) => {
               </p>
             </div>
             <p className="flex items-center gap-2 text-black text-sm sm:text-base">
-              <Smartphone size={16} className="text-gray-500 flex-shrink-0" />{" "}
-              {user.mobile}
+              <Smartphone size={16} className="text-gray-500 flex-shrink-0" /> {user.mobile}
             </p>
             <p className="flex items-start gap-2 sm:gap-3 text-black text-sm sm:text-base break-words">
-              <Mail size={16} className="text-gray-500 flex-shrink-0" />{" "}
-              {user.email}
+              <Mail size={16} className="text-gray-500 flex-shrink-0" /> {user.email}
             </p>
           </div>
 
@@ -341,12 +319,10 @@ const Userprofile = ({ Click }) => {
               </h3>
             </div>
             <p className="flex items-center gap-2 sm:gap-3 text-gray-600 text-sm sm:text-base">
-              <User size={18} color="#8e908f" /> BDO:{" "}
-              <span className="font-semibold">{user.bdo?.name ?? ""}</span>
+              <User size={18} color="#8e908f" /> BDO: <span className="font-semibold">{user.bdo?.name ?? ""}</span>
             </p>
             <p className="flex items-center gap-2 sm:gap-3 text-gray-600 text-sm sm:text-base">
-              <IndianRupee size={18} color="#8e908f" /> Amount Paid:{" "}
-              <span className="font-semibold">₹{user.franchise_fee}</span>
+              <IndianRupee size={18} color="#8e908f" /> Amount Paid: <span className="font-semibold">₹{user.franchise_fee}</span>
             </p>
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <Calendar size={16} color="#8e908f" />
@@ -359,13 +335,10 @@ const Userprofile = ({ Click }) => {
             </div>
             <p className="flex items-center gap-2 sm:gap-3 text-gray-600 text-xs sm:text-sm">
               <Clock size={14} className="text-gray-400" />
-              <span className=" text-pink-600 font-semibold">
-                {diffDays} Days Remaining
-              </span>
+              <span className=" text-pink-600 font-semibold">{diffDays} Days Remaining</span>
             </p>
             <div className="flex items-center gap-2 sm:gap-3 bg-gray-100 text-gray-700 rounded-lg text-xs sm:text-sm w-fit p-2">
-              <Gift size={16} color="blue" />{" "}
-              <span className="font-semibold">{user.remarks}</span>
+              <Gift size={16} color="blue" /> <span className="font-semibold">{user.remarks}</span>
             </div>
           </div>
         </div>
@@ -374,9 +347,7 @@ const Userprofile = ({ Click }) => {
         <div className="space-y-6 p-2 sm:p-4">
           {/* Active Services */}
           <div>
-            <h3 className="text-lg font-semibold uppercase text-gray-500 mb-3">
-              Active Services
-            </h3>
+            <h3 className="text-lg font-semibold uppercase text-gray-500 mb-3">Active Services</h3>
             <div className="flex flex-wrap uppercase gap-2 max-w-full">
               {visibleServices.map((s, i) => (
                 <span
@@ -401,24 +372,19 @@ const Userprofile = ({ Click }) => {
 
           {/* Quick Actions */}
           <div>
-            <h3 className="text-lg font-semibold uppercase text-gray-500 mb-3">
-              Quick Actions
-            </h3>
+            <h3 className="text-lg font-semibold uppercase text-gray-500 mb-3">Quick Actions</h3>
             <div className="flex flex-col sm:flex-col gap-2 w-full">
-              <button
-                className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[#3B82F6] text-white rounded-md text-sm hover:bg-[#2563EB] cursor-pointer w-full"
-                onClick={() => {
-                  Click();
-                  navigate("history");
-                }}
+              <button className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[rgb(var(--brand-primary))] text-white rounded-md text-sm cursor-pointer w-full"
+                onClick={
+                  () => {
+                    Click()
+                    navigate('history')
+                  }}
               >
                 <History size={18} /> Recent Activity
               </button>
               {/* {user.profile_pic && user.profile_pic !== "" && */}
-              <button
-                onClick={downloadcetrificate}
-                className="flex items-center gap-2 px-4 py-2 bg-[#3B82F6] text-white rounded-md text-sm hover:bg-[#2563EB] cursor-pointer w-full"
-              >
+              <button onClick={downloadcetrificate} className="flex items-center gap-2 px-4 py-2 bg-[rgb(var(--brand-primary))] text-white rounded-md text-sm cursor-pointer w-full">
                 <Download size={18} />
                 {certificateLoading ? (
                   <ClipLoader size={20} color="#fff" />
@@ -427,50 +393,38 @@ const Userprofile = ({ Click }) => {
                 )}
               </button>
               {/* } */}
-              <button
-                className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[#3B82F6] text-white rounded-md text-sm hover:bg-[#2563EB] cursor-pointer w-full"
-                onClick={() => {
-                  Click();
-                  navigate("resetpassword");
-                }}
+              <button className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[rgb(var(--brand-primary))] text-white rounded-md text-sm cursor-pointer w-full"
+                onClick={
+                  () => {
+                    Click()
+                    navigate('resetpassword')
+                  }}
               >
                 <Key size={18} /> Change Password
               </button>
-              <button
-                className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[#3B82F6] text-white rounded-md text-sm hover:bg-[#2563EB] cursor-pointer w-full"
-                onClick={() => {
-                  Click();
-                  navigate("changedp");
-                }}
-              >
+              <button className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[rgb(var(--brand-primary))] text-white rounded-md text-sm cursor-pointer w-full"
+                onClick={
+                  () => {
+                    Click()
+                    navigate('changedp')
+                  }}>
                 <Image size={18} /> Change DP
               </button>
-              {user.agreementSigned === true &&
-                user.agreement?.signature?.data && (
-                  <button
-                    className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[#3B82F6] text-white rounded-md text-sm hover:bg-[#2563EB] cursor-pointer w-full"
-                    onClick={() => handleDownload(user._id)}
-                    disabled={agreementLoading}
-                  >
-                    <FileText size={18} />
-                    {agreementLoading ? (
-                      <ClipLoader size={20} color="#fff" />
-                    ) : (
-                      "Download Agreement"
-                    )}
-                  </button>
-                )}
-              {user.trainingScheduled && (
-                <button
-                  onClick={() => {
-                    navigate("training-history");
-                    Click();
-                  }}
-                  className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[#3B82F6] text-white rounded-md text-sm hover:bg-[#2563EB] cursor-pointer w-full"
+              {user.agreementSigned === true && user.agreement?.signature?.data &&
+                <button className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[rgb(var(--brand-primary))] text-white rounded-md text-sm cursor-pointer w-full"
+                  onClick={() => handleDownload(user._id)}
+                  disabled={agreementLoading}
                 >
-                  <GraduationCap size={18} /> Training Status
-                </button>
-              )}
+                  <FileText size={18} />
+                  {agreementLoading ? (
+                    <ClipLoader size={20} color="#fff" />
+                  ) : (
+                    "Download Agreement"
+                  )}
+                </button>}
+              {user.trainingScheduled && (<button onClick={() => { navigate("training-history"); Click(); }} className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[rgb(var(--brand-primary))] text-white rounded-md text-sm cursor-pointer w-full">
+                <GraduationCap size={18} /> Training Status
+              </button>)}
             </div>
           </div>
         </div>
@@ -483,9 +437,9 @@ const Userprofile = ({ Click }) => {
             <h3 className="text-lg font-semibold uppercase text-gray-500">
               Location
             </h3>
-            <button
+            <button 
               onClick={() => setIsInfoModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-[10px] font-bold uppercase tracking-wider hover:bg-blue-100 transition-all cursor-pointer border border-blue-200 animate-pulse-subtle shadow-sm"
+              className="flex items-center gap-1.5 px-3 py-1 bg-teal-50 text-teal-600 rounded-full text-[10px] font-bold uppercase tracking-wider hover:bg-teal-100 transition-all cursor-pointer border border-teal-200 animate-pulse-subtle shadow-sm"
               title="How to update location?"
             >
               <Info size={14} className="animate-bounce-subtle" />
@@ -493,42 +447,36 @@ const Userprofile = ({ Click }) => {
             </button>
           </div>
           {user.location_link?.lat && user.location_link?.lng && (
-            <button
+            <button 
               onClick={() => {
                 setMapLink("");
                 setIsLocationModalOpen(true);
               }}
-              className="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1 cursor-pointer"
+              className="text-xs font-bold text-teal-600 hover:text-teal-700 flex items-center gap-1 cursor-pointer"
             >
               <Pen size={12} /> Update My Location
             </button>
           )}
         </div>
 
-        {user.location_link &&
-        user.location_link?.lat &&
-        user.location_link?.lng ? (
+        {user.location_link && user.location_link?.lat && user.location_link?.lng ? (
           <>
             <div className="w-full h-44 sm:h-52 md:h-60 bg-gray-200 rounded-lg overflow-hidden border border-gray-300 shadow-sm">
               <MapContainer
                 center={[lat, lng]}
-                zoom={13}
+                zoom={18}
                 scrollWheelZoom={false}
                 className="w-full h-full"
               >
                 <TileLayer
-                  attribution="&copy; Google Maps"
+                  attribution='&copy; Google Maps'
                   url="https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}"
                 />
                 <Marker position={[lat, lng]} icon={markerIcon}>
                   <Popup>
                     <div className="text-center">
-                      <p className="font-bold text-blue-700">
-                        {user?.name || ""}
-                      </p>
-                      <p className="text-xs text-gray-500">
-                        {user?.centre_id || ""}
-                      </p>
+                      <p className="font-bold text-teal-700">{user?.name || ""}</p>
+                      <p className="text-xs text-gray-500">{user?.centre_id || ""}</p>
                     </div>
                   </Popup>
                 </Marker>
@@ -537,20 +485,16 @@ const Userprofile = ({ Click }) => {
           </>
         ) : (
           <div className="w-full py-10 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200 flex flex-col items-center justify-center gap-4">
-            <div className="p-4 bg-blue-50 rounded-full text-blue-500">
+            <div className="p-4 bg-teal-50 rounded-full text-teal-500">
               <MapPinPlus size={32} />
             </div>
             <div className="text-center">
-              <p className="text-gray-600 font-medium">
-                Franchise location not added yet
-              </p>
-              <p className="text-xs text-gray-400 max-w-[250px] mt-1 mx-auto">
-                Add your Google Maps location to help customers find you easily
-              </p>
+              <p className="text-gray-600 font-medium">Franchise location not added yet</p>
+              <p className="text-xs text-gray-400 max-w-[250px] mt-1 mx-auto">Add your Google Maps location to help customers find you easily</p>
             </div>
-            <button
+            <button 
               onClick={() => setIsLocationModalOpen(true)}
-              className="mt-2 flex items-center justify-center gap-2 px-8 py-2.5 bg-blue-500 text-white font-bold rounded-xl hover:bg-blue-600 transition-all cursor-pointer shadow-md shadow-blue-500/20"
+              className="mt-2 flex items-center justify-center gap-2 px-8 py-2.5 bg-teal-500 text-white font-bold rounded-xl hover:bg-teal-600 transition-all cursor-pointer shadow-md shadow-teal-500/20"
             >
               <Plus size={20} />
               Add My Franchise Location
@@ -563,27 +507,25 @@ const Userprofile = ({ Click }) => {
       {isLocationModalOpen && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300">
           <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300">
-            <div className="bg-blue-500 p-6 flex justify-between items-center">
+            <div className="bg-teal-500 p-6 flex justify-between items-center">
               <h3 className="text-xl font-bold text-white flex items-center gap-2">
                 <Globe size={24} />
                 {user.location_link?.lat ? "Update Location" : "Add Location"}
               </h3>
-              <button
+              <button 
                 onClick={() => setIsLocationModalOpen(false)}
                 className="text-white/80 hover:text-white transition-colors cursor-pointer"
               >
                 <X size={24} />
               </button>
             </div>
-
+            
             <div className="p-8 space-y-6">
               <div className="space-y-2">
-                <label className="text-sm font-bold text-gray-600 ml-1">
-                  Google Maps Link
-                </label>
+                <label className="text-sm font-bold text-gray-600 ml-1">Google Maps Link</label>
                 <div className="flex gap-2">
                   <div className="relative flex-1">
-                    <input
+                    <input 
                       type="text"
                       value={mapLink}
                       onChange={(e) => {
@@ -591,9 +533,9 @@ const Userprofile = ({ Click }) => {
                         setResolvedCoords(null);
                       }}
                       placeholder="Paste Google Maps URL here..."
-                      className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 outline-none transition-all font-medium text-gray-700"
+                      className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-4 focus:ring-teal-500/10 focus:border-teal-500 outline-none transition-all font-medium text-gray-700"
                     />
-                    <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-blue-500">
+                    <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-teal-500">
                       <Globe size={18} />
                     </div>
                   </div>
@@ -602,55 +544,53 @@ const Userprofile = ({ Click }) => {
                     onClick={handleResolveLocation}
                     disabled={resolving || !mapLink.trim()}
                     className={`px-4 py-3 rounded-2xl text-xs font-bold uppercase transition-all shadow-sm flex items-center justify-center min-w-[80px]
-                      ${resolving ? "bg-gray-100 text-gray-400" : "bg-blue-500 text-white hover:bg-blue-600 active:scale-95 cursor-pointer"}`}
+                      ${resolving ? 'bg-gray-100 text-gray-400' : 'bg-teal-500 text-white hover:bg-teal-600 active:scale-95 cursor-pointer'}`}
                   >
                     {resolving ? "..." : "Locate"}
                   </button>
                 </div>
-
+                
                 {resolvedCoords ? (
-                  <div className="mt-2 p-3 bg-blue-50 border border-blue-200 rounded-2xl flex items-center justify-between animate-in slide-in-from-top-2 duration-300">
+                  <div className="mt-2 p-3 bg-green-50 border border-green-200 rounded-2xl flex items-center justify-between animate-in slide-in-from-top-2 duration-300">
                     <div className="flex items-center gap-2">
-                      <div className="bg-blue-500 text-white p-1 rounded-full">
+                      <div className="bg-green-500 text-white p-1 rounded-full">
                         <CheckBadgeIcon className="w-3 h-3" />
                       </div>
-                      <span className="text-[11px] font-bold text-blue-700">
-                        Location Found: {resolvedCoords.lat},{" "}
-                        {resolvedCoords.lng}
+                      <span className="text-[11px] font-bold text-green-700">
+                        Location Found: {resolvedCoords.lat}, {resolvedCoords.lng}
                       </span>
                     </div>
-                    <span className="text-[10px] font-bold text-blue-600 bg-white px-2 py-0.5 rounded-lg border border-blue-100 shadow-sm">
+                    <span className="text-[10px] font-bold text-green-600 bg-white px-2 py-0.5 rounded-lg border border-green-100 shadow-sm">
                       READY
                     </span>
                   </div>
                 ) : (
                   <p className="text-[10px] text-gray-400 font-semibold mt-1 ml-2 italic leading-tight">
-                    Example: https://maps.app.goo.gl/xxxx or
-                    https://www.google.com/maps/...
+                    Example: https://maps.app.goo.gl/xxxx or https://www.google.com/maps/...
                   </p>
                 )}
               </div>
 
-              <div className="bg-blue-50 p-4 rounded-2xl border border-blue-100 flex gap-3">
-                <div className="text-blue-500 flex-shrink-0 mt-0.5">
+              <div className="bg-teal-50 p-4 rounded-2xl border border-teal-100 flex gap-3">
+                <div className="text-teal-500 flex-shrink-0 mt-0.5">
                   <MapPinHouse size={18} />
                 </div>
-                <p className="text-xs text-blue-700 font-semibold leading-relaxed">
-                  {resolvedCoords
+                <p className="text-xs text-teal-700 font-semibold leading-relaxed">
+                  {resolvedCoords 
                     ? "Great! The location is resolved. You can now save it to your profile."
                     : "Go to Google Maps, find your shop, click \"Share\", and copy the link to paste here. Then click 'Locate' to verify."}
                 </p>
               </div>
 
               <div className="flex gap-4 pt-2">
-                <button
+                <button 
                   onClick={handleUpdateLocation}
                   disabled={updatingLocation || !resolvedCoords}
-                  className="flex-1 bg-blue-500 text-white font-bold py-3.5 rounded-2xl hover:bg-blue-600 shadow-lg shadow-blue-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:bg-gray-300 disabled:shadow-none"
+                  className="flex-1 bg-teal-500 text-white font-bold py-3.5 rounded-2xl hover:bg-teal-600 shadow-lg shadow-teal-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:bg-gray-300 disabled:shadow-none"
                 >
                   {updatingLocation ? "Saving..." : "Save Location"}
                 </button>
-                <button
+                <button 
                   onClick={() => setIsLocationModalOpen(false)}
                   className="px-6 py-3.5 bg-gray-100 text-gray-600 font-bold rounded-2xl hover:bg-gray-200 active:scale-[0.98] transition-all cursor-pointer"
                 >
@@ -666,102 +606,76 @@ const Userprofile = ({ Click }) => {
       {isInfoModalOpen && (
         <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-300 mb-0">
           <div className="bg-white w-full max-w-2xl rounded-[2.5rem] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300">
-            <div className="bg-blue-500 p-6 flex justify-between items-center">
+            <div className="bg-teal-500 p-6 flex justify-between items-center">
               <h3 className="text-xl font-bold text-white flex items-center gap-2">
                 <Info size={24} />
                 How to Update Your Location
               </h3>
-              <button
+              <button 
                 onClick={() => setIsInfoModalOpen(false)}
                 className="text-white/80 hover:text-white transition-colors cursor-pointer bg-white/10 p-2 rounded-full"
               >
                 <X size={20} />
               </button>
             </div>
-
+            
             <div className="p-8 overflow-y-auto max-h-[80vh]">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                 <div className="space-y-6">
                   <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold">
-                      1
-                    </div>
+                    <div className="flex-shrink-0 w-8 h-8 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center font-bold">1</div>
                     <p className="text-sm text-gray-600 leading-relaxed">
-                      Open{" "}
-                      <strong className="text-blue-700">Google Maps</strong> on
-                      your phone or computer and search for your franchise
-                      location.
+                      Open <strong className="text-teal-700">Google Maps</strong> on your phone or computer and search for your franchise location.
                     </p>
                   </div>
-
+                  
                   <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold">
-                      2
-                    </div>
+                    <div className="flex-shrink-0 w-8 h-8 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center font-bold">2</div>
                     <p className="text-sm text-gray-600 leading-relaxed">
-                      Click the{" "}
-                      <strong className="text-blue-700">"Share"</strong> button
-                      on the location details panel.
+                      Click the <strong className="text-teal-700">"Share"</strong> button on the location details panel.
                     </p>
                   </div>
-
+                  
                   <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold">
-                      3
-                    </div>
+                    <div className="flex-shrink-0 w-8 h-8 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center font-bold">3</div>
                     <p className="text-sm text-gray-600 leading-relaxed">
-                      Select{" "}
-                      <strong className="text-blue-700">"Copy link"</strong> to
-                      get the unique Google Maps URL.
+                      Select <strong className="text-teal-700">"Copy link"</strong> to get the unique Google Maps URL.
                     </p>
                   </div>
-
+                  
                   <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold">
-                      4
-                    </div>
+                    <div className="flex-shrink-0 w-8 h-8 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center font-bold">4</div>
                     <p className="text-sm text-gray-600 leading-relaxed">
-                      Return to this page, click{" "}
-                      <strong className="text-blue-700">
-                        "Update My Location"
-                      </strong>
-                      , paste the link, and click{" "}
-                      <strong className="text-blue-700">"Locate"</strong>.
+                      Return to this page, click <strong className="text-teal-700">"Update My Location"</strong>, paste the link, and click <strong className="text-teal-700">"Locate"</strong>.
                     </p>
                   </div>
                 </div>
-
+                
                 <div className="bg-gray-50 p-4 rounded-3xl border border-gray-100 shadow-inner">
-                  <img
-                    src="/google_maps_guide.png"
-                    alt="How to share Google Maps location"
+                  <img 
+                    src="/google_maps_guide.png" 
+                    alt="How to share Google Maps location" 
                     className="w-full h-auto rounded-2xl shadow-lg border border-white"
                   />
-                  <p className="text-[10px] text-center text-gray-400 mt-4 font-medium uppercase tracking-wider">
-                    Visual Guide: Sharing on Mobile
-                  </p>
+                  <p className="text-[10px] text-center text-gray-400 mt-4 font-medium uppercase tracking-wider">Visual Guide: Sharing on Mobile</p>
                 </div>
               </div>
 
-              <div className="mt-10 p-6 bg-blue-50 rounded-3xl border border-blue-100 flex gap-4">
-                <div className="bg-blue-500 text-white p-2 rounded-xl h-fit">
+              <div className="mt-10 p-6 bg-teal-50 rounded-3xl border border-teal-100 flex gap-4">
+                <div className="bg-teal-500 text-white p-2 rounded-xl h-fit">
                   <MapPin size={20} />
                 </div>
                 <div className="space-y-1">
-                  <h4 className="font-bold text-blue-900 text-sm">
-                    Why is this important?
-                  </h4>
-                  <p className="text-xs text-blue-700 leading-relaxed">
-                    Setting your precise location helps customers find you
-                    easily through our interactive directory and provides them
-                    with accurate directions.
+                  <h4 className="font-bold text-teal-900 text-sm">Why is this important?</h4>
+                  <p className="text-xs text-teal-700 leading-relaxed">
+                    Setting your precise location helps customers find you easily through our interactive directory and provides them with accurate directions.
                   </p>
                 </div>
               </div>
 
-              <button
+              <button 
                 onClick={() => setIsInfoModalOpen(false)}
-                className="w-full mt-8 bg-blue-500 text-white font-bold py-4 rounded-2xl hover:bg-blue-600 shadow-lg shadow-blue-500/20 transition-all active:scale-[0.98] cursor-pointer"
+                className="w-full mt-8 bg-teal-500 text-white font-bold py-4 rounded-2xl hover:bg-teal-600 shadow-lg shadow-teal-500/20 transition-all active:scale-[0.98] cursor-pointer"
               >
                 Got it, thanks!
               </button>
@@ -775,30 +689,18 @@ const Userprofile = ({ Click }) => {
         <h3 className="text-lg font-semibold mb-2 uppercase text-gray-500 col-span-2">
           Other details
         </h3>
-        {user.secondary_mobile && (
-          <p className="flex items-start gap-2 text-gray-600 text-sm sm:text-base break-words">
-            <Phone size={16} className="text-gray-500 flex-shrink-0" />
-            Secondary Mobile : {user.secondary_mobile}
-          </p>
-        )}
-        {user.maxLogins && (
-          <p className="flex items-start gap-2 text-gray-600 text-sm sm:text-base break-words">
-            <LogIn size={16} className="text-gray-500 flex-shrink-0" />
-            Maximum Logins : {user.maxLogins}
-          </p>
-        )}
-        {user.address && (
-          <p className="flex items-start gap-2 text-gray-600 text-sm sm:text-base break-words">
-            <MapPinHouse size={16} className="text-gray-500 flex-shrink-0" />
-            Address : {user.address}
-          </p>
-        )}
-        {user.proof && user.proof?.type && user.proof?.data && (
-          <p className="flex items-start gap-2 text-gray-600 text-sm sm:text-base break-words">
-            <ShieldPlus size={16} className="text-gray-500 flex-shrink-0" />
-            {user.proof?.type} : {user.proof?.data}
-          </p>
-        )}
+        {user.secondary_mobile && (<p className="flex items-start gap-2 text-gray-600 text-sm sm:text-base break-words">
+          <Phone size={16} className="text-gray-500 flex-shrink-0" />Secondary Mobile : {user.secondary_mobile}
+        </p>)}
+        {user.maxLogins && (<p className="flex items-start gap-2 text-gray-600 text-sm sm:text-base break-words">
+          <LogIn size={16} className="text-gray-500 flex-shrink-0" />Maximum Logins : {user.maxLogins}
+        </p>)}
+        {user.address && (<p className="flex items-start gap-2 text-gray-600 text-sm sm:text-base break-words">
+          <MapPinHouse size={16} className="text-gray-500 flex-shrink-0" />Address : {user.address}
+        </p>)}
+        {user.proof && user.proof?.type && user.proof?.data && (<p className="flex items-start gap-2 text-gray-600 text-sm sm:text-base break-words">
+          <ShieldPlus size={16} className="text-gray-500 flex-shrink-0" />{user.proof?.type} : {user.proof?.data}
+        </p>)}
       </div>
     </div>
   );

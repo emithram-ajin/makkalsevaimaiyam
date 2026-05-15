@@ -33,7 +33,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import { useRef } from "react";
 
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Loading1 } from "../utils/Constants";
@@ -42,11 +42,22 @@ import Manuallyform from "./Manuallyform";
 import { CheckBadgeIcon } from "@heroicons/react/24/solid";
 
 const markerIcon = new L.Icon({
-  iconUrl: "https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon.png",
+  iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png",
   iconSize: [25, 41],
   iconAnchor: [12, 41],
   popupAnchor: [1, -34],
 });
+
+const MapResizeHelper = () => {
+  const map = useMap();
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      map.invalidateSize();
+    }, 200);
+    return () => clearTimeout(timeout);
+  }, [map]);
+  return null;
+};
 
 const ViewUser = () => {
   const { id: userId } = useParams();
@@ -575,17 +586,20 @@ const ViewUser = () => {
           <h3 className="text-lg font-semibold mb-4 uppercase text-gray-500">
             Location View (Satellite)
           </h3>
-          <div className="w-full h-[450px] bg-gray-200 rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+          <div className="w-full bg-gray-200 rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
             <MapContainer
+              key={`map-${lat}-${lng}`}
               center={[lat, lng]}
               zoom={18}
               scrollWheelZoom={false}
-              className="w-full h-full"
+              style={{ width: "100%", minHeight: "450px", zIndex: 1 }}
+              className="w-full h-[450px]"
             >
               <TileLayer
-                url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-                attribution='&copy; <a href="https://www.esri.com/">Esri</a>'
+                attribution="&copy; Google Maps"
+                url="https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}"
               />
+              <MapResizeHelper />
               <Marker position={[lat, lng]} icon={markerIcon}>
                 <Popup>
                   {user?.name || ""} <br />

@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from "react";
 import instance from "../api/axios";
 import { BsPrinterFill } from "react-icons/bs";
-import { MdDelete } from "react-icons/md";
-import { toast } from "react-toastify";
+import { FaShare } from "react-icons/fa";
+import { MdDelete, MdShare } from "react-icons/md";
+import { toast, ToastContainer } from "react-toastify";
 import { ClipLoader } from "react-spinners";
+import { Share2 } from "lucide-react";
 
 
 function Receipts() {
@@ -12,18 +14,26 @@ function Receipts() {
     const [rows, setRows] = useState([]);
     const [serviceName, setServiceName] = useState("");
     const [amount, setAmount] = useState("");
-    const [loading, setLoading] = useState("")
+    const [loading, setLoading] = useState(false);
+    const [owner, setOwner] = useState(null);
 
     const userId = localStorage.getItem("userId");
 
     useEffect(() => {
         const fetchData = async () => {
             try {
+                // Fetch last customer data
                 const res = await instance.get(`/userserviceget/${userId}`);
-                if (res.data.success) {
-                    const data = res.data.data;
-                    setName(data.customername);
-                    setMobile(data.phone);
+                if (res.data.success && res.data.data.length > 0) {
+                    const latest = res.data.data[0];
+                    setName(latest.customername || "");
+                    setMobile(latest.phone ? latest.phone.toString() : "");
+                }
+
+                // Fetch owner data
+                const ownerRes = await instance.get("/user/current-user");
+                if (ownerRes.data.success) {
+                    setOwner(ownerRes.data.user);
                 }
             } catch (error) {
                 toast.error(error.response?.data?.message || error.message);
@@ -34,7 +44,14 @@ function Receipts() {
 
     // Add service to rows
     const handleAdd = () => {
-        if (!serviceName || !amount) return;
+        if (!serviceName) {
+            toast.warn("Please enter a service name!");
+            return;
+        }
+        if (!amount) {
+            toast.warn("Please enter an amount!");
+            return;
+        }
         setRows([...rows, { servicename: serviceName, amount: Number(amount) }]);
         setServiceName("");
         setAmount("");
@@ -58,51 +75,131 @@ function Receipts() {
         rows.reduce((sum, row) => sum + Number(row.amount || 0), 0) +
         (serviceName && amount ? Number(amount) : 0);
 
-    const makeReciept = async () => {
+    const makeReciept = async (mode = "print") => {
         if (loading) return;
-        setLoading(true)
+
+        const allServices = [...rows];
+        if (serviceName && amount) {
+            allServices.push({ servicename: serviceName, amount: Number(amount) });
+        }
+
+        if (allServices.length === 0) {
+            toast.warn("Add at least one service!");
+            return;
+        }
+
+        if (!name) {
+            toast.warn("Please enter customer name!");
+            return;
+        }
+        if (!mobile) {
+            toast.warn("Please enter mobile number!");
+            return;
+        }
+        if (mobile.replace(/\D/g, "").length !== 10) {
+            toast.warn("Please enter a valid 10-digit mobile number!");
+            return;
+        }
+
+        setLoading(true);
         try {
-            const allServices = [...rows];
-            if (serviceName && amount) {
-                allServices.push({ servicename: serviceName, amount: Number(amount) });
-            }
-
-            if (allServices.length === 0) {
-                toast.warn("Add at least one service!");
-                return;
-            }
-
             // Request PDF blob from backend
             const res = await instance.post("/payments", {
                 user: userId,
                 customerName: name,
                 phone: mobile,
                 service: allServices
-            }, { responseType: "blob" });
+            }, {
+                responseType: "blob",
+                timeout: 30000 // 30 second timeout
+            });
 
-            // Create Blob and URL
-            const blob = new Blob([res.data], { type: "application/pdf" });
-            const url = window.URL.createObjectURL(blob);
-
-            // Open PDF in new tab/window
-            const pdfWindow = window.open(url);
-            if (pdfWindow) {
-                pdfWindow.onload = () => {
-                    pdfWindow.focus();
-                    pdfWindow.print();
-                };
-            } else {
-                toast.info("Please allow popups to print the receipt.");
+            if (!res.data || res.data.size === 0) {
+                throw new Error("Received empty data from server");
             }
 
-            handleNew(); // reset form
+            const currentName = String(name || "");
+            const currentMobile = String(mobile || "");
+            const cleanMobile = currentMobile.replace(/\D/g, "");
+            const finalMobile = cleanMobile.length === 10 ? `91${cleanMobile}` : cleanMobile;
+
+            if (mode === "print") {
+                const blob = new Blob([res.data], { type: "application/pdf" });
+                const url = window.URL.createObjectURL(blob);
+                const pdfWindow = window.open(url);
+                if (pdfWindow) {
+                    pdfWindow.onload = () => {
+                        pdfWindow.focus();
+                        pdfWindow.print();
+                    };
+                    handleNew();
+                } else {
+                    toast.info("Please allow popups to print the receipt.");
+                    // We don't reset form here so user can try again
+                }
+            } else if (mode === "whatsapp") {
+                const blob = new Blob([res.data], { type: "application/pdf" });
+
+                // Try to share the file if supported (mostly mobile)
+                let shared = false;
+                if (navigator.share && navigator.canShare && navigator.canShare({ files: [new File([blob], "receipt.pdf", { type: "application/pdf" })] })) {
+                    try {
+                        const file = new File([blob], `Receipt_${currentName.replace(/\s+/g, "_")}.pdf`, { type: "application/pdf" });
+                        await navigator.share({
+                            files: [file],
+                            title: 'Receipt',
+                            text: `Receipt for ${currentName}`,
+                        });
+                        shared = true;
+                    } catch (err) {
+                        console.error("Share failed", err);
+                    }
+                }
+
+                if (!shared) {
+                    sendWhatsAppText(allServices, finalMobile, currentName, currentMobile);
+                }
+                handleNew();
+            }
 
         } catch (error) {
-            toast.error(error.response?.data?.message || error.message);
+            console.error("Receipt error:", error);
+
+            // Handle Blob errors
+            if (error.response?.data instanceof Blob) {
+                try {
+                    const text = await error.response.data.text();
+                    const json = JSON.parse(text);
+                    toast.error(json.message || "Server error occurred");
+                } catch (e) {
+                    toast.error("Failed to generate receipt. Please check your connection.");
+                }
+            } else {
+                toast.error(error.response?.data?.message || error.message || "An unexpected error occurred");
+            }
         }
         finally {
             setLoading(false);
         }
+    };
+
+    const sendWhatsAppText = (allServices, finalMobile, currentName, currentMobile) => {
+        let message = `*Receipt from ${owner?.name || 'e-Mithram'}*\n\n`;
+        message += `*Customer:* ${currentName}\n`;
+        message += `*Phone:* ${currentMobile}\n\n`;
+        message += `*Services:*\n`;
+        allServices.forEach(s => {
+            message += `- ${s.servicename}: ₹${s.amount}\n`;
+        });
+        message += `\n*Total Amount: ₹${total}*\n\n`;
+        message += `Thank you for using our service!`;
+
+        const encodedMessage = encodeURIComponent(message);
+        
+        // Reverted to sending TO the customer's number
+        const whatsappUrl = `https://wa.me/${finalMobile}?text=${encodedMessage}`;
+        
+        window.open(whatsappUrl, "_blank");
     };
 
 
@@ -118,7 +215,7 @@ function Receipts() {
     return (
         <div className="min-h-screen bg-gray-50 flex flex-col  p-6 ">
             <div >
-                <div className="bg-[#3B82F6] text-white text-center py-4 rounded-t-lg ">
+                <div className="bg-[#2563EB] text-white text-center py-4 rounded-t-lg ">
                     <h1 className="text-2xl font-semibold">Generate Receipts</h1>
                 </div>
 
@@ -130,7 +227,7 @@ function Receipts() {
                                 type="text"
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
-                                className="mt-1 w-full px-2 py-1 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                className="mt-1 w-full px-2 py-1 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                             />
                         </div>
                         <div>
@@ -139,7 +236,7 @@ function Receipts() {
                                 type="text"
                                 value={mobile}
                                 onChange={(e) => setMobile(e.target.value)}
-                                className="mt-1 w-full px-2 py-1 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                className="mt-1 w-full px-2 py-1 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                             />
                         </div>
                     </div>
@@ -151,7 +248,7 @@ function Receipts() {
                                 type="text"
                                 value={serviceName}
                                 onChange={(e) => setServiceName(e.target.value)}
-                                className="mt-1 w-full px-2 py-1 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#3B82F6]"
+                                className="mt-1 w-full px-2 py-1 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#19A684]"
                             />
                         </div>
                         <div>
@@ -160,7 +257,7 @@ function Receipts() {
                                 type="number"
                                 value={amount}
                                 onChange={(e) => setAmount(e.target.value)}
-                                className="mt-1 w-full px-2 py-1 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#3B82F6]"
+                                className="mt-1 w-full px-2 py-1 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#19A684]"
                             />
                         </div>
                     </div>
@@ -178,19 +275,31 @@ function Receipts() {
                         <div className="flex gap-4 mt-5">
                             <button
                                 onClick={handleAdd}
-                                className="px-2  bg-[#3B82F6] text-white rounded-lg hover:bg-[#2563EB] cursor-pointer"
+                                className="px-2  bg-[#2563EB] text-white rounded-lg hover:bg-[#139d7d] cursor-pointer"
                             >
                                 + Add
                             </button>
                             <button
-                                onClick={makeReciept}
-                                className="px-2 py-2 bg-[#3B82F6] text-white rounded-lg hover:bg-[#2563EB] cursor-pointer"
+                                onClick={() => makeReciept("print")}
+                                className="px-2 py-2 bg-[#2563EB] text-white rounded-lg hover:bg-[#2563EB] cursor-pointer"
                             >
                                 {loading ? (
                                     <ClipLoader size={20} color="#fff" />
                                 ) : (
                                     <span>
                                         <BsPrinterFill className="inline mr-1 mb-1" /> Print
+                                    </span>
+                                )}
+                            </button>
+                            <button
+                                onClick={() => makeReciept("whatsapp")}
+                                className="px-2 py-2 bg-[#139d7d] text-white rounded-lg hover:bg-[#139d7d] cursor-pointer"
+                            >
+                                {loading ? (
+                                    <ClipLoader size={20} color="#fff" />
+                                ) : (
+                                    <span>
+                                        <FaShare className="inline mr-1 mb-1" size={16} /> Share
                                     </span>
                                 )}
                             </button>
@@ -249,6 +358,7 @@ function Receipts() {
                     </div>
                 </div>
             </div>
+            <ToastContainer position="top-center" autoClose={3000} style={{ zIndex: 99999 }} />
         </div>
     );
 }

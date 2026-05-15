@@ -1370,7 +1370,7 @@ router.get("/profile-export/:id", verifyStaffAdmin, async (req, res) => {
     }
 
     const training = await Training.findOne({ user: user._id }).populate("trainer", "name")
-    let tto = "undifined"
+    let tto = "Not Assigned"
     if (training) tto = training.trainer?.name
 
     const activeServicerows = user.active_services
@@ -1396,6 +1396,12 @@ router.get("/profile-export/:id", verifyStaffAdmin, async (req, res) => {
     );
     const cssFile = path.join(process.cwd(), "templates", "UserProfile.css");
 
+    const fullAddressLine2 = [
+      user.address && user.address !== "N/A" ? user.address : "",
+      user.location.district && user.location.district !== "N/A" ? user.location.district : "",
+      user.location.state && user.location.state !== "N/A" ? user.location.state : ""
+    ].filter(Boolean).join(", ") + (user.location.pin ? ` - ${user.location.pin}` : "");
+
     let html = htmlTemplate
       .replace("{{propic}}", user.cloudinaryProfileUrl
         ? `<img src="${user.cloudinaryProfileUrl}" alt="Profile Pic"/>`
@@ -1403,10 +1409,8 @@ router.get("/profile-export/:id", verifyStaffAdmin, async (req, res) => {
         ? `<img src="data:${user.profile_pic.contentType};base64,${user.profile_pic.data.toString('base64')}" alt="Profile Pic"/>`
         : `<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRD41FVYIkCGUt1NV9V6FZ1vZx3NdcCK0QQPA&s" alt="Profile Pic"/>`)
       .replace("{{name}}", user.name || "N/A")
-      .replace("{{address}}", user.address || "N/A")
-      .replace("{{state}}", user.location.state || "N/A")
-      .replace("{{district}}", user.location.district || "N/A")
-      .replace("{{place}}", user.location.place || "N/A")
+      .replace("{{address_line1}}", user.location.place || user.address || "N/A")
+      .replace("{{address_line2}}", fullAddressLine2 || "N/A")
       .replace("{{email}}", user.email || "N/A")
       .replace("{{mobile}}", user.mobile || "N/A")
       .replace("{{bdo}}", user.bdo?.name || "NONE")
@@ -1417,6 +1421,9 @@ router.get("/profile-export/:id", verifyStaffAdmin, async (req, res) => {
       .replace("{{package_feature}}", user.package_feature || "N/A")
       .replace("{{daysRemaining}}", daysRemaining)
       .replace("{{tto}}", tto)
+      .replace("{{lat}}", user.location_link?.lat || "9.9663")
+      .replace("{{lng}}", user.location_link?.lng || "76.3145")
+      .replace("{{map_query}}", encodeURIComponent(user.location.place || user.location.district || "Kerala"))
       .replace("{{activeServicerows}}", activeServicerows)
 
     const browser = await puppeteer.launch();
@@ -1425,6 +1432,9 @@ router.get("/profile-export/:id", verifyStaffAdmin, async (req, res) => {
 
     await page.setContent(html, { waitUntil: "networkidle0" });
     await page.addStyleTag({ path: cssFile });
+
+    // Wait a bit for map to load tiles
+    await new Promise(resolve => setTimeout(resolve, 2000));
 
     const pdfBuffer = await page.pdf({
       format: "A4",
@@ -1525,5 +1535,7 @@ router.get("/centreid", async (req, res) => {
     res.status(500).json({ success: false, message: err.message });
   }
 })
+
+
 
 export default router;

@@ -656,6 +656,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
 
           <CustomCalendar
             value={formData.expiryDate}
+            minDate={new Date()}
             onChange={(date) =>
               setFormData((prev) => ({
                 ...prev,

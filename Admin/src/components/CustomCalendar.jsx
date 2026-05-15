@@ -10,12 +10,20 @@ const DAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 const CustomCalendar = ({
   value,           // string "YYYY-MM-DD" or Date object
   onChange,        // (dateString: string) => void  — returns "YYYY-MM-DD"
+  minDate,          // string "YYYY-MM-DD" or Date object
+  maxDate,          // string "YYYY-MM-DD" or Date object
   placeholder = "Select date",
   className = "",
   openDirection = "down", // "up" | "down"
 }) => {
   const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
   const parsed = value ? new Date(value) : null;
+  const min = minDate ? new Date(minDate) : null;
+  if (min) min.setHours(0, 0, 0, 0);
+  const max = maxDate ? new Date(maxDate) : null;
+  if (max) max.setHours(0, 0, 0, 0);
 
   const [open, setOpen] = useState(false);
   const [viewMonth, setViewMonth] = useState(parsed ? parsed.getMonth() : today.getMonth());
@@ -109,8 +117,16 @@ const CustomCalendar = ({
       today.getFullYear() === viewYear;
   };
 
+  const isDisabled = (day, isCurrent) => {
+    if (!isCurrent) return false;
+    const date = new Date(viewYear, viewMonth, day);
+    if (min && date < min) return true;
+    if (max && date > max) return true;
+    return false;
+  };
+
   const handleDayClick = (day, isCurrent) => {
-    if (!isCurrent) return;
+    if (!isCurrent || isDisabled(day, isCurrent)) return;
     setTempSelected(new Date(viewYear, viewMonth, day));
   };
 
@@ -135,10 +151,10 @@ const CustomCalendar = ({
     return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
   };
 
+  const startYear = min ? min.getFullYear() : 1900;
+  const endYear = max ? max.getFullYear() : today.getFullYear() + 20;
   const yearRange = [];
-  const startY = today.getFullYear() - 126;
-  const endY = today.getFullYear() + 50;
-  for (let y = startY; y <= endY; y++) {
+  for (let y = startYear; y <= endYear; y++) {
     yearRange.push(y);
   }
 
@@ -239,15 +255,16 @@ const CustomCalendar = ({
             {buildCalendarGrid().map((cell, idx) => {
               const selected = isSelected(cell.day, cell.current);
               const todayMark = isToday(cell.day, cell.current);
+              const disabled = isDisabled(cell.day, cell.current);
               return (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => handleDayClick(cell.day, cell.current)}
-                  disabled={!cell.current}
+                  disabled={!cell.current || disabled}
                   className={`
                     relative w-9 h-9 mx-auto flex items-center justify-center rounded-full text-sm transition-all cursor-pointer
-                    ${!cell.current
+                    ${!cell.current || disabled
                       ? "text-gray-300 cursor-default"
                       : selected
                         ? "bg-blue-400 text-white font-bold shadow-md shadow-blue-200"

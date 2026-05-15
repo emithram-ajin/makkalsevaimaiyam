@@ -19,7 +19,8 @@ import {
   ArrowsUpDownIcon,
   ArrowUpIcon,
   ArrowDownIcon,
-  ArrowDownTrayIcon
+  ArrowDownTrayIcon,
+  CheckBadgeIcon
 } from "@heroicons/react/24/solid";
 import {
   EllipsisVerticalIcon,
@@ -330,12 +331,19 @@ useEffect(() => {
         }
 
         return (
-          <img
-            src={displayUrl}
-            alt={row.original.name}
-            className="h-10 w-10 rounded-full object-cover border border-gray-200 shadow-sm"
-            onError={(e) => { e.target.src = "/images/fallbackprofile.jpg"; }}
-          />
+          <div className="relative h-10 w-10">
+            <img
+              src={displayUrl}
+              alt={row.original.name}
+              className="h-full w-full rounded-full object-cover border border-gray-200 shadow-sm"
+              onError={(e) => { e.target.src = "/images/fallbackprofile.jpg"; }}
+            />
+            {row.original.verification && (
+              <div className="absolute -top-1 -right-1 bg-white rounded-full p-[0.5px] shadow-sm z-10">
+                <CheckBadgeIcon className="h-4 w-4 text-blue-500" />
+              </div>
+            )}
+          </div>
         );
       },
     },
@@ -1125,6 +1133,7 @@ useEffect(() => {
                     ? new Date(selectedUser.expiry_date).toISOString().split("T")[0]
                     : "")
                 }
+                minDate={new Date()}
                 onChange={(date) => setExpiryDate(date)}
                 placeholder="Select Expiry Date"
                 openDirection="down"

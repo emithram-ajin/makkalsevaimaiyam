@@ -26,13 +26,13 @@ export async function sendWelcomeEmail(userId) {
     const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
 
     // 4. Insert fields
-    firstPage.drawText(`${name},`, { x: 99, y: 661, size: 12, font: boldFont, color: rgb(0, 0, 0) });
-    firstPage.drawText(centre_id, { x: 335, y: 604, size: 12, font: boldFont, color: rgb(0, 0, 0) });
+    firstPage.drawText(`${name},`, { x: 330, y: 2033, size: 40, font: boldFont, color: rgb(0, 0, 0) });
+    firstPage.drawText(centre_id, { x: 215, y: 1777, size: 40, font: boldFont, color: rgb(0, 0, 0) });
 
     const options = { year: "numeric", month: "long", day: "numeric" };
     const formattedDate = expiry_date.toLocaleDateString("en-US", options);
 
-    firstPage.drawText(`${formattedDate}`, { x: 68, y: 588, size: 12, font: boldFont, color: rgb(0, 0, 0) });
+    firstPage.drawText(`${formattedDate}`, { x: 800, y: 1777, size: 40, font: boldFont, color: rgb(0, 0, 0) });
 
     // 5. Save PDF
     const pdfBytes = await pdfDoc.save();

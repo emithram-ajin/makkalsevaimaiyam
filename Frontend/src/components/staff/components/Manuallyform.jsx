@@ -6,6 +6,7 @@ import { indiaStates } from "../utils/indiaStates";
 import { toast } from "react-toastify";
 import ImageCropper from "./ImageCropper";
 import { sanitizeIdForType, validateIdForType } from "../../../../src/utils/id";
+import CustomCalendar from "../../user/utils/CustomCalendar";
 
 const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, activeMode = false }) => {
   const [staff, setStaff] = useState([]);
@@ -435,7 +436,19 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
 
         <div className="w-full">
           <label className="block text-sm font-medium text-gray-700 mb-1">Expiry Date*</label>
-          <input type="date" name="expiryDate" value={formData.expiryDate} onChange={handleChange} className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500" />
+          <CustomCalendar
+            value={formData.expiryDate}
+            minDate={new Date()}
+            onChange={(date) =>
+              setFormData((prev) => ({
+                ...prev,
+                expiryDate: date,
+              })) || setExpiryError("")
+            }
+            placeholder="Select expiry date"
+            openDirection="down"
+            className="w-full"
+          />
           {expiryError && <p className="text-xs text-red-500 mt-1">{expiryError}</p>}
         </div>
 

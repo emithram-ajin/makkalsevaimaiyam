@@ -69,11 +69,13 @@ const ViewUser = () => {
   const [showForm, setShowForm] = useState(false);
   const [sendmessage, setSendmessage] = useState(false);
   const [smallLoading, setSmallLoading] = useState(true);
+  const [showPreview, setShowPreview] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
+  const [updateLoading, setUpdateLoading] = useState(false);
 
   const [title, setTitle] = useState("");
   const [message, setMessage] = useState("");
   const [notifitcationtype, setNotifitcationtype] = useState("");
-  const [showPreview, setShowPreview] = useState(false);
 
 
   const fetchUser = async () => {
@@ -200,7 +202,8 @@ const ViewUser = () => {
     }
   };
   const handleDownloadPDF = async () => {
-    toast.info("Downloading...Please wait")
+    setIsExporting(true);
+    toast.info("Downloading... Please wait");
     try {
       const response = await api.get(
         `/user/profile-export/${user?._id}`,
@@ -216,15 +219,18 @@ const ViewUser = () => {
       // Create a temporary download link
       const link = document.createElement("a");
       link.href = url;
-      link.download = `user-profile-${userId}.pdf`;
+      link.download = `user-profile-${user.centre_id}.pdf`;
       document.body.appendChild(link);
       link.click();
 
       // Clean up
       link.remove();
       window.URL.revokeObjectURL(url);
+      toast.success("Download complete");
     } catch (err) {
       toast.error(err.response?.data?.message || err.message);
+    } finally {
+      setIsExporting(false);
     }
   };
   const handleRenew = async () => {
@@ -350,23 +356,29 @@ const ViewUser = () => {
       {/* Header */}
       <div className="flex flex-wrap justify-between border-b border-gray-300 p-2">
         <div className="flex flex-col sm:flex-row items-center gap-4  pb-4 uppercase">
-          <div 
-            className="relative w-[90px] h-[90px] bg-gray-100 rounded-full flex items-center justify-center shadow-md hover:shadow-lg transition-all duration-300 flex-shrink-0 cursor-pointer group overflow-hidden"
+          <div
+            className="relative w-[90px] h-[90px] flex-shrink-0 cursor-pointer group"
             onClick={() => setShowPreview(true)}
           >
-            <img
-              src={
-                user?.cloudinaryProfileUrl 
-                  ? user.cloudinaryProfileUrl.replace("/upload/", "/upload/w_200,h_200,c_fill/")
-                  : user?.profile_pic || "/images/fallbackprofile.jpg"
-              }
-              alt={user?.name || "User"}
-              className="w-full h-full rounded-full border-2 border-white object-cover transition-transform group-hover:scale-110"
-            />
-            <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-full">
-               <EyeIcon className="text-white w-6 h-6" />
+            <div className="w-full h-full bg-gray-100 rounded-full border-2 border-white shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden relative">
+              <img
+                src={
+                  user?.cloudinaryProfileUrl
+                    ? user.cloudinaryProfileUrl.replace("/upload/", "/upload/w_200,h_200,c_fill/")
+                    : user?.profile_pic || "/images/fallbackprofile.jpg"
+                }
+                alt={user?.name || "User"}
+                className="w-full h-full object-cover transition-transform group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <EyeIcon className="text-white w-6 h-6" />
+              </div>
             </div>
-            {verified && <CheckBadgeIcon className='absolute top-[5px] right-[-8px] w-7 h-7 text-blue-500 max-sm:w-6 max-sm:h-6' />}
+            {verified && (
+              <div className='absolute top-0 right-0 bg-white rounded-full flex items-center justify-center p-[1px] z-10 shadow-sm'>
+                <CheckBadgeIcon className='w-7 h-7 text-blue-500 max-sm:w-6 max-sm:h-6' />
+              </div>
+            )}
           </div>
 
           <div className="text-center sm:text-left flex flex-col gap-2">
@@ -390,9 +402,11 @@ const ViewUser = () => {
         </div>
         <button
           onClick={handleDownloadPDF}
-          className="flex items-center h-fit gap-1 px-2 sm:px-3 py-2 bg-white hover:bg-gray-100 border rounded-md shadow-sm text-xs sm:text-sm font-medium text-gray-700 cursor-pointer"
+          disabled={isExporting}
+          className="flex items-center h-fit gap-1 px-2 sm:px-3 py-2 bg-white hover:bg-gray-100 border rounded-md shadow-sm text-xs sm:text-sm font-medium text-gray-700 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          Export PDF <Upload size={15} color="#5B7CFA" />
+          {isExporting ? "Exporting..." : "Export PDF"}
+          <Upload size={15} color="#5B7CFA" className={isExporting ? "animate-bounce" : ""} />
         </button>
       </div>
 
@@ -532,12 +546,12 @@ const ViewUser = () => {
                 <RefreshCw size={18} /> Renew ID
               </button>
               {user.agreementSigned === true && user.agreement?.signature?.data &&
-              <button
-                onClick={() => handleDownload(user?._id)}
-                className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg border text-gray-700 text-xs sm:text-sm font-medium shadow-sm cursor-pointer"
-              >
-                <StickyNote size={18} /> Download Agreement
-              </button>}
+                <button
+                  onClick={() => handleDownload(user?._id)}
+                  className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg border text-gray-700 text-xs sm:text-sm font-medium shadow-sm cursor-pointer"
+                >
+                  <StickyNote size={18} /> Download Agreement
+                </button>}
 
               <div className="flex items-center justify-between px-3 sm:px-4 py-2 bg-gray-50 rounded-lg border text-gray-700 text-xs sm:text-sm font-medium shadow-sm">
                 <div className="flex items-center gap-2">
@@ -557,20 +571,20 @@ const ViewUser = () => {
 
       {/* Location Map */}
       {user.location_link && user.location_link?.lat && user.location_link?.lng &&
-        (<div className="px-4">
-          <h3 className="text-lg font-semibold mb-2 uppercase text-gray-500">
-            Location
+        (<div className="px-4 mt-6">
+          <h3 className="text-lg font-semibold mb-4 uppercase text-gray-500">
+            Location View (Satellite)
           </h3>
-          <div className="w-full h-52 bg-gray-200 rounded-lg overflow-hidden">
+          <div className="w-full h-[450px] bg-gray-200 rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
             <MapContainer
               center={[lat, lng]}
-              zoom={13}
+              zoom={18}
               scrollWheelZoom={false}
-              className="w-full h-full rounded-lg"
+              className="w-full h-full"
             >
               <TileLayer
-                attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a>'
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                attribution='&copy; <a href="https://www.esri.com/">Esri</a>'
               />
               <Marker position={[lat, lng]} icon={markerIcon}>
                 <Popup>
@@ -631,12 +645,12 @@ const ViewUser = () => {
                     className="flex-1 border rounded px-2 py-1"
                   />
                   <CustomCalendar
-                      value={service.date}
-                      onChange={(date) => handleServiceChange(index, "date", date)}
-                      placeholder="Select Date"
-                      openDirection="up"
-                      className="w-full"
-                    />
+                    value={service.date}
+                    onChange={(date) => handleServiceChange(index, "date", date)}
+                    placeholder="Select Date"
+                    openDirection="up"
+                    className="w-full"
+                  />
                   <button
                     onClick={() => handleDeleteService(index)}
                     className="text-red-500 hover:text-red-700 p-1 cursor-pointer"
@@ -783,6 +797,7 @@ const ViewUser = () => {
                     ? new Date(user.expiry_date).toISOString().split("T")[0]
                     : "")
                 }
+                minDate={new Date()}
                 onChange={(date) => setExpiryDate(date)}
                 placeholder="Select Expiry Date"
                 openDirection="down"
@@ -929,7 +944,7 @@ const ViewUser = () => {
                 <button
                   type="button"
                   onClick={() => setSendmessage(false)}
-                  className="px-4 py-2 bg-gray-300 rounded-lg hover:bg-gray-400 cursor-pointer" 
+                  className="px-4 py-2 bg-gray-300 rounded-lg hover:bg-gray-400 cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -946,12 +961,12 @@ const ViewUser = () => {
       )}
       {/* Image Preview Modal */}
       {showPreview && (
-        <div 
+        <div
           className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/90 backdrop-blur-md p-4 cursor-zoom-out"
           onClick={() => setShowPreview(false)}
         >
           <div className="relative max-w-4xl max-h-[90vh] flex flex-col items-center">
-            <button 
+            <button
               className="absolute -top-10 right-0 text-white hover:text-gray-300 flex items-center gap-2 font-medium"
               onClick={() => setShowPreview(false)}
             >

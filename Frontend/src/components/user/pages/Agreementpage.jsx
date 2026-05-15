@@ -261,7 +261,7 @@ export default function AgreementPage() {
                 value={dob}
                 onChange={(date) => setDob(date)}
                 placeholder="Date of Birth"
-                className="flex-1"
+                className="flex-1 "
                 openDirection="down"
               />
             </span>
@@ -269,7 +269,7 @@ export default function AgreementPage() {
               placeholder="Permanent Address"
               value={permanentAddress}
               onChange={(e) => setPermanentAddress(e.target.value)}
-              className="border p-2  border-[#25C1A3] rounded-sm bg-gray-100 focus:outline-none focus:ring-1 focus:ring-[#25C1A3]"
+              className="border p-2  border-[#3B82F6] rounded-sm bg-gray-100 focus:outline-none focus:ring-1 focus:ring-[#3B82F6]"
               rows={3}
             />
             <button

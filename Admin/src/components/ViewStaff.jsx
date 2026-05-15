@@ -122,8 +122,11 @@ const ViewStaff = () => {
                             alt={user?.name || "User"}
                             className="w-[90px] h-[90px] rounded-full border-2 border-white object-cover"
                         />
-                        <CheckBadgeIcon className='absolute top-[5px] right-[-8px] w-7 h-7 text-blue-500 max-sm:w-6 max-sm:h-6' />
-
+                        {user.user?.verification && (
+                            <div className='absolute top-0 right-0 bg-white rounded-full flex items-center justify-center p-[1px] z-10 shadow-sm'>
+                                <CheckBadgeIcon className='w-7 h-7 text-blue-500 max-sm:w-6 max-sm:h-6' />
+                            </div>
+                        )}
                     </div>
 
                     <div className="text-center sm:text-left flex flex-col gap-2">

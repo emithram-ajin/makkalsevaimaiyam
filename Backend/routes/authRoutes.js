@@ -292,7 +292,7 @@ router.post("/login", async (req, res) => {
                 await trainer.save();
             }
         }
-        res.json({ success: true, message: "Login Successfull", accessToken: token, role: role, user, staff, trainer    });
+        res.json({ success: true, message: "Login Successfull", accessToken: token, role: role, user, staff, trainer });
     } catch (err) {
         res.status(500).json({ success: false, message: err.message });
     }
@@ -447,6 +447,77 @@ router.post("/sendwelcomekit", async (req, res) => {
     } catch (error) {
         console.error("Error in /sendwelcome-kit:", error);
         res.status(500).json({ success: false, message: "Error generating or sending welcome kit" });
+    }
+});
+
+
+router.get("/preview-welcome/:userId", async (req, res) => {
+    try {
+        const { userId } = req.params;
+
+        const user = await User.findById(userId);
+        if (!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        const { name, centre_id, expiry_date } = user;
+
+        const templatePath = path.join(process.cwd(), "templates", "welcome.pdf");
+        const existingPdfBytes = fs.readFileSync(templatePath);
+
+        const pdfDoc = await PDFDocument.load(existingPdfBytes);
+        const pages = pdfDoc.getPages();
+        const firstPage = pages[0];
+
+        const { width, height } = firstPage.getSize();
+        console.log("PDF Width:", width);
+        console.log("PDF Height:", height);
+
+        const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+
+        // Updated coordinates
+        firstPage.drawText(`${name},`, {
+            x: 330,
+            y: 2033,
+            size: 40,
+            font: boldFont,
+            color: rgb(0, 0, 0),
+        });
+
+        firstPage.drawText(centre_id, {
+            x: 215,
+            y: 1777,
+            size: 40,
+            font: boldFont,
+            color: rgb(0, 0, 0),
+        });
+
+        const options = { year: "numeric", month: "long", day: "numeric" };
+        const formattedDate = expiry_date.toLocaleDateString("en-US", options);
+
+        firstPage.drawText(formattedDate, {
+            x: 800,
+            y: 1777,
+            size: 40,
+            font: boldFont,
+            color: rgb(0, 0, 0),
+        });
+
+
+        pdfDoc.setTitle("Welcome Preview");
+
+        const pdfBytes = await pdfDoc.save();
+
+        res.set({
+            "Content-Type": "application/pdf",
+            "Content-Disposition": 'inline; filename="welcome-preview.pdf"',
+            "Cache-Control": "no-store",
+        });
+
+        res.send(Buffer.from(pdfBytes));
+    } catch (error) {
+        console.error("Preview route error:", error);
+        res.status(500).json({ message: error.message });
     }
 });
 

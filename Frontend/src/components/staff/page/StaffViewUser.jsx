@@ -12,6 +12,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Loading1 } from "../utils/Constants";
 import { toast } from "react-toastify";
+import { CheckBadgeIcon } from "@heroicons/react/24/solid";
 
 // Fix Leaflet marker icon issue
 const markerIcon = new L.Icon({
@@ -71,12 +72,19 @@ const StaffViewUser = () => {
             <ArrowLeft size={20} className="text-gray-600" />
           </button>
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-full border-2 border-white shadow-sm overflow-hidden">
-                <img 
-                    src={user.cloudinaryProfileUrl || "/images/fallbackprofile.jpg"} 
-                    alt={user.name} 
-                    className="w-full h-full object-cover"
-                />
+            <div className="relative">
+                <div className="w-16 h-16 rounded-full border-2 border-white shadow-sm overflow-hidden">
+                    <img 
+                        src={user.cloudinaryProfileUrl || "/images/fallbackprofile.jpg"} 
+                        alt={user.name} 
+                        className="w-full h-full object-cover"
+                    />
+                </div>
+                {user.verification && (
+                    <div className="absolute -top-1 -right-1 bg-white rounded-full p-0.5 shadow-sm z-10">
+                        <CheckBadgeIcon className="w-6 h-6 text-blue-500" />
+                    </div>
+                )}
             </div>
             <div>
               <h1 className="text-2xl font-black text-gray-800 uppercase tracking-tight">{user.name}</h1>
@@ -104,14 +112,14 @@ const StaffViewUser = () => {
                 <div className="p-2 bg-indigo-50 rounded-lg"><Mail size={18} className="text-indigo-600" /></div>
                 <div>
                   <p className="text-xs font-bold text-gray-400 uppercase">Email</p>
-                  <p className="text-gray-700 font-medium">{user.email}</p>
+                  <p className="text-gray-700 font-medium">{user.email || "N/A"}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <div className="p-2 bg-emerald-50 rounded-lg"><Smartphone size={18} className="text-emerald-600" /></div>
                 <div>
                   <p className="text-xs font-bold text-gray-400 uppercase">Mobile</p>
-                  <p className="text-gray-700 font-medium">{user.mobile}</p>
+                  <p className="text-gray-700 font-medium">{user.mobile || "N/A"}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3 md:col-span-2">
@@ -119,7 +127,9 @@ const StaffViewUser = () => {
                 <div>
                   <p className="text-xs font-bold text-gray-400 uppercase">Location</p>
                   <p className="text-gray-700 font-medium">
-                    {user.location?.place}, {user.location?.district}, {user.location?.state}
+                    {(user.location?.place && user.location?.place !== "N/A" ? user.location.place + ", " : "") + 
+                     (user.location?.district && user.location?.district !== "N/A" ? user.location.district + ", " : "") + 
+                     (user.location?.state && user.location?.state !== "N/A" ? user.location.state : "N/A")}
                   </p>
                 </div>
               </div>
@@ -140,36 +150,36 @@ const StaffViewUser = () => {
                 <div className="p-2 bg-purple-50 rounded-lg"><Calendar size={18} className="text-purple-600" /></div>
                 <div>
                   <p className="text-xs font-bold text-gray-400 uppercase">Created On</p>
-                  <p className="text-gray-700 font-medium">{new Date(user.created_at).toLocaleDateString()}</p>
+                  <p className="text-gray-700 font-medium">{user.created_at ? new Date(user.created_at).toLocaleDateString() : "N/A"}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <div className="p-2 bg-rose-50 rounded-lg"><Clock size={18} className="text-rose-600" /></div>
                 <div>
                   <p className="text-xs font-bold text-gray-400 uppercase">Expiry Date</p>
-                  <p className="text-gray-700 font-medium">{new Date(user.expiry_date).toLocaleDateString()}</p>
+                  <p className="text-gray-700 font-medium">{user.expiry_date ? new Date(user.expiry_date).toLocaleDateString() : "N/A"}</p>
                 </div>
               </div>
             </div>
           </section>
         </div>
-
-        {/* Right Column: Map */}
-        <div className="flex flex-col gap-8 h-full">
-          {/* Map Section */}
-          <section className="bg-white p-6 rounded-3xl shadow-sm border border-gray-50 space-y-4 flex flex-col flex-1">
-             <h3 className="text-sm font-black text-gray-400 uppercase tracking-widest">Location View</h3>
-             <div className="flex-1 min-h-64 rounded-2xl overflow-hidden border border-gray-100">
-                <MapContainer center={[lat, lng]} zoom={13} className="h-full w-full">
-                    <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-                    <Marker position={[lat, lng]} icon={markerIcon}>
-                        <Popup>{user.name}</Popup>
-                    </Marker>
-                </MapContainer>
-             </div>
-          </section>
-        </div>
       </div>
+
+      {/* Map Section - Full Width */}
+      <section className="bg-white p-6 rounded-3xl shadow-sm border border-gray-50 space-y-4">
+        <h3 className="text-sm font-black text-gray-400 uppercase tracking-widest">Location View (Satellite)</h3>
+        <div className="h-[450px] w-full rounded-2xl overflow-hidden border border-gray-100 shadow-inner">
+          <MapContainer center={[lat, lng]} zoom={18} className="h-full w-full">
+            <TileLayer
+              url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+              attribution='&copy; <a href="https://www.esri.com/">Esri</a>'
+            />
+            <Marker position={[lat, lng]} icon={markerIcon}>
+              <Popup>{user.name}</Popup>
+            </Marker>
+          </MapContainer>
+        </div>
+      </section>
     </div>
   );
 };

@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { sharedConnection } from "../config/sharedDb.js";
 
 const designationSchema = new mongoose.Schema({
   name: {
@@ -14,5 +15,5 @@ const designationSchema = new mongoose.Schema({
 }
 }, { timestamps: true });
 
-const Designation = mongoose.model("Designation", designationSchema);
+const Designation = sharedConnection.models.Designation || sharedConnection.model("Designation", designationSchema);
 export default Designation;

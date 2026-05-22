@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from "react";
+import React, { useState, useEffect, Fragment, useRef } from "react";
 import { ArrowLeft, ChevronDown } from "lucide-react";
 import api from "../../user/api/axios";
 import { Listbox, ListboxButton, ListboxOption, ListboxOptions, Transition } from "@headlessui/react";
@@ -7,6 +7,57 @@ import { toast } from "react-toastify";
 import ImageCropper from "./ImageCropper";
 import { sanitizeIdForType, validateIdForType } from "../../../../src/utils/id";
 import CustomCalendar from "../../user/utils/CustomCalendar";
+
+const CustomSelect = ({ value, onChange, name, options, placeholder = "Select an option", disabled = false }) => {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    const handler = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
+  const sel = options.find((o) => String(o.value) === String(value));
+  const pick = (v) => { onChange({ target: { name, value: v } }); setOpen(false); };
+  return (
+    <div ref={ref} className="relative w-full">
+      <button
+        type="button"
+        disabled={disabled}
+        onClick={() => !disabled && setOpen((p) => !p)}
+        className={`w-full flex items-center justify-between rounded-lg border px-3 py-2 text-sm sm:text-base text-left transition-all focus:outline-none ${disabled ? "border-gray-200 bg-gray-50 text-gray-400 cursor-not-allowed"
+            : open ? "border-teal-400 ring-1 ring-teal-500 bg-white cursor-pointer"
+              : "border-teal-400 bg-white hover:border-teal-500 cursor-pointer"}`}
+      >
+        <span className={sel && sel.value !== "" ? "text-gray-800" : "text-gray-400"}>
+          {sel && sel.value !== "" ? sel.label : placeholder}
+        </span>
+        <ChevronDown className={`h-4 w-4 text-gray-500 ml-2 flex-shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open && (
+        <div className="absolute top-full mt-1 left-0 w-full z-50 bg-white rounded-xl border border-teal-400 shadow-2xl overflow-hidden">
+          <div className="max-h-56 overflow-y-auto py-1">
+            {options.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => pick(opt.value)}
+                className={`w-full text-left px-4 py-2.5 text-sm transition-colors flex items-center gap-2 ${String(value) === String(opt.value)
+                  ? "bg-teal-500 text-white font-semibold"
+                  : opt.value === "" ? "text-gray-400 hover:bg-gray-50"
+                    : "text-gray-700 hover:bg-teal-500 hover:text-white"}`}
+              >
+                {String(value) === String(opt.value) && opt.value !== "" && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-teal-500 flex-shrink-0 inline-block"></span>
+                )}
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
 
 const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, activeMode = false }) => {
   const [staff, setStaff] = useState([]);
@@ -356,7 +407,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
   };
 
   return (
-    <>
+    <form onSubmit={(e) => e.preventDefault()}>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto">
         {/* Full Name */}
         <div className="w-full">
@@ -379,11 +430,16 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
         {/* Region */}
         <div className="w-full">
           <label className="block text-sm font-medium text-gray-700 mb-1">Region*</label>
-          <select name="region" value={formData.region} onChange={(e) => { handleChange(e); setSelectedState(""); setSelectedDistrict(""); }} className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500">
-            <option value="">Select an option</option>
-            <option value="india">India</option>
-            <option value="gcc">GCC</option>
-          </select>
+          <CustomSelect
+            name="region"
+            value={formData.region}
+            onChange={(e) => { handleChange(e); setSelectedState(""); setSelectedDistrict(""); }}
+            options={[
+              { value: "", label: "Select an option" },
+              { value: "india", label: "India" },
+              { value: "gcc", label: "GCC" },
+            ]}
+          />
         </div>
 
         {/* India Fields */}
@@ -391,21 +447,30 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
           <>
             <div className="w-full">
               <label className="block text-sm font-medium text-gray-700 mb-1">State*</label>
-              <select name="state" value={selectedState} onChange={(e) => { setSelectedState(e.target.value); setSelectedDistrict(""); }} className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500">
-                <option value="">Select State</option>
-                {indiaStates.map((state) => (
-                  <option key={state.id} value={state.name}>{state.name}</option>
-                ))}
-              </select>
+              <CustomSelect
+                name="state"
+                value={selectedState}
+                onChange={(e) => { setSelectedState(e.target.value); setSelectedDistrict(""); }}
+                options={[
+                  { value: "", label: "Select State" },
+                  ...indiaStates.map((s) => ({ value: s.name, label: s.name })),
+                ]}
+                placeholder="Select State"
+              />
             </div>
             <div className="w-full">
               <label className="block text-sm font-medium text-gray-700 mb-1">District*</label>
-              <select name="district" value={selectedDistrict} onChange={(e) => setSelectedDistrict(e.target.value)} disabled={!selectedState} className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500">
-                <option value="">Select District</option>
-                {districts.map((district) => (
-                  <option key={district} value={district}>{district}</option>
-                ))}
-              </select>
+              <CustomSelect
+                name="district"
+                value={selectedDistrict}
+                onChange={(e) => setSelectedDistrict(e.target.value)}
+                disabled={!selectedState}
+                options={[
+                  { value: "", label: "Select District" },
+                  ...districts.map((d) => ({ value: d, label: d })),
+                ]}
+                placeholder="Select District"
+              />
             </div>
             <div className="w-full">
                 <label className="block text-sm font-medium text-gray-700 mb-1">PIN Code*</label>
@@ -454,22 +519,32 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
 
         <div className="w-full">
           <label className="block text-sm font-medium text-gray-700 mb-1">Package*</label>
-          <select name="packageName" value={formData.packageName} onChange={handleChange} className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500">
-            <option value="">Select an option</option>
-            <option value="digimitram">Digimitram</option>
-          </select>
+          <CustomSelect
+            name="packageName"
+            value={formData.packageName}
+            onChange={handleChange}
+            options={[
+              { value: "", label: "Select an option" },
+              { value: "digimitram", label: "Digimitram" },
+            ]}
+          />
         </div>
 
         <hr className="col-span-1 lg:col-span-2 border-gray-200 border-t-2 my-2"></hr>
 
         <div className="w-full">
           <label className="block text-sm font-medium text-gray-700 mb-1">How did you hear about us?*</label>
-          <select name="hearAbout" value={formData.hearAbout} onChange={handleChange} className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500">
-            <option value="">Select an option</option>
-            <option value="Google">Google</option>
-            <option value="Friend">Friend</option>
-            <option value="Advertisement">Advertisement</option>
-          </select>
+          <CustomSelect
+            name="hearAbout"
+            value={formData.hearAbout}
+            onChange={handleChange}
+            options={[
+              { value: "", label: "Select an option" },
+              { value: "Google", label: "Google" },
+              { value: "Friend", label: "Friend" },
+              { value: "Advertisement", label: "Advertisement" },
+            ]}
+          />
         </div>
 
         {(!editMode || activeMode) && (
@@ -538,10 +613,15 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
 
         <div className="w-full">
           <label className="block text-sm font-medium text-gray-700 mb-1">Training</label>
-          <select name="trainingScheduled" value={formData.trainingScheduled} onChange={handleChange} className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500">
-            <option value="false">Needed</option>
-            <option value="true">Not Needed</option>
-          </select>
+          <CustomSelect
+            name="trainingScheduled"
+            value={formData.trainingScheduled}
+            onChange={handleChange}
+            options={[
+              { value: "false", label: "Needed" },
+              { value: "true", label: "Not Needed" },
+            ]}
+          />
         </div>
 
         <div className="w-full">
@@ -557,12 +637,19 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
         <div className="w-full">
           <label className="block text-sm font-medium text-gray-700 mb-1">Proof ID (Optional)</label>
           <div className="flex gap-2">
-            <select name="proof_type" value={formData.proof_type} onChange={handleChange} className="rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500">
-              <option value="">Select Type</option>
-              <option value="Aadhar">Aadhar</option>
-              <option value="PAN">PAN</option>
-            </select>
-            <input type="text" name="proof_data" value={formData.proof_data} onChange={handleChange} placeholder="Enter Number" disabled={!formData.proof_type} className="w-full rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500 disabled:bg-gray-50" />
+            <div className="w-1/3">
+              <CustomSelect
+                name="proof_type"
+                value={formData.proof_type}
+                onChange={handleChange}
+                options={[
+                  { value: "", label: "Select Type" },
+                  { value: "Aadhar", label: "Aadhar" },
+                  { value: "PAN", label: "PAN" },
+                ]}
+              />
+            </div>
+            <input type="text" name="proof_data" value={formData.proof_data} onChange={handleChange} placeholder="Enter Number" disabled={!formData.proof_type} className="w-2/3 rounded-lg border border-teal-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-teal-500 disabled:bg-gray-50" />
           </div>
         </div>
 
@@ -619,7 +706,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
           onCropComplete={handleCropComplete}
         />
       )}
-    </>
+    </form>
   );
 };
 

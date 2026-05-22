@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { sharedConnection } from '../config/sharedDb.js';
 
 const staffSchema = new mongoose.Schema({
     user: {
@@ -20,8 +21,6 @@ const staffSchema = new mongoose.Schema({
     },
     cloudinaryIdProofUrl: String,
     cloudinaryIdProofPublicId: String,
-    id_type: String,
-    id_number: String,
     staffId: String,
     lastLogin: {
         type: Date,
@@ -29,4 +28,5 @@ const staffSchema = new mongoose.Schema({
     },
 })
 
-export default mongoose.model('Staff', staffSchema);
+const Staff = sharedConnection.models.Staff || sharedConnection.model('Staff', staffSchema);
+export default Staff;

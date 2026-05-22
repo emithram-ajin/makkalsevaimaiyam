@@ -1,12 +1,25 @@
 import mongoose from "mongoose";
+import { sharedConnection } from "../config/sharedDb.js";
 
 const trainingSchema = new mongoose.Schema({
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
     trainer:{ type: mongoose.Schema.Types.ObjectId, ref: "User" },
     status: { type: String, enum: ['pending','completed'], default: 'pending' },
     feedback:String,
-    rate:Number
+    rate:Number,
+
+    // Denormalized Customer Fields for Unified Staff Portal
+    portal: { type: String, enum: ['emitram', 'digigramam', 'digimitram'] },
+    customerName: String,
+    customerMobile: String,
+    customerEmail: String,
+    customerCentre: String,
+    customerLocation: mongoose.Schema.Types.Mixed,
+    customerPlace: String,
+    customerDistrict: String,
+    customerState: String,
+    customerProfilePic: String
 }, { timestamps: true });
 
-const Training = mongoose.model("Training", trainingSchema);
+const Training = sharedConnection.models.Training || sharedConnection.model("Training", trainingSchema);
 export default Training;

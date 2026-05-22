@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { sharedConnection } from "../config/sharedDb.js";
 
 const trainingScheduleSchema = new mongoose.Schema({
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
@@ -14,5 +15,5 @@ const trainingScheduleSchema = new mongoose.Schema({
     remarks:String
 }, { timestamps: true });
 
-const TrainingSchedule = mongoose.model("TrainingSchedule", trainingScheduleSchema);
+const TrainingSchedule = sharedConnection.models.TrainingSchedule || sharedConnection.model("TrainingSchedule", trainingScheduleSchema);
 export default TrainingSchedule;

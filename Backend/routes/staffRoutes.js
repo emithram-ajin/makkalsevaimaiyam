@@ -1,13 +1,13 @@
 import express, { response } from "express";
 import mongoose from "mongoose";
 import multer from "multer";
-import User from '../models/user.js';
+import User, { SharedUser } from '../models/user.js';
 import Finance from "../models/financeReport.js";
 import Staff from "../models/staff.js";
 import fs from "fs";
 import path from "path";
 import puppeteer from "puppeteer";
-import user from "../models/user.js";
+
 import { verifyUser } from "../middlewares/userAuth.js";
 import Training from "../models/training.js";
 import TrainingSchedule from "../models/trainingSchedule.js";
@@ -72,7 +72,7 @@ router.post(
       }
 
       // ✅ Check for duplicates (mobile/email)
-      const existingUser = await User.findOne({
+      const existingUser = await SharedUser.findOne({
         $or: [{ email }, { mobile }],
       });
       if (existingUser) {
@@ -109,7 +109,7 @@ router.post(
       }
 
       // ✅ 1. Create User
-      const user = new User({
+      const user = new SharedUser({
         name,
         mobile,
         email,
@@ -252,7 +252,7 @@ router.put(
       let official_phone = req.body.official_phone;
 
       // ✅ Check if user exists
-      const user = await User.findById(userId);
+      const user = await SharedUser.findById(userId);
       if (!user) {
         return res.status(404).json({
           success: false,
@@ -382,8 +382,8 @@ router.get("/financeall", verifyUser, async (req, res) => {
     }
 
     const reports = await Finance.find(filter)
-      .populate("user", "name profile_pic status email mobile")
-      .populate("bdo", "name profile_pic status email mobile")
+      .populate({ path: "user", model: User, select: "name profile_pic status email mobile" })
+      .populate({ path: "bdo", model: SharedUser, select: "name profile_pic status email mobile" })
       .sort({ created_at: -1 });
 
     const formattedReports = reports.map((report) => {
@@ -508,9 +508,10 @@ router.get("/bdo-stats", verifyStaffAdmin, async (req, res) => {
       : 0;
 
     // ---------- 2️⃣ Awaiting Approval ----------
-    const awaitingApproval = await User.countDocuments({
+    const awaitingApproval = await SharedUser.countDocuments({
       ...userFilter,
       status: "new",
+      packageName: { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" }
     });
 
     // ---------- 3️⃣ Total Revenue ----------
@@ -600,7 +601,7 @@ router.get("/bdo-sales-report", verifyStaffAdmin, async (req, res) => {
     let currentStart = null;
     let previousStart = null;
 
-    const user123 = await User.findById(bdo);
+    const user123 = await SharedUser.findById(bdo);
 
     if (daysInt) {
       currentStart = new Date(now);
@@ -645,20 +646,23 @@ router.get("/bdo-sales-report", verifyStaffAdmin, async (req, res) => {
     let currentAwaiting = 0;
     let previousAwaiting = 0;
     if (daysInt) {
-      currentAwaiting = await User.countDocuments({
+      currentAwaiting = await SharedUser.countDocuments({
         ...userFilter,
         status: "new",
+        packageName: { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" },
         created_at: { $gte: currentStart, $lte: now },
       });
-      previousAwaiting = await User.countDocuments({
+      previousAwaiting = await SharedUser.countDocuments({
         ...userFilter,
         status: "new",
+        packageName: { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" },
         created_at: { $gte: previousStart, $lt: currentStart },
       });
     } else {
-      currentAwaiting = await User.countDocuments({
+      currentAwaiting = await SharedUser.countDocuments({
         ...userFilter,
         status: "new",
+        packageName: { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" }
       });
     }
 
@@ -733,11 +737,11 @@ router.get("/bdo-sales-report", verifyStaffAdmin, async (req, res) => {
     // ---------- Finance Transactions ----------
     if (days) {
       transactions = await Finance.find({ ...financeFilter, created_at: { $gte: currentStart, $lte: now } })
-        .populate("user", "name profile_pic status")
+        .populate({ path: "user", model: User, select: "name profile_pic status" })
         .sort({ created_at: -1 });
     } else {
       transactions = await Finance.find(financeFilter)
-        .populate("user", "name profile_pic status")
+        .populate({ path: "user", model: User, select: "name profile_pic status" })
         .sort({ created_at: -1 });
     }
 

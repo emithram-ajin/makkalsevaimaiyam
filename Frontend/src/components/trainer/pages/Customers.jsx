@@ -76,9 +76,21 @@ const Customers = () => {
       ),
     },
     {
-      accessorFn: (row) => row.user?.name,
+      accessorFn: (row) => {
+        const name = row.user?.name || "";
+        return name.includes("-") ? name.split("-").slice(1).join("-") : name;
+      },
       id: "name",
       header: "Name",
+      enableSorting: true,
+    },
+    {
+      accessorFn: (row) => {
+        const name = row.user?.name || "";
+        return name.includes("-") ? name.split("-")[0].toUpperCase() : "EMITRAM";
+      },
+      id: "portal",
+      header: "Portal",
       enableSorting: true,
     },
     {
@@ -218,7 +230,7 @@ const Customers = () => {
           </div>
           {isLoading ? <Loading1 /> : (
             <div style={{ borderRadius: 16, overflow: "hidden", position: "relative" }}>
-              <table className="min-w-full border-gray-200 shadow-lg rounded-2xl mb-30">
+              <table className="min-w-full border-gray-200 shadow-lg rounded-2xl">
                 <thead className="bg-[rgb(var(--brand-primary))] text-white">
                   {table.getHeaderGroups().map((headerGroup) => (
                     <tr key={headerGroup.id} className="h-12.5">
@@ -276,7 +288,32 @@ const Customers = () => {
                 </tbody>
               </table>
 
-
+              <div className="px-6 py-4 bg-gray-50/30 border-t border-gray-100 flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:gap-3">
+                  <p className="text-sm text-gray-500 font-medium">
+                    Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount()}
+                  </p>
+                  <p className="text-sm text-gray-500 font-medium">
+                    Showing {table.getRowModel().rows.length} of {table.getFilteredRowModel().rows.length} customers
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => table.previousPage()}
+                    disabled={!table.getCanPreviousPage()}
+                    className="px-3 py-1 border border-gray-200 rounded-lg text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors cursor-pointer"
+                  >
+                    Previous
+                  </button>
+                  <button
+                    onClick={() => table.nextPage()}
+                    disabled={!table.getCanNextPage()}
+                    className="px-3 py-1 border border-gray-200 rounded-lg text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors cursor-pointer"
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
             </div>)}
         </div>
         {viewAll && (

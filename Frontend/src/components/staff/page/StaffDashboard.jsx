@@ -191,7 +191,7 @@ const StaffDashboard = () => {
                     <h2 className="text-lg font-bold text-gray-800">All Users</h2>
                     <p className="text-gray-500 text-sm font-medium">Complete franchise list</p>
                 </div>
-                <StaffUserTable restrictToCurrentStaff={true} />
+                <StaffUserTable />
             </section>
         </div>
     );

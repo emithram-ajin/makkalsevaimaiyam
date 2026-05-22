@@ -2,7 +2,7 @@ import express, { response } from "express";
 import multer from "multer";
 import bcrypt from "bcryptjs";
 import cloudinary from "../config/cloudinary.js";
-import User from '../models/user.js';
+import User, { SharedUser } from '../models/user.js';
 import { verifyUser } from "../middlewares/userAuth.js";
 import verifyAdmin from "../middlewares/adminAuth.js";
 import { Parser } from "json2csv";
@@ -104,16 +104,48 @@ router.get("/getAll", verifyStaffAdmin, async (req, res) => {
       ];
     }
 
-    // 🔹 Total count for pagination
-    const totalUsers = await User.countDocuments(filter);
+    let users = [];
+    let totalUsers = 0;
 
-    // 🔹 Fetch paginated data
-    const users = await User.find(filter)
-      .populate("bdo", "name email mobile role")
-      .select("-activeSessions -active_services -profile_pic -agreement")
-      .sort({ created_at: -1 })
-      .skip(skip)
-      .limit(limit);
+    const isNewOnly = status === "new" || (Array.isArray(status) && status.length === 1 && status[0] === "new");
+
+    if (isNewOnly) {
+      filter.packageName = { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" };
+      totalUsers = await SharedUser.countDocuments(filter);
+      users = await SharedUser.find(filter)
+        .populate("bdo", "name email mobile role")
+        .select("-activeSessions -active_services -profile_pic -agreement")
+        .sort({ created_at: -1 })
+        .skip(skip)
+        .limit(limit);
+    } else if (!status) {
+      // Combine local (active/inactive) and shared pending (new) users
+      const localUsersPromise = User.find(filter)
+        .populate("bdo", "name email mobile role")
+        .select("-activeSessions -active_services -profile_pic -agreement");
+
+      const pendingFilter = { ...filter, status: "new", packageName: { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" } };
+      delete pendingFilter.status;
+
+      const pendingUsersPromise = SharedUser.find(pendingFilter)
+        .populate("bdo", "name email mobile role")
+        .select("-activeSessions -active_services -profile_pic -agreement");
+
+      const [localUsers, pendingUsers] = await Promise.all([localUsersPromise, pendingUsersPromise]);
+      const combined = [...localUsers, ...pendingUsers];
+      combined.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+
+      totalUsers = combined.length;
+      users = combined.slice(skip, skip + limit);
+    } else {
+      totalUsers = await User.countDocuments(filter);
+      users = await User.find(filter)
+        .populate("bdo", "name email mobile role")
+        .select("-activeSessions -active_services -profile_pic -agreement")
+        .sort({ created_at: -1 })
+        .skip(skip)
+        .limit(limit);
+    }
 
     const capitalize = (str) => {
       if (!str) return "";
@@ -138,6 +170,47 @@ router.get("/getAll", verifyStaffAdmin, async (req, res) => {
       totalUsers
     });
 
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// ✅ Approve Pending User (Admin only)
+router.put("/approve/:id", verifyAdmin, async (req, res) => {
+  try {
+    const pendingUser = await SharedUser.findById(req.params.id);
+    if (!pendingUser) return res.status(404).json({ success: false, message: "User not found in pending list" });
+
+    // Move to local User collection as active
+    const userData = pendingUser.toObject();
+    delete userData._id;
+    userData.status = "active";
+    
+    // Regenerate centre_id based on the local DB's actual active users count during approval
+    if (userData.region === "india") {
+      userData.centre_id = await generateCentreId(userData.location.state, userData.location.district, null, userData.packageName);
+    } else {
+      userData.centre_id = await generateGccCentreId(userData.address1, userData.address2, null, userData.packageName);
+    }
+    
+    const newUser = new User(userData);
+    await newUser.save();
+
+    // Delete from pending list
+    await SharedUser.findByIdAndDelete(req.params.id);
+
+    res.json({ success: true, message: "User approved successfully", user: newUser });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// ✅ Reject Pending User (Admin only)
+router.put("/reject/:id", verifyAdmin, async (req, res) => {
+  try {
+    const user = await SharedUser.findByIdAndDelete(req.params.id);
+    if (!user) return res.status(404).json({ success: false, message: "User not found in pending list" });
+    res.json({ success: true, message: "User rejected and removed" });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -280,12 +353,41 @@ router.get("/get-profile-pic", verifyUser, async (req, res) => {
   try {
     const user = req.user;
 
-    if (!user || !user.profile_pic || !user.profile_pic.data) {
-      return res.status(404).send("Image not found");
+    if (!user) {
+      return res.status(404).send("User not found");
     }
 
-    res.set("Content-Type", user.profile_pic.contentType || "image/jpeg");
-    res.send(user.profile_pic.data);
+    if (user.cloudinaryProfileUrl) {
+      return res.redirect(user.cloudinaryProfileUrl);
+    }
+
+    if (typeof user.profile_pic === "string") {
+      if (user.profile_pic.startsWith("http")) {
+        return res.redirect(user.profile_pic);
+      } else if (user.profile_pic.startsWith("data:")) {
+        const matches = user.profile_pic.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
+        if (matches && matches.length === 3) {
+          const contentType = matches[1];
+          const data = Buffer.from(matches[2], 'base64');
+          res.set("Content-Type", contentType);
+          return res.send(data);
+        }
+      }
+    }
+
+    if (user.profile_pic && user.profile_pic.data) {
+      res.set("Content-Type", user.profile_pic.contentType || "image/jpeg");
+      return res.send(user.profile_pic.data);
+    }
+
+    const svgPlaceholder = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#A0AEC0" width="128" height="128">
+        <rect width="100%" height="100%" fill="#EDF2F7"/>
+        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+      </svg>
+    `;
+    res.set("Content-Type", "image/svg+xml");
+    return res.send(Buffer.from(svgPlaceholder.trim()));
   } catch (err) {
     res.status(500).send(err.message);
   }
@@ -357,7 +459,13 @@ router.put("/renew/:id", verifyAdmin, async (req, res) => {
 
 router.get("/current-user", verifyUser, async (req, res) => {
   try {
-    const user = await User.findById(req.user._id).populate("bdo", "name email mobile").lean()
+    let user = await User.findById(req.user._id).populate("bdo", "name email mobile").lean();
+    if (!user) {
+      user = await SharedUser.findById(req.user._id).populate("bdo", "name email mobile").lean();
+    }
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" });
+    }
 
     // Prioritize Cloudinary URL for profile pic
     if (user.cloudinaryProfileUrl) {
@@ -453,8 +561,11 @@ router.post("/new-user", verifyStaffAdmin, cloudinaryUpload.single("profile_pic"
     if (location_link) {
       loc = await extractLatLng(location_link);
     }
-    // ✅ Build new user
-    const newUser = new User({
+    
+    const isPending = req.user.role !== "admin" && packageName !== "emitram";
+
+    // ✅ Build new user data
+    const userData = {
       name,
       password: hashedPassword || undefined,
       centre_id,
@@ -467,7 +578,7 @@ router.post("/new-user", verifyStaffAdmin, cloudinaryUpload.single("profile_pic"
       bdo,
       secondary_mobile,
       remarks,
-      status: "active",
+      status: isPending ? "new" : "active",
       maxLogins,
       cloudinaryProfileUrl: req.file?.path,
       cloudinaryProfilePublicId: req.file?.filename,
@@ -480,11 +591,19 @@ router.post("/new-user", verifyStaffAdmin, cloudinaryUpload.single("profile_pic"
       region: region || "india",
       address1: address1 || undefined,
       address2: address2 || undefined
+    };
 
-    });
+    let savedUser;
+    if (isPending) {
+      // Save to Shared DB for admins to approve later
+      const newUser = new SharedUser(userData);
+      savedUser = await newUser.save();
+    } else {
+      // Save to Local DB directly
+      const newUser = new User(userData);
+      savedUser = await newUser.save();
+    }
 
-    // ✅ Save
-    const savedUser = await newUser.save();
     if (franchise_fee) {
       const financeRecord = new Finance({ user: savedUser._id, bdo: bdo ?? undefined, amount: franchise_fee, remarks: "New franchise" });
       await financeRecord.save();
@@ -551,24 +670,31 @@ router.get("/counts", async (req, res) => {
           };
         }
 
-        const countInRange = await User.countDocuments(filter);
-
-        // total users for this category
+        let countInRange;
         let totalStatusCount;
-        if (status === "active") {
-          totalStatusCount = await User.countDocuments({
-            status: "active",
-            expiry_date: { $gte: now }
-          });
-        } else if (status === "inactive") {
-          totalStatusCount = await User.countDocuments({
-            $or: [
-              { status: "inactive" },
-              { expiry_date: { $lt: now } }
-            ]
+
+        if (status === "new") {
+          filter.packageName = { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" };
+          countInRange = await SharedUser.countDocuments(filter);
+          totalStatusCount = await SharedUser.countDocuments({
+            status: "new",
+            packageName: { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" }
           });
         } else {
-          totalStatusCount = await User.countDocuments({ status: "new" });
+          countInRange = await User.countDocuments(filter);
+          if (status === "active") {
+            totalStatusCount = await User.countDocuments({
+              status: "active",
+              expiry_date: { $gte: now }
+            });
+          } else if (status === "inactive") {
+            totalStatusCount = await User.countDocuments({
+              $or: [
+                { status: "inactive" },
+                { expiry_date: { $lt: now } }
+              ]
+            });
+          }
         }
 
         increments[`day_${d}`] =
@@ -593,11 +719,14 @@ router.get("/counts", async (req, res) => {
       role: "user",
       $or: [
         { status: "inactive" },
-        { role: { $lt: now } }
+        { expiry_date: { $lt: now } }
       ]
     });
 
-    const newUsers = await User.countDocuments({ status: "new" });
+    const newUsers = await SharedUser.countDocuments({
+      status: "new",
+      packageName: { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" }
+    });
 
     // === FINANCE (Revenue) ===
     const days = [30, 60, 90, 180, 365];
@@ -906,7 +1035,7 @@ router.put("/reset-password", verifyUser, async (req, res) => {
 });
 
 // import-csv route
-router.post("/import-csv", verifyAdmin, upload.single("file"), async (req, res) => {
+router.post("/import-csv", verifyStaffAdmin, upload.single("file"), async (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({ message: "CSV file is required" });
@@ -1285,9 +1414,89 @@ router.put("/update-user/:id", verifyUser, cloudinaryUpload.single("profile_pic"
     }
 
     // ✅ Fetch user first
-    const user = await User.findById(req.params.id);
+    let user = await User.findById(req.params.id);
     if (!user) {
-      return res.status(404).json({ success: false, message: "User not found" });
+      const pendingUser = await SharedUser.findById(req.params.id);
+      if (!pendingUser) {
+        return res.status(404).json({ success: false, message: "User not found" });
+      }
+
+      // If status is active, move pending user to local active User collection
+      if (status === "active" || updateData.status === "active") {
+        const userData = { ...pendingUser.toObject(), ...updateData };
+        delete userData._id;
+        userData.status = "active";
+
+        // Regenerate centre_id based on the local active database during approval
+        if (userData.region === "india") {
+          userData.centre_id = await generateCentreId(
+            userData.location?.state,
+            userData.location?.district,
+            null,
+            userData.packageName
+          );
+        } else {
+          userData.centre_id = await generateGccCentreId(
+            userData.address1,
+            userData.address2,
+            null,
+            userData.packageName
+          );
+        }
+
+        // Add profile_pic if uploaded to Cloudinary
+        if (req.file) {
+          userData.cloudinaryProfileUrl = req.file.path;
+          userData.cloudinaryProfilePublicId = req.file.filename;
+          userData.profile_pic = undefined;
+        }
+
+        const newUser = new User(userData);
+        await newUser.save();
+
+        if (franchise_fee) {
+          const financeRecord = new Finance({
+            user: newUser._id,
+            bdo: bdo ?? undefined,
+            amount: franchise_fee,
+            remarks: "Renewal"
+          });
+          await financeRecord.save();
+        }
+
+        // Delete from pending list
+        await SharedUser.findByIdAndDelete(req.params.id);
+
+        return res.status(200).json({
+          success: true,
+          message: "User approved and updated successfully",
+          data: newUser
+        });
+      } else {
+        // Just update the pending user in SharedUser
+        Object.keys(updateData).forEach(key => updateData[key] === undefined && delete updateData[key]);
+
+        if (req.file) {
+          if (pendingUser.cloudinaryProfilePublicId) {
+            await cloudinary.uploader.destroy(pendingUser.cloudinaryProfilePublicId);
+          }
+          updateData.cloudinaryProfileUrl = req.file.path;
+          updateData.cloudinaryProfilePublicId = req.file.filename;
+          updateData.profile_pic = undefined;
+        }
+
+        const updatedPendingUser = await SharedUser.findByIdAndUpdate(
+          id,
+          { $set: updateData },
+          { new: true }
+        );
+
+        return res.status(200).json({
+          success: true,
+          message: "Pending user updated successfully",
+          data: updatedPendingUser
+        });
+      }
     }
 
     if (!user.centre_id && user.role === "user" && (user.packageName || packageName)) {

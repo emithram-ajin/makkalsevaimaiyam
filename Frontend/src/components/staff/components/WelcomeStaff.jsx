@@ -81,8 +81,13 @@ const WelcomeStaff = () => {
 
     return (
         <div className='w-full px-4 py-4 md:p-4'>
-            <div className="bg-[#1bb096] p-6 md:p-10 rounded-[30px] shadow-lg text-white relative overflow-hidden">
-                <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
+            <div className="p-6 md:p-10 rounded-[30px] shadow-lg text-white relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #1bb096 0%, #139981 50%, #0c826c 100%)' }}>
+                {/* Decorative background circles */}
+                <div className="absolute top-[-60px] right-[-60px] w-[220px] h-[220px] rounded-full opacity-20" style={{ background: '#2FC0AB' }} />
+                <div className="absolute bottom-[-40px] left-[30%] w-[140px] h-[140px] rounded-full opacity-10" style={{ background: '#0e9488' }} />
+                <div className="absolute top-[20px] left-[-30px] w-[100px] h-[100px] rounded-full opacity-10" style={{ background: '#2FC0AB' }} />
+
+                <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-10">
 
                     {/* Left Section: Profile & Details */}
                     <div className="flex flex-col md:flex-row items-center md:items-start gap-8">

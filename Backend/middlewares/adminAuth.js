@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import User from "../models/user.js"
+import User, { SharedUser } from "../models/user.js"
 import dotenv from "dotenv";
 dotenv.config();
 
@@ -12,8 +12,11 @@ const verifyAdmin = async (req, res, next) => {
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET || "your_secret_key");
 
-    // Find the user in DB
-    const user = await User.findById(decoded.id);
+    // Find the user in DB - check shared DB first, then local DB
+    let user = await SharedUser.findById(decoded.id);
+    if (!user) {
+      user = await User.findById(decoded.id);
+    }
 
     if (!user) {
       return res.status(404).json({ message: "User not found" });
@@ -31,6 +34,5 @@ const verifyAdmin = async (req, res, next) => {
     res.status(401).json({ message: "Invalid or expired token" });
   }
 };
-
 
 export default verifyAdmin;

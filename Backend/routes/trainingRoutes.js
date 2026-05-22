@@ -1,7 +1,7 @@
 import express from "express";
 import Training from "../models/training.js";
 import TrainingSchedule from "../models/trainingSchedule.js";
-import User from "../models/user.js";
+import User, { SharedUser } from "../models/user.js";
 import { verifyUser } from "../middlewares/userAuth.js"
 import verifyStaffAdmin from "../middlewares/staffAuth.js"
 import Staff from "../models/staff.js";
@@ -58,15 +58,32 @@ router.post("/", verifyUser, async (req, res) => {
 
         workloads.sort((a, b) => a.pendingCount - b.pendingCount);
 
-        const admin = await User.findOne({ role: "admin" });
+        const admin = await SharedUser.findOne({ role: "admin" });
 
-        // 👇 take the userId, not the whole object
+        // take the userId, not the whole object
         const trainerId = workloads.length ? workloads[0].userId : admin._id;
+
+        let customerProfilePic = "";
+        if (user.cloudinaryProfileUrl) {
+            customerProfilePic = user.cloudinaryProfileUrl;
+        } else if (user.profile_pic && user.profile_pic.data) {
+            customerProfilePic = `data:${user.profile_pic.contentType || 'image/jpeg'};base64,${user.profile_pic.data.toString("base64")}`;
+        }
 
         // create new training
         const newtraining = new Training({
             user: user._id,
-            trainer: trainerId
+            trainer: trainerId,
+            portal: process.env.PORTAL_NAME || "emitram",
+            customerName: user.name,
+            customerMobile: user.mobile,
+            customerEmail: user.email,
+            customerCentre: user.centre_id,
+            customerLocation: user.location ? JSON.stringify(user.location) : "",
+            customerPlace: user.location?.place || "",
+            customerDistrict: user.location?.district || "",
+            customerState: user.location?.state || "",
+            customerProfilePic
         });
 
         await newtraining.save();
@@ -130,22 +147,22 @@ router.get("/getall", verifyStaffAdmin, async (req, res) => {
         }
 
         let training = await Training.find(filter)
-            .populate("user", "_id name profile_pic")
-            .populate("trainer", "_id name profile_pic")
+            .populate({ path: "user", model: User, select: "_id name profile_pic cloudinaryProfileUrl" })
+            .populate({ path: "trainer", model: SharedUser, select: "_id name profile_pic cloudinaryProfileUrl" })
             .sort({ createdAt: -1 });
+
+        // Only include training records for this portal's customers
+        training = training.filter(t => t.user !== null);
 
         // Convert profile_pic buffer → base64
         const formatted = training.map((t) => {
             const obj = t.toObject();
 
             // USER IMAGE
-            if (obj.user?.profile_pic) {
-                // New Cloudinary image
-                if (typeof obj.user.profile_pic === "string") {
-                    obj.user.profile_pic = obj.user.profile_pic;
-                }
-                // Old MongoDB buffer image
-                else if (obj.user.profile_pic?.data) {
+            if (obj.user) {
+                if (obj.user.cloudinaryProfileUrl) {
+                    obj.user.profile_pic = obj.user.cloudinaryProfileUrl;
+                } else if (obj.user.profile_pic?.data) {
                     obj.user.profile_pic = `data:${obj.user.profile_pic.contentType};base64,${obj.user.profile_pic.data.toString("base64")}`;
                 } else {
                     obj.user.profile_pic = null;
@@ -153,13 +170,10 @@ router.get("/getall", verifyStaffAdmin, async (req, res) => {
             }
 
             // TRAINER IMAGE
-            if (obj.trainer?.profile_pic) {
-                // New Cloudinary image
-                if (typeof obj.trainer.profile_pic === "string") {
-                    obj.trainer.profile_pic = obj.trainer.profile_pic;
-                }
-                // Old MongoDB buffer image
-                else if (obj.trainer.profile_pic?.data) {
+            if (obj.trainer) {
+                if (obj.trainer.cloudinaryProfileUrl) {
+                    obj.trainer.profile_pic = obj.trainer.cloudinaryProfileUrl;
+                } else if (obj.trainer.profile_pic?.data) {
                     obj.trainer.profile_pic = `data:${obj.trainer.profile_pic.contentType};base64,${obj.trainer.profile_pic.data.toString("base64")}`;
                 } else {
                     obj.trainer.profile_pic = null;
@@ -182,8 +196,8 @@ router.get("/", verifyUser, async (req, res) => {
 
         if (user.role === "user") {
             const training = await Training.findOne({ user: user._id })
-                .populate("user", "_id name")
-                .populate("trainer", "_id name mobile profile_pic")
+                .populate({ path: "user", model: User, select: "_id name" })
+                .populate({ path: "trainer", model: SharedUser, select: "_id name mobile profile_pic cloudinaryProfileUrl" })
                 .lean();
 
             // no training found
@@ -197,14 +211,19 @@ router.get("/", verifyUser, async (req, res) => {
             }
 
             // convert trainer image
-            if (
-                training.trainer &&
-                training.trainer.profile_pic &&
-                training.trainer.profile_pic.data
-            ) {
-                training.trainer.profile_pic = `data:${training.trainer.profile_pic.contentType};base64,${training.trainer.profile_pic.data.toString(
-                    "base64"
-                )}`;
+            if (training.trainer) {
+                if (training.trainer.cloudinaryProfileUrl) {
+                    training.trainer.profile_pic = training.trainer.cloudinaryProfileUrl;
+                } else if (
+                    training.trainer.profile_pic &&
+                    training.trainer.profile_pic.data
+                ) {
+                    training.trainer.profile_pic = `data:${training.trainer.profile_pic.contentType};base64,${training.trainer.profile_pic.data.toString(
+                        "base64"
+                    )}`;
+                } else {
+                    training.trainer.profile_pic = null;
+                }
             }
 
             const scheduleCount = await TrainingSchedule.countDocuments({
@@ -220,9 +239,12 @@ router.get("/", verifyUser, async (req, res) => {
         }
 
         if (user.role === "staff") {
-            const training = await Training.find({ trainer: user._id })
-                .populate("user", "_id name")
-                .populate("trainer", "_id name");
+            let training = await Training.find({ trainer: user._id })
+                .populate({ path: "user", model: User, select: "_id name" })
+                .populate({ path: "trainer", model: SharedUser, select: "_id name" });
+
+            // Only include training records for this portal's customers
+            training = training.filter(t => t.user !== null);
 
             return res.status(200).json({
                 success: true,
@@ -310,9 +332,14 @@ router.get("/schedule", verifyUser, async (req, res) => {
 router.get("/schedule/:id", verifyUser, async (req, res) => {
     try {
         const id = req.params.id
-        const schedule = await TrainingSchedule.findById(id).populate("user", "_id name email mobile centre_id profile_pic").lean()
+        const schedule = await TrainingSchedule.findById(id)
+            .populate({ path: "user", model: User, select: "_id name email mobile centre_id profile_pic" })
+            .lean()
         if (!schedule) {
             return res.status(404).json({ success: false, message: "Not found schedule" })
+        }
+        if (!schedule.user) {
+            return res.status(404).json({ success: false, message: "Schedule user belongs to another portal" })
         }
         if (schedule.user.profile_pic && schedule.user.profile_pic.data) {
             schedule.user.profile_pic = `data:${schedule.user.profile_pic.contentType};base64,${schedule.user.profile_pic.data.toString('base64')}`;
@@ -367,19 +394,28 @@ router.get("/view-user", verifyStaffAdmin, async (req, res) => {
     try {
         const user = req.user
         if (user.role === "admin") {
-            const training = await Training.find().populate("user", "_id name").populate("trainer", "_id name")
+            let training = await Training.find()
+                .populate({ path: "user", model: User, select: "_id name" })
+                .populate({ path: "trainer", model: SharedUser, select: "_id name" })
+            
+            // Only include training records for this portal's customers
+            training = training.filter(t => t.user !== null);
+            
             return res.status(200).json({ success: true, message: "Successfully fetched", training })
         } else if (user.role === "staff") {
-            const training = await Training.find({ trainer: user._id })
-                .populate("user", "_id name centre_id location mobile profile_pic email");
+            let training = await Training.find({ trainer: user._id })
+                .populate({ path: "user", model: User, select: "_id name centre_id location mobile profile_pic cloudinaryProfileUrl email" });
+
+            // Only include training records for this portal's customers
+            training = training.filter(t => t.user !== null);
 
             const formatted = training.map(u => {
                 const obj = u.toObject();
                 obj.user = {
                     ...obj.user,
-                    profile_pic: obj.user?.profile_pic?.data
+                    profile_pic: obj.user?.cloudinaryProfileUrl || (obj.user?.profile_pic?.data
                         ? `data:${obj.user.profile_pic.contentType};base64,${obj.user.profile_pic.data.toString("base64")}`
-                        : null,
+                        : null),
                 };
                 return obj;
             });
@@ -527,24 +563,37 @@ router.get("/schedules/dash-count", verifyUser, async (req, res) => {
             startOfDay.setHours(0, 0, 0, 0);
             const endOfDay = new Date();
             endOfDay.setHours(23, 59, 59, 999);
-            counts.sessionCompleted = await TrainingSchedule.countDocuments({ trainer: user._id, status: "completed" })
-            counts.customersTrained = await Training.countDocuments({ trainer: user._id, status: "completed" })
-            counts.totalPendings = await Training.countDocuments({ trainer: user._id, status: "pending" })
-            counts.todaySession = await TrainingSchedule.countDocuments({
-                trainer: user._id,
-                date: { $gte: startOfDay, $lte: endOfDay },
-                status: { $in: ['scheduled', 'completed'] }
 
-            })
-            const latest = await Training.findOne({ trainer: user._id }).sort({ createdAt: -1 }).populate("user", "_id name centre_id");
-            const trainings = await Training.find({
-                trainer: user._id,
-                status: "completed",
-            });
+            // Fetch and filter trainings for this portal's customers
+            const allTrainings = await Training.find({ trainer: user._id })
+                .populate({ path: "user", model: User, select: "_id" });
+            const localTrainings = allTrainings.filter(t => t.user !== null);
+
+            counts.customersTrained = localTrainings.filter(t => t.status === "completed").length;
+            counts.totalPendings = localTrainings.filter(t => t.status === "pending").length;
+
+            // Fetch and filter schedules for this portal's customers
+            const allSchedules = await TrainingSchedule.find({ trainer: user._id })
+                .populate({ path: "user", model: User, select: "_id" });
+            const localSchedules = allSchedules.filter(s => s.user !== null);
+
+            counts.sessionCompleted = localSchedules.filter(s => s.status === "completed").length;
+            counts.todaySession = localSchedules.filter(s => 
+                s.date >= startOfDay && 
+                s.date <= endOfDay && 
+                ['scheduled', 'completed'].includes(s.status)
+            ).length;
+
+            const trainerTrainings = await Training.find({ trainer: user._id })
+                .populate({ path: "user", model: User, select: "_id name centre_id" })
+                .sort({ createdAt: -1 });
+            const filteredTrainings = trainerTrainings.filter(t => t.user !== null);
+            const latest = filteredTrainings.length ? filteredTrainings[0] : null;
+
             let total = 0,
                 count = 0;
-            for (const session of trainings) {
-                if (typeof session.rate === "number") {
+            for (const session of localTrainings) {
+                if (session.status === "completed" && typeof session.rate === "number") {
                     total += session.rate;
                     count++;
                 }

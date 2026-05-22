@@ -225,6 +225,7 @@ posterRouter.get("/posters", verifyUser, async (req, res) => {
   try {
     const posters = await PosterSchema.find()
       .populate("category", "name")
+      .sort({ createdAt: -1 })
       .lean();
 
     const postersData = posters.map((poster) => ({

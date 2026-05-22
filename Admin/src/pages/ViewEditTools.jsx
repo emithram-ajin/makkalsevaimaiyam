@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import instance from "../api/axios";
-import { Edit, Trash2, ImageIcon, Upload } from "lucide-react";
+import { Edit, Trash2, ImageIcon, Upload, ExternalLink, Plus, X } from "lucide-react";
 import { toast } from "react-toastify";
+import Button from "../components/Button";
 
 function ViewEditTools() {
   const [tools, setTools] = useState([]);
@@ -21,6 +22,8 @@ function ViewEditTools() {
   const [file, setFile] = useState(null);
   const [loadingSubtools, setLoadingSubtools] = useState(true);
   const [loadingLinks, setLoadingLinks] = useState(true);
+  const [saveLoading, setSaveLoading] = useState(false);
+  const [deleteLoading, setDeleteLoading] = useState(false);
 
   const fileInputRef = useRef(null);
 
@@ -115,6 +118,7 @@ function ViewEditTools() {
     formData.append("subtool", selectedSubtool);
     if (file) formData.append("image", file);
 
+    setSaveLoading(true);
     try {
       let res;
       if (isEditMode && editingId) {
@@ -157,17 +161,20 @@ function ViewEditTools() {
       }
     } catch (err) {
       toast.error("sever error");
+    } finally {
+      setSaveLoading(false);
     }
   };
 
   const handleDelete = (id) => {
-    toast.error(({ closeToast }) => (
+    toast.info(({ closeToast }) => (
       <div>
         <span>Delete this tool link?</span>
         <div className="flex gap-2 mt-2">
           <button
             className="bg-red-500 text-white px-2 py-1 rounded text-sm cursor-pointer"
             onClick={async () => {
+              setDeleteLoading(true);
               try {
                 const res = await instance.delete(`/toollinks/${id}`);
                 if (res.data.success) {
@@ -176,6 +183,8 @@ function ViewEditTools() {
                 }
               } catch {
                 toast.error("Failed to delete tool link");
+              } finally {
+                setDeleteLoading(false);
               }
               closeToast();
             }}
@@ -213,53 +222,56 @@ function ViewEditTools() {
   };
 
   return (
-    <div className="w-full p-4">
-      {/* Header */}
-      <div className="border-b border-gray-300">
-        <h1 className="text-lg sm:text-xl md:text-2xl font-bold">All Tools</h1>
-        <p className="text-gray-500 mb-4 sm:mb-6 mt-1 text-xs sm:text-sm md:text-base">
-          View/manage essential tools here.
-        </p>
-      </div>
-
-      {/* Add new button */}
-      <div className="sm:mb-6 pt-6">
+    <div className="w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 min-h-screen bg-gray-50/30">
+      {/* Header Section */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 tracking-tight">Tools Directory</h1>
+          <p className="text-gray-500 mt-1 text-sm sm:text-base">
+            Manage and organize all your external tool links in one place.
+          </p>
+        </div>
         <button
           onClick={() => setShowModal(true)}
-          className="bg-[rgb(var(--brand-primary))] hover:scale-102 transition-transform duration-300 text-white px-2 sm:px-5 py-1 sm:py-2 rounded-lg text-xs sm:text-sm w-full sm:w-auto cursor-pointer"
+          className="bg-[rgb(var(--brand-primary))] hover:bg-[rgb(var(--brand-primary-hover))] transition-all duration-300 shadow-md hover:shadow-lg text-white px-5 py-2.5 rounded-xl text-sm font-medium flex items-center justify-center gap-2 cursor-pointer transform hover:-translate-y-0.5"
         >
-          + &nbsp; Add New Tools
+          <Plus size={18} strokeWidth={2.5} />
+          Add New Tool
         </button>
       </div>
 
       {/* Modal */}
       {showModal && (
-        <div className="fixed inset-0 flex items-center justify-center z-50 bg-black/40">
-          <div className="bg-white rounded-lg shadow-lg w-[550px]">
+        <div className="fixed inset-0 flex items-center justify-center z-50 bg-gray-900/40 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 transform transition-all animate-fadeIn">
             {/* Modal Header */}
-            <div className="bg-blue-600 text-white px-4 py-3 flex justify-between items-center rounded-t-lg">
-              <h2 className="text-lg font-semibold">
-                {isEditMode ? "Edit tool" : "Add a new tool"}
+            <div className="bg-gradient-to-r from-[rgb(var(--brand-primary))] to-[rgb(var(--brand-primary-hover))] text-white px-6 py-4 flex justify-between items-center rounded-t-2xl">
+              <h2 className="text-lg font-semibold tracking-wide">
+                {isEditMode ? "Update Tool Information" : "Add a New Tool"}
               </h2>
               <button
                 onClick={() => setShowModal(false)}
-                className="text-white text-xl cursor-pointer"
+                className="text-white/80 hover:text-white transition-colors cursor-pointer p-1"
               >
-                ×
+                <X size={20} />
               </button>
             </div>
 
             {/* Modal Body */}
-            <div className="p-6 space-y-4">
-              <input
-                type="text"
-                placeholder="Tool Name"
-                value={toolName}
-                onChange={(e) => setToolName(e.target.value)}
-                className="border rounded px-3 py-2 w-full"
-              />
+            <div className="p-6 space-y-5">
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Tool Name</label>
+                <input
+                  type="text"
+                  placeholder="e.g. Image Resizer"
+                  value={toolName}
+                  onChange={(e) => setToolName(e.target.value)}
+                  className="border border-gray-200 rounded-xl px-4 py-2.5 w-full focus:ring-2 focus:ring-[rgb(var(--brand-primary))]/30 focus:border-[rgb(var(--brand-primary))] transition-all outline-none"
+                />
+              </div>
 
               <div>
+                <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Tool Icon</label>
                 <input
                   type="file"
                   ref={fileInputRef}
@@ -269,171 +281,234 @@ function ViewEditTools() {
                 <button
                   type="button"
                   onClick={handleButtonClick}
-                  className="border rounded px-3 py-2 text-gray-600 flex items-center justify-between w-full cursor-pointer"
+                  className="border border-gray-200 border-dashed rounded-xl px-4 py-3 text-gray-600 flex items-center justify-center gap-2 w-full hover:bg-gray-50 transition-colors cursor-pointer group"
                 >
-                  {file ? file.name : "Upload Icon"}
-                  <Upload color="#5B7CFA" className="ml-2" />
+                  <Upload size={18} className="text-[rgb(var(--brand-primary))] group-hover:scale-110 transition-transform" />
+                  <span className="font-medium text-sm">{file ? file.name : "Upload a logo image (PNG/JPG)"}</span>
                 </button>
               </div>
 
-              <input
-                type="text"
-                placeholder="Tool Link"
-                value={toolLink}
-                onChange={(e) => setToolLink(e.target.value)}
-                className="border rounded px-3 py-2 w-full"
-              />
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Target URL</label>
+                <input
+                  type="url"
+                  placeholder="https://example.com/tool"
+                  value={toolLink}
+                  onChange={(e) => setToolLink(e.target.value)}
+                  className="border border-gray-200 rounded-xl px-4 py-2.5 w-full focus:ring-2 focus:ring-[rgb(var(--brand-primary))]/30 focus:border-[rgb(var(--brand-primary))] transition-all outline-none"
+                />
+              </div>
 
-              <input
-                type="number"
-                placeholder="Priority"
-                value={priority}
-                onChange={(e) => setPriority(e.target.value)}
-                className="border rounded px-3 py-2 w-full"
-              />
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Priority Order</label>
+                  <input
+                    type="number"
+                    placeholder="e.g. 1"
+                    value={priority}
+                    onChange={(e) => setPriority(e.target.value)}
+                    className="border border-gray-200 rounded-xl px-4 py-2.5 w-full focus:ring-2 focus:ring-[rgb(var(--brand-primary))]/30 focus:border-[rgb(var(--brand-primary))] transition-all outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Category</label>
+                  <select
+                    className="border border-gray-200 rounded-xl px-4 py-2.5 w-full focus:ring-2 focus:ring-[rgb(var(--brand-primary))]/30 focus:border-[rgb(var(--brand-primary))] transition-all outline-none bg-white cursor-pointer"
+                    value={selectedTool}
+                    onChange={(e) => setSelectedTool(e.target.value)}
+                  >
+                    <option value="">Select Category</option>
+                    {tools.map((tool) => (
+                      <option key={tool._id} value={tool._id}>
+                        {tool.categoryname}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
 
-              {/* Tool Dropdown */}
+              <div>
+                <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">Sub-Category</label>
+                <select
+                  className="border border-gray-200 rounded-xl px-4 py-2.5 w-full focus:ring-2 focus:ring-[rgb(var(--brand-primary))]/30 focus:border-[rgb(var(--brand-primary))] transition-all outline-none bg-white cursor-pointer"
+                  value={selectedSubtool}
+                  onChange={(e) => setSelectedSubtool(e.target.value)}
+                >
+                  <option value="">Select Sub Category</option>
+                  {filteredSubtools.map((sub) => (
+                    <option key={sub._id} value={sub._id}>
+                      {sub.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="flex justify-end gap-3 px-6 pb-6 pt-2">
+              <button
+                className="px-5 py-2.5 rounded-xl font-medium text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer"
+                onClick={() => setShowModal(false)}
+              >
+                Cancel
+              </button>
+              <Button
+                className="bg-[rgb(var(--brand-primary))] hover:bg-[rgb(var(--brand-primary-hover))] shadow-md text-white px-6 py-2.5 rounded-xl font-medium transition-all"
+                onClick={handleSave}
+                loading={saveLoading}
+              >
+                {isEditMode ? "Save Changes" : "Create Tool"}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Navigation Controls */}
+      <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 mb-8">
+        <div className="flex flex-col md:flex-row md:items-center gap-6">
+          {/* Tool category dropdown */}
+          <div className="w-full md:w-72">
+            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
+              Filter by Category
+            </label>
+            <div className="relative">
               <select
-                className="border rounded px-3 py-2 w-full"
+                className="w-full appearance-none rounded-xl border border-gray-200 bg-gray-50/50 px-4 py-3 text-sm font-medium text-gray-800 focus:border-[rgb(var(--brand-primary))] focus:ring-2 focus:ring-[rgb(var(--brand-primary))]/20 transition-all outline-none cursor-pointer"
                 value={selectedTool}
                 onChange={(e) => setSelectedTool(e.target.value)}
               >
-                <option value="">Select Category</option>
                 {tools.map((tool) => (
                   <option key={tool._id} value={tool._id}>
                     {tool.categoryname}
                   </option>
                 ))}
               </select>
-
-              {/* Subtool Dropdown */}
-              <select
-                className="border rounded px-3 py-2 w-full"
-                value={selectedSubtool}
-                onChange={(e) => setSelectedSubtool(e.target.value)}
-              >
-                <option value="">Select Sub Category</option>
-                {filteredSubtools.map((sub) => (
-                  <option key={sub._id} value={sub._id}>
-                    {sub.name}
-                  </option>
-                ))}
-              </select>
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
+              </div>
             </div>
+          </div>
 
-            {/* Modal Footer */}
-            <div className="flex justify-center gap-4 pb-6">
-              <button
-                className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded cursor-pointer"
-                onClick={handleSave}
-              >
-                Save
-              </button>
-              <button
-                className="border border-gray-300 px-6 py-2 rounded cursor-pointer"
-                onClick={() => setShowModal(false)}
-              >
-                Cancel
-              </button>
+          {/* Subtools Pills */}
+          <div className="flex-1">
+            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
+              Sub-Categories
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {loadingSubtools ? (
+                <div className="animate-pulse flex gap-2">
+                  <div className="h-10 w-24 bg-gray-200 rounded-xl"></div>
+                  <div className="h-10 w-32 bg-gray-200 rounded-xl"></div>
+                </div>
+              ) : filteredSubtools.length > 0 ? (
+                filteredSubtools.map((sub) => (
+                  <button
+                    key={sub._id}
+                    onClick={() => setSelectedSubtool(sub._id)}
+                    className={`px-4 py-2 text-sm font-medium rounded-xl transition-all duration-300 cursor-pointer ${
+                      selectedSubtool === sub._id
+                        ? "bg-[rgb(var(--brand-primary))] text-white shadow-md shadow-[rgb(var(--brand-primary))]/20 scale-[1.02]"
+                        : "bg-gray-50 text-gray-600 border border-gray-200 hover:bg-gray-100 hover:border-gray-300"
+                    }`}
+                  >
+                    {sub.name}
+                  </button>
+                ))
+              ) : (
+                <div className="px-4 py-2 bg-gray-50 rounded-xl text-gray-400 text-sm border border-gray-100 border-dashed">
+                  No sub-categories available
+                </div>
+              )}
             </div>
           </div>
         </div>
-      )}
-
-      {/* Tool category dropdown */}
-      <div className="w-64 mt-6">
-        <label className="block text-sm font-semibold text-gray-700 mb-1">
-          Category
-        </label>
-        <select
-          className="w-full rounded-md border border-blue-300 bg-gray-50 px-3 py-2 text-sm text-black shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
-          value={selectedTool}
-          onChange={(e) => setSelectedTool(e.target.value)}
-        >
-          {tools.map((tool) => (
-            <option key={tool._id} value={tool._id}>
-              {tool.categoryname}
-            </option>
-          ))}
-        </select>
       </div>
 
-      {/* Subtools */}
-      <div className="flex flex-wrap gap-3 pt-6">
-        {loadingSubtools ? (
-          <p className="text-gray-500 text-sm">Loading subtools...</p>
-        ) :
-          filteredSubtools.length > 0 ? (
-            filteredSubtools.map((sub) => (
-              <button
-                key={sub._id}
-                onClick={() => setSelectedSubtool(sub._id)}
-                className={`px-3 py-1.5 text-sm rounded-md border cursor-pointer ${selectedSubtool === sub._id
-                  ? "bg-blue-500 text-white"
-                  : "border-blue-400 text-blue-500 hover:bg-blue-50"
-                  }`}
-              >
-                {sub.name}
-              </button>
-            ))
-          ) : (
-            <p className="text-gray-400 text-sm">No subtools available</p>
-          )}
-      </div>
-
-      {/* Tool Links */}
-      <div className="p-6">
+      {/* Tool Links Grid */}
+      <div className="mt-4">
         {loadingLinks ? (
-          <p className="text-gray-500 text-sm">Loading tool links...</p>
-        ) :
-          selectedSubtool ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {filteredLinks.length > 0 ? (
-                filteredLinks.map((item) => (
-                  <div
-                    key={item._id}
-                    className="bg-blue-500 text-white rounded-xl shadow-lg flex flex-col"
-                  >
-                    <div className="p-4 flex justify-center items-center">
-                      {item.image?.contentType && item.image?.data ? (
-                        <img
-                          src={`data:${item.image.contentType};base64,${item.image.data}`}
-                          alt={item.name}
-                          className="w-24 h-24 object-contain"
-                        />
-                      ) : (
-                        <ImageIcon className="w-24 h-24 text-white opacity-70" />
-                      )}
-
-                    </div>
-                    <div className="bg-white text-blue-600 text-center px-2 py-1 text-xs font-medium">
-                      {item.name || "Uploaded Image"}
-                    </div>
-                    <div className="grid grid-cols-2">
-                      <button
-                        onClick={() => handleEdit(item)}
-                        className="bg-blue-600 text-white py-2 flex justify-center items-center gap-1 hover:bg-blue-700 rounded-bl-xl cursor-pointer"
-                      >
-                        <Edit size={14} /> Edit
-                      </button>
-                      <button
-                        onClick={() => handleDelete(item._id)}
-                        className="bg-pink-600 text-white py-2 flex justify-center items-center gap-1 hover:bg-pink-700 rounded-br-xl cursor-pointer"
-                      >
-                        <Trash2 size={14} /> Delete
-                      </button>
-                    </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+            {[1, 2, 3, 4].map(i => (
+              <div key={i} className="animate-pulse bg-white rounded-2xl h-56 border border-gray-100"></div>
+            ))}
+          </div>
+        ) : selectedSubtool ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+            {filteredLinks.length > 0 ? (
+              filteredLinks.map((item) => (
+                <div
+                  key={item._id}
+                  className="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-gray-100 flex flex-col overflow-hidden transition-all duration-300 transform hover:-translate-y-1 group relative"
+                >
+                  {/* Icon Area */}
+                  <div className="h-32 bg-gradient-to-br from-teal-50/50 to-[rgb(var(--brand-primary))]/10 flex justify-center items-center p-4 relative group-hover:from-teal-100/50 group-hover:to-[rgb(var(--brand-primary))]/20 transition-colors duration-500">
+                    {item.image?.contentType && item.image?.data ? (
+                      <img
+                        src={`data:${item.image.contentType};base64,${item.image.data}`}
+                        alt={item.name}
+                        className="w-16 h-16 object-contain filter drop-shadow-sm group-hover:scale-110 transition-transform duration-300"
+                      />
+                    ) : (
+                      <ImageIcon className="w-16 h-16 text-[rgb(var(--brand-primary))] opacity-40 group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />
+                    )}
+                    
+                    {/* External Link Overlay */}
+                    <a 
+                      href={item.link.startsWith('http') ? item.link : `https://${item.link}`} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="absolute top-3 right-3 bg-white/90 p-2 rounded-full shadow-sm text-gray-500 hover:text-[rgb(var(--brand-primary))] hover:bg-white opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-1 group-hover:translate-y-0"
+                      title="Open Tool"
+                    >
+                      <ExternalLink size={14} strokeWidth={2.5} />
+                    </a>
                   </div>
-                ))
-              ) : (
-                <p className="text-gray-400 text-sm">
-                  No links available for this subtool
-                </p>
-              )}
-            </div>
-          ) : (
-            <p className="text-gray-400 text-sm">Select a subtool to see links</p>
-          )}
+
+                  {/* Title Area */}
+                  <div className="p-4 flex-grow flex items-center justify-center border-t border-gray-50 bg-white">
+                    <h3 className="text-gray-800 text-sm font-bold text-center line-clamp-2 leading-snug">
+                      {item.name || "Unnamed Tool"}
+                    </h3>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="grid grid-cols-2 border-t border-gray-100 divide-x divide-gray-100 bg-gray-50/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <button
+                      onClick={() => handleEdit(item)}
+                      className="flex justify-center items-center gap-1.5 py-3 text-xs font-semibold text-gray-500 hover:text-[rgb(var(--brand-primary))] hover:bg-[rgb(var(--brand-primary))]/5 transition-colors cursor-pointer"
+                    >
+                      <Edit size={14} /> Edit
+                    </button>
+                    <button
+                      onClick={() => handleDelete(item._id)}
+                      className="flex justify-center items-center gap-1.5 py-3 text-xs font-semibold text-gray-500 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                    >
+                      <Trash2 size={14} /> Delete
+                    </button>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div className="col-span-full py-12 flex flex-col items-center justify-center bg-white rounded-2xl border border-gray-100 border-dashed">
+                <div className="bg-gray-50 p-4 rounded-full mb-3">
+                  <ImageIcon className="w-8 h-8 text-gray-300" />
+                </div>
+                <p className="text-gray-500 font-medium">No tools found in this category</p>
+                <p className="text-gray-400 text-sm mt-1">Click "Add New Tool" to create one.</p>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="py-16 flex flex-col items-center justify-center bg-white rounded-2xl border border-gray-100">
+             <div className="bg-teal-50 p-4 rounded-full mb-4">
+                <svg className="w-8 h-8 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                </svg>
+             </div>
+            <p className="text-gray-500 font-medium">Select a sub-category above to view tools</p>
+          </div>
+        )}
       </div>
     </div>
   );

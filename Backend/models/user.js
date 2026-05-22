@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import { type } from 'os';
+import { sharedConnection } from '../config/sharedDb.js';
 
 const userSchema = new mongoose.Schema({
   name: String,
@@ -107,4 +108,8 @@ userSchema.methods.comparePassword = function (plainPassword) {
 };
 
 
-export default mongoose.model('User', userSchema);
+const User = mongoose.models.User || mongoose.model('User', userSchema);
+const SharedUser = sharedConnection.models.User || sharedConnection.model('User', userSchema);
+
+export { SharedUser };
+export default User;

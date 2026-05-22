@@ -119,20 +119,20 @@ function ViewPosters() {
 
 
   return (
-    <div className="p-6">
+    <div className="p-6 max-w-7xl mx-auto">
       {/* Header */}
       <h2 className="text-2xl font-bold text-gray-800">View All Posters</h2>
-      <p className="text-gray-500 my-6 ">
+      <p className="text-gray-500 my-6">
         View your <span className="font-semibold">{activeTab}</span> Posters
       </p>
 
       {/* ✅ Dynamic Tabs */}
-      <div className="flex space-x-3 mb-6 overflow-x-auto">
+      <div className="flex space-x-3 mb-6 overflow-x-auto pb-2 scrollbar-thin">
         {categories.map((cat) => (
           <button
             key={cat._id}
             onClick={() => setActiveTab(cat.name)}
-            className={`px-5 py-2 rounded-lg font-medium transition-colors cursor-pointer ${activeTab === cat.name
+            className={`px-5 py-2 rounded-lg font-medium transition-colors cursor-pointer shrink-0 ${activeTab === cat.name
               ? "bg-blue-500 text-white"
               : "bg-blue-100 text-blue-600"
               }`}
@@ -142,144 +142,162 @@ function ViewPosters() {
         ))}
       </div>
 
-      {/* Posters Grid (same as before) */}
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+      {/* Posters Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
         {loading ? (
-          <p className="text-center text-gray-500">Loading posters...</p>
+          <p className="text-center text-gray-500 col-span-full py-12">Loading posters...</p>
         ) : filteredPosters.length > 0 ? (
           filteredPosters.map((poster) => (
-            <div key={poster._id} className="bg-white shadow rounded-lg overflow-hidden flex flex-col">
+            <div key={poster._id} className="bg-white shadow-md rounded-2xl overflow-hidden flex flex-col border border-gray-100 hover:shadow-lg transition-shadow duration-200 h-full">
               {/* Poster Image */}
-              <div className="relative w-full h-48 bg-gray-100">
+              <div className="relative w-full aspect-[4/5] bg-gray-50 overflow-hidden">
                 <img 
                   src={poster.imageUrl} 
                   alt={poster.title || "Poster"} 
                   loading="lazy"
-                  className="w-full h-48 object-cover" 
+                  className="w-full h-full object-cover transition-transform duration-300 hover:scale-105" 
                 />
               </div>
+              
               {/* Poster Title */}
-              <h1 className="text-[#5B7CFA] text-center py-2 bg-blue-50">
-                {poster.title}
-              </h1>
-              {/* Actions ... keep same Edit & Delete Modal code ... */}
-              <div className="flex p-2 gap-3">
-                <button
-                  className="flex-1 flex items-center justify-center gap-1 bg-[#5B7CFA] text-white py-1 rounded text-sm cursor-pointer"
-                  onClick={() => {
-                    setEditingPoster(poster);
-                    setNewTitle(poster.title);
-                    setIsEditOpen(true);
-                  }}
-                >
-                  <Pencil size={14} /> Edit
-                </button>
-                {isEditOpen && (
-                  <div className="fixed inset-0 bg-black/40 bg-opacity-50 flex justify-center items-center">
-                    <div className="bg-white rounded-lg shadow-lg p-6 w-116">
-                      <h2 className="text-xl font-bold text-center text-blue-600 mb-4 border-b border-blue-200">
-                        Edit Poster
-                      </h2>
-
-                      <label className="block mb-2 font-medium">
-                        Upload Poster
-                      </label>
-                      <div className="relative w-full">
-                        <input
-                          type="file"
-                          accept="image/*"
-                          onChange={(e) => setNewImage(e.target.files[0])}
-                          className="w-full border rounded p-2 pr-10 mb-3 border-[#5B7CFA] cursor-pointer"
-                        />
-                        <Upload
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5B7CFA] pointer-events-none"
-                          size={20}
-                        />
-                      </div>
-
-                      <label className="block mb-2 font-medium">
-                        Change Title
-                      </label>
-                      <input
-                        type="text"
-                        value={newTitle}
-                        onChange={(e) => setNewTitle(e.target.value)}
-                        className="w-full border rounded p-2 mb-4 border-[#5B7CFA]"
-                      />
-
-                      <div className="flex gap-6 justify-center">
-                        <button
-                          onClick={() => setIsEditOpen(false)}
-                          className="bg-pink-600 text-white px-4 py-2 rounded cursor-pointer"
-                        >
-                          Cancel
-                        </button>
-                        <button
-                          onClick={handleUpdatePoster}
-                          className="bg-[#5B7CFA] text-white px-4 py-2 rounded cursor-pointer"
-                        >
-                          Update
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                <button
-                  className="flex-1 flex items-center justify-center gap-1 bg-red-500 hover:bg-red-600 text-white py-1 rounded text-sm cursor-pointer"
-                  onClick={() => {
-                    setPosterToDelete(poster);
-                    setIsDeleteOpen(true);
-                  }}
-                >
-                  <Trash size={14} /> Delete
-                </button>
-                {isDeleteOpen && (
-                  <div className="fixed inset-0 bg-black/10 bg-opacity-50 flex justify-center items-center z-50">
-                    <div className="bg-white rounded-lg shadow-lg p-6 w-[440px] relative">
-                      {/* Close button top-right */}
-                      <button
-                        className="absolute top-3 right-3 text-gray-600 hover:text-gray-800 cursor-pointer"
-                        onClick={() => setIsDeleteOpen(false)}
-                      >
-                        ✖
-                      </button>
-
-                      <h2 className="text-xl font-bold text-center text-[#5B7CFA] mb-4 border-b border-[#5B7CFA]">
-                        Delete Poster
-                      </h2>
-                      <p className="text-center text-gray-600 mb-6">
-                        Are you sure you want to delete the poster?
-                      </p>
-
-                      {/* Action buttons */}
-                      <div className="flex justify-center gap-8">
-                        <button
-                          onClick={() => setIsDeleteOpen(false)}
-                          className="bg-pink-600 px-6 py-2 rounded text-white hover:bg-pink-700 cursor-pointer"
-                        >
-                          No
-                        </button>
-                        <button
-                          onClick={handleDeletePoster}
-                          disabled={deleting}
-                          className="border-[#5B7CFA] border px-6 py-2 rounded text-[#5B7CFA] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                        >
-                          {deleting ? "Deleting..." : "Yes"}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                )}
+              <div className="p-3 flex-grow flex flex-col justify-between">
+                <h3 className="text-gray-800 text-center font-bold text-sm line-clamp-2 mb-3">
+                  {poster.title}
+                </h3>
+                
+                {/* Actions */}
+                <div className="flex gap-2 mt-auto">
+                  <button
+                    className="flex-1 flex items-center justify-center gap-1 bg-[#5B7CFA] hover:opacity-90 text-white py-1.5 px-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors shadow-sm"
+                    onClick={() => {
+                      setEditingPoster(poster);
+                      setNewTitle(poster.title);
+                      setIsEditOpen(true);
+                    }}
+                  >
+                    <Pencil size={13} /> Edit
+                  </button>
+                  <button
+                    className="flex-1 flex items-center justify-center gap-1 bg-red-50 hover:bg-red-100 text-red-600 py-1.5 px-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors border border-red-200"
+                    onClick={() => {
+                      setPosterToDelete(poster);
+                      setIsDeleteOpen(true);
+                    }}
+                  >
+                    <Trash size={13} /> Delete
+                  </button>
+                </div>
               </div>
             </div>
           ))
         ) : (
-          <p className="text-gray-500 col-span-full text-center">
+          <p className="text-gray-500 col-span-full text-center py-12">
             No posters found in {activeTab} category
           </p>
         )}
       </div>
+
+      {/* Edit Modal (Outside Grid) */}
+      {isEditOpen && editingPoster && (
+        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex justify-center items-center z-50">
+          <div className="bg-white rounded-3xl shadow-2xl p-6 w-full max-w-md border border-gray-100 relative mx-4">
+            <button
+              onClick={() => { setIsEditOpen(false); setNewImage(null); }}
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer text-lg"
+            >
+              ✖
+            </button>
+
+            <h2 className="text-xl font-bold text-center text-blue-600 mb-6 pb-2 border-b border-blue-100">
+              Edit Poster
+            </h2>
+
+            <div className="space-y-4">
+              <div>
+                <label className="block mb-2 text-sm font-bold text-gray-500 uppercase ml-1">
+                  Upload Poster Image
+                </label>
+                <div className="relative w-full">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => setNewImage(e.target.files[0])}
+                    className="w-full border border-gray-200 rounded-xl p-2.5 pr-10 text-sm focus:ring-2 focus:ring-blue-500 outline-none cursor-pointer"
+                  />
+                  <Upload
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-blue-500 pointer-events-none"
+                    size={20}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block mb-2 text-sm font-bold text-gray-500 uppercase ml-1">
+                  Poster Title
+                </label>
+                <input
+                  type="text"
+                  value={newTitle}
+                  onChange={(e) => setNewTitle(e.target.value)}
+                  className="w-full border border-gray-200 rounded-xl p-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-4 mt-8 justify-end">
+              <button
+                onClick={() => { setIsEditOpen(false); setNewImage(null); }}
+                className="px-5 py-2 rounded-xl text-gray-500 font-bold hover:bg-gray-100 transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleUpdatePoster}
+                className="px-5 py-2 bg-[#5B7CFA] hover:opacity-90 text-white font-bold rounded-xl transition-colors shadow-md cursor-pointer"
+              >
+                Update
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Modal (Outside Grid) */}
+      {isDeleteOpen && posterToDelete && (
+        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex justify-center items-center z-50">
+          <div className="bg-white rounded-3xl shadow-2xl p-6 w-full max-w-sm border border-gray-100 relative mx-4">
+            <button
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
+              onClick={() => setIsDeleteOpen(false)}
+            >
+              ✖
+            </button>
+
+            <h2 className="text-xl font-bold text-center text-[#5B7CFA] mb-4 pb-2 border-b border-blue-100">
+              Delete Poster
+            </h2>
+            <p className="text-center text-gray-600 mb-8 font-medium">
+              Are you sure you want to delete this poster?
+            </p>
+
+            <div className="flex justify-end gap-3">
+              <button
+                onClick={() => setIsDeleteOpen(false)}
+                className="px-5 py-2 rounded-xl text-gray-500 font-bold hover:bg-gray-100 transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleDeletePoster}
+                disabled={deleting}
+                className="px-5 py-2 bg-red-50 hover:bg-red-600 text-white font-bold rounded-xl transition-colors shadow-md cursor-pointer disabled:opacity-50"
+              >
+                {deleting ? "Deleting..." : "Delete"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

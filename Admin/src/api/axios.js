@@ -21,7 +21,8 @@ instance.interceptors.request.use(
 instance.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response && (error.response.status === 401 || error.response.status === 403)) {
+    const isLoginRequest = error.config && error.config.url && error.config.url.includes("/auth/login");
+    if (error.response && (error.response.status === 401 || error.response.status === 403) && !isLoginRequest) {
       localStorage.removeItem("accessToken");
       window.location.href = `${window.location.origin}/`;
     }

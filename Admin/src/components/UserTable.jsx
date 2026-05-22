@@ -899,7 +899,7 @@ useEffect(() => {
             style={{ width: "100%", borderRadius: 16 }}  // ✅ 300px area
           >
 
-            <table className="min-w-full border-gray-200 shadow-lg rounded-2xl mb-64">
+            <table className="min-w-full border-gray-200 shadow-lg rounded-2xl">
               <thead className="bg-[rgb(var(--brand-primary))] text-white">
                 {table.getHeaderGroups().map((headerGroup) => (
                   <tr key={headerGroup.id} className="h-12.5">
@@ -935,32 +935,47 @@ useEffect(() => {
               </thead>
 
               <tbody className="bg-white divide-y divide-gray-200">
-                {table.getRowModel().rows.map((row) => (
-                  <tr key={row.id} className="hover:bg-gray-50">
-                    {row.getVisibleCells().map((cell) => {
-                      let stickyClass = "";
-                      if (cell.column.id === "profile_pic") {
-                        stickyClass = "sticky left-0 z-10 bg-white w-16";
-                      } else if (cell.column.id === "name") {
-                        stickyClass = "sticky left-16 z-10 bg-white min-w-[100px] sm:min-w-[140px] md:min-w-[160px]";
-                      }
-
-                      return (
-                        <td key={cell.id} className={`px-4 py-2 text-sm text-gray-700 whitespace-nowrap ${stickyClass}`}>
-                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                        </td>
-
-                      );
-                    })}
+                {table.getRowModel().rows.length === 0 ? (
+                  <tr>
+                    <td
+                      colSpan={table.getHeaderGroups()[0]?.headers?.length || 10}
+                      className="px-6 py-12 text-center text-gray-500 font-medium bg-gray-50/50"
+                    >
+                      <div className="flex flex-col items-center justify-center gap-2">
+                        <span className="text-3xl">📭</span>
+                        <span className="text-base text-gray-500 font-semibold">No data available</span>
+                        <span className="text-xs text-gray-400">There are no records matching the criteria.</span>
+                      </div>
+                    </td>
                   </tr>
-                ))}
+                ) : (
+                  table.getRowModel().rows.map((row) => (
+                    <tr key={row.id} className="hover:bg-gray-50">
+                      {row.getVisibleCells().map((cell) => {
+                        let stickyClass = "";
+                        if (cell.column.id === "profile_pic") {
+                          stickyClass = "sticky left-0 z-10 bg-white w-16";
+                        } else if (cell.column.id === "name") {
+                          stickyClass = "sticky left-16 z-10 bg-white min-w-[100px] sm:min-w-[140px] md:min-w-[160px]";
+                        }
+
+                        return (
+                          <td key={cell.id} className={`px-4 py-2 text-sm text-gray-700 whitespace-nowrap ${stickyClass}`}>
+                            {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                          </td>
+
+                        );
+                      })}
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
           </SimpleBar>
-          <div className="flex items-center justify-center w-full mt-4 gap-4 absolute bottom-[150px]">
+          <div className="flex items-center justify-center w-full mt-6 mb-4 gap-4">
             {/* Prev button */}
             <button
-              onClick={() => fetchUsers(page - 1)}
+              onClick={() => fetchUsers(page - 1, globalFilter)}
               disabled={page === 1 || isLoading}
               className="px-3 py-1 border rounded disabled:opacity-50 cursor-pointer"
             >
@@ -979,7 +994,7 @@ useEffect(() => {
                   return (
                     <button
                       key={p}
-                      onClick={() => fetchUsers(p)}
+                      onClick={() => fetchUsers(p, globalFilter)}
                       className={`px-3 py-1 border rounded ${page === p ? "bg-[rgb(var(--brand-primary))] text-white" : "bg-white"
                         }`}
                     >
@@ -1002,7 +1017,7 @@ useEffect(() => {
 
             {/* Next button */}
             <button
-              onClick={() => fetchUsers(page + 1)}
+              onClick={() => fetchUsers(page + 1, globalFilter)}
               disabled={page === totalPages || isLoading}
               className="px-3 py-1 border rounded disabled:opacity-50 cursor-pointer"
             >

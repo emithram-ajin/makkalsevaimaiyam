@@ -1,6 +1,6 @@
 import express from "express";
 const router = express.Router();
-import User from '../models/user.js';
+import User, { SharedUser } from '../models/user.js';
 import bcrypt from "bcryptjs";
 import dotenv from "dotenv";
 import jwt from "jsonwebtoken";
@@ -13,6 +13,7 @@ import fs from "fs";
 import path from "path";
 import { adminNotification as Notification } from "../models/adminNotification.js";
 import Staff from "../models/staff.js";
+import Trainer from "../models/training.js"; // Assuming trainer model exists
 import { extractLatLng } from "../services/parseLocation.js";
 import { sendWelcomeEmail } from "../services/sendWelcome.js";
 
@@ -242,8 +243,18 @@ router.post("/login", async (req, res) => {
             return res.status(400).json({ success: false, message: "Enter both phone number and password" })
         }
 
-        const user = await User.findOne({ mobile }).select("-profile_pic");
+        let user = await SharedUser.findOne({ mobile }).select("-profile_pic");
+        if (!user) {
+            user = await User.findOne({ mobile }).select("-profile_pic");
+        }
         if (!user) return res.status(400).json({ success: false, message: "Invalid phone number" });
+
+        if (user.role === "trainer") {
+            return res.status(403).json({
+                success: false,
+                message: "Trainer login is only supported on the main Emitram portal. Please log in there."
+            });
+        }
 
         // Verify password
         const isMatch = await user.comparePassword(password);

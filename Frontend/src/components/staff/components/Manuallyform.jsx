@@ -121,7 +121,7 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
       const response = await api.get("/staff/getall", { params: { role: "Staff", status: "active" } });
       setStaff(response.data.staffs);
       if (editMode && user.bdo) {
-        const matchedBDO = response.data.staffs.find((e) => e.userid === user.bdo._id);
+        const matchedBDO = response.data.staffs.find((e) => String(e.userid) === String(user.bdo?.userid || user.bdo?._id || user.bdo));
         if (matchedBDO) {
           setSelectedBDO(matchedBDO);
         }

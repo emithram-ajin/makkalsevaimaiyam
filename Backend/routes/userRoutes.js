@@ -113,7 +113,7 @@ router.get("/getAll", verifyStaffAdmin, async (req, res) => {
       filter.packageName = { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" };
       totalUsers = await SharedUser.countDocuments(filter);
       users = await SharedUser.find(filter)
-        .populate("bdo", "name email mobile role")
+        .populate({ path: "bdo", model: SharedUser })
         .select("-activeSessions -active_services -profile_pic -agreement")
         .sort({ created_at: -1 })
         .skip(skip)
@@ -121,14 +121,14 @@ router.get("/getAll", verifyStaffAdmin, async (req, res) => {
     } else if (!status) {
       // Combine local (active/inactive) and shared pending (new) users
       const localUsersPromise = User.find(filter)
-        .populate("bdo", "name email mobile role")
+        .populate({ path: "bdo", model: SharedUser })
         .select("-activeSessions -active_services -profile_pic -agreement");
 
       const pendingFilter = { ...filter, status: "new", packageName: { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" } };
       delete pendingFilter.status;
 
       const pendingUsersPromise = SharedUser.find(pendingFilter)
-        .populate("bdo", "name email mobile role")
+        .populate({ path: "bdo", model: SharedUser })
         .select("-activeSessions -active_services -profile_pic -agreement");
 
       const [localUsers, pendingUsers] = await Promise.all([localUsersPromise, pendingUsersPromise]);
@@ -140,7 +140,7 @@ router.get("/getAll", verifyStaffAdmin, async (req, res) => {
     } else {
       totalUsers = await User.countDocuments(filter);
       users = await User.find(filter)
-        .populate("bdo", "name email mobile role")
+        .populate({ path: "bdo", model: SharedUser })
         .select("-activeSessions -active_services -profile_pic -agreement")
         .sort({ created_at: -1 })
         .skip(skip)

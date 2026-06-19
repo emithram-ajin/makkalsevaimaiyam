@@ -88,11 +88,10 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ease-in-out ${
-        scrolled
+      className={`fixed left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ease-in-out ${scrolled
           ? "top-2 w-[95%] lg:w-[90%] max-w-7xl bg-white shadow-xl rounded-3xl py-1"
           : "top-4 w-[95%] lg:w-[90%] max-w-7xl bg-white rounded-3xl py-1"
-      }`}
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 md:h-20">
@@ -106,7 +105,7 @@ export default function Navbar() {
               <img
                 src="/digimithramlogo.png"
                 alt="DigiMitram Logo"
-                className="h-10 md:h-12 w-auto object-contain"
+                className={`transition-all duration-500 w-auto object-contain  ${scrolled ? "h-12 md:h-12" : "h-14 md:h-16"}`}
               />
             </NavLink>
           </div>
@@ -120,10 +119,9 @@ export default function Navbar() {
                   to={item.path}
                   onClick={(e) => handleNavClick(e, item)}
                   className={() =>
-                    `text-[14px] lg:text-[15px] font-bold uppercase tracking-wider transition-colors duration-200 ${
-                      activeSection === item.label
-                        ? "text-[rgb(var(--brand-primary))] font-extrabold"
-                        : "text-gray-700 hover:text-[rgb(var(--brand-primary))]"
+                    `text-[14px] lg:text-[15px] font-bold uppercase tracking-wider transition-colors duration-200 ${activeSection === item.label
+                      ? "text-[rgb(var(--brand-primary))] font-extrabold"
+                      : "text-gray-700 hover:text-[rgb(var(--brand-primary))]"
                     }`
                   }
                 >
@@ -186,9 +184,8 @@ export default function Navbar() {
 
       {/* Mobile menu dropdown */}
       <div
-        className={`md:hidden overflow-hidden transition-all duration-300 ${
-          menuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-        }`}
+        className={`md:hidden overflow-hidden transition-all duration-300 ${menuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+          }`}
       >
         <div className="px-4 pt-2 pb-6 space-y-2 bg-white border-t border-gray-100 shadow-xl">
           {navItems.map((item) => (
@@ -197,10 +194,9 @@ export default function Navbar() {
               to={item.path}
               onClick={(e) => handleNavClick(e, item)}
               className={() =>
-                `block px-3 py-3 rounded-md text-base font-bold uppercase tracking-wide ${
-                  activeSection === item.label
-                    ? "text-[rgb(var(--brand-primary))] bg-blue-50"
-                    : "text-gray-700 hover:text-[rgb(var(--brand-primary))] hover:bg-gray-50"
+                `block px-3 py-3 rounded-md text-base font-bold uppercase tracking-wide ${activeSection === item.label
+                  ? "text-[rgb(var(--brand-primary))] bg-blue-50"
+                  : "text-gray-700 hover:text-[rgb(var(--brand-primary))] hover:bg-gray-50"
                 }`
               }
             >

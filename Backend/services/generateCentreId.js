@@ -43,7 +43,7 @@ export async function generateCentreId(state, district, number = null, packageNa
         if (lastUser.length > 0) {
             nextNumber = lastUser[0].num + 1;
         } else {
-            nextNumber = 3000;
+            nextNumber = 4250;
         }
     }
 

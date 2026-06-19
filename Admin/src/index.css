@@ -28,30 +28,30 @@
 
 .hide-scrollbar {
   -ms-overflow-style: none;
-  scrollbar-width: none;     
+  scrollbar-width: none;
 }
 
 /* SimpleBar customizations */
 .simplebar-scrollbar:before {
-  background: #5B7CFA !important; /* blue thumb */
+  background: #5B7CFA !important;
+  /* blue thumb */
   border-radius: 6px;
 }
 
 /* Horizontal track height */
 .simplebar-track.simplebar-horizontal {
-  left: 45% !important;   /* gap on left */
-  right: 45% !important;  /* gap on right */
+  left: 8px !important;
+  /* small padding from edges */
+  right: 8px !important;
   height: 10px;
   background: #ddd;
   border-radius: 10px;
+  bottom: -15px !important;
+  /* position at the bottom of the table container */
 }
 
 /* light track background so green pops */
 .simplebar-track {
   background: #f2f2f2;
   border-radius: 8px;
-}
-/* Control bar length */
-.simplebar-track.simplebar-horizontal {
-  bottom: 230px !important;
 }

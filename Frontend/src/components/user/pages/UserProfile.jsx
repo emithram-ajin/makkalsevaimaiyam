@@ -25,6 +25,7 @@ import {
   X,
   Globe,
   Info,
+  ShieldPlus,
 } from "lucide-react";
 import { CheckBadgeIcon } from "@heroicons/react/24/solid";
 import { useNavigate } from "react-router-dom";
@@ -65,8 +66,42 @@ const Userprofile = ({ Click }) => {
   const [resolving, setResolving] = useState(false);
   const [resolvedCoords, setResolvedCoords] = useState(null);
   const [isInfoModalOpen, setIsInfoModalOpen] = useState(false);
+  const [isFetchingLocation, setIsFetchingLocation] = useState(false);
 
 
+
+  const handleFetchLiveLocation = () => {
+    if (!navigator.geolocation) {
+      toast.error("Geolocation is not supported by your browser");
+      return;
+    }
+    setIsFetchingLocation(true);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setResolvedCoords({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude
+        });
+        setMapLink("");
+        toast.success("Live Location Fetched! 🎯");
+        setIsFetchingLocation(false);
+      },
+      (error) => {
+        console.error("Error fetching location:", error);
+        if (error.code === error.PERMISSION_DENIED) {
+          toast.error("Location access denied. Please click the site settings icon in your URL bar and allow location access.");
+        } else if (error.code === error.POSITION_UNAVAILABLE) {
+          toast.error("Device location is turned off. Please enable location services in your system settings and try again.");
+        } else if (error.code === error.TIMEOUT) {
+          toast.error("Location request timed out. Please check your signal or try again.");
+        } else {
+          toast.error("An unknown error occurred while fetching location.");
+        }
+        setIsFetchingLocation(false);
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+    );
+  };
 
   const handleResolveLocation = async () => {
     if (!mapLink.trim()) return toast.warn("Please paste a link first");
@@ -569,6 +604,32 @@ const Userprofile = ({ Click }) => {
                     Example: https://maps.app.goo.gl/xxxx or https://www.google.com/maps/...
                   </p>
                 )}
+                
+                <div className="flex items-center gap-4 my-3">
+                  <div className="flex-1 h-px bg-gray-200"></div>
+                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">OR</span>
+                  <div className="flex-1 h-px bg-gray-200"></div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <button
+                    type="button"
+                    onClick={handleFetchLiveLocation}
+                    disabled={isFetchingLocation}
+                    className={`w-full py-3 rounded-2xl text-xs font-bold uppercase transition-all shadow-sm flex items-center justify-center gap-2
+                      ${isFetchingLocation ? 'bg-gray-100 text-gray-400' : 'bg-blue-50 text-blue-600 border border-blue-200 hover:bg-blue-100 active:scale-[0.98] cursor-pointer'}`}
+                  >
+                    {isFetchingLocation ? (
+                      <ClipLoader size={16} color="#9ca3af" />
+                    ) : (
+                      <MapPin size={16} />
+                    )}
+                    {isFetchingLocation ? "Fetching Location..." : "Use My Current Live Location"}
+                  </button>
+                  <p className="text-[10px] text-gray-400 font-medium text-center leading-tight">
+                    <span className="text-orange-500 font-bold">Note:</span> Only use this if you are currently physically at your shop.
+                  </p>
+                </div>
               </div>
 
               <div className="bg-teal-50 p-4 rounded-2xl border border-teal-100 flex gap-3">

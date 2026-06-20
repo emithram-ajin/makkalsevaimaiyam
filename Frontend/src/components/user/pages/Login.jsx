@@ -113,11 +113,11 @@ export default function Login() {
             <div className="absolute top-[20%] right-[10%] w-[30%] h-[30%] rounded-full bg-blue-400/10 blur-[100px] animate-pulse" style={{ animationDelay: '2s' }}></div>
 
             <ToastContainer position="top-right" autoClose={3000} />
-            
+
             <div className="relative z-10 w-full max-w-md px-6 flex flex-col justify-center h-full">
                 {/* Logo & Header */}
                 <div className="text-center mb-6">
-                    <div 
+                    <div
                         onClick={() => navigate("/")}
                         className="inline-block cursor-pointer transform hover:scale-105 transition-transform duration-300"
                     >

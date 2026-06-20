@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { NavLink, useNavigate, useLocation } from "react-router-dom";
+import { NavLink, useNavigate, useLocation, href } from "react-router-dom";
 
 export default function Navbar() {
   const navItems = [
@@ -7,6 +7,8 @@ export default function Navbar() {
     { label: "About", path: "/about", id: "about-section" },
     { label: "Services", path: "/services", id: "services-section" },
     { label: "Contact", path: "/contact", id: "contact-section" },
+    { label: "Courses", href: "https://community.digimitram.com/" },
+
   ];
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -89,8 +91,8 @@ export default function Navbar() {
   return (
     <nav
       className={`fixed left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ease-in-out ${scrolled
-          ? "top-2 w-[95%] lg:w-[90%] max-w-7xl bg-white shadow-xl rounded-3xl py-1"
-          : "top-4 w-[95%] lg:w-[90%] max-w-7xl bg-white rounded-3xl py-1"
+        ? "top-2 w-[95%] lg:w-[90%] max-w-7xl bg-white shadow-xl rounded-3xl py-1"
+        : "top-4 w-[95%] lg:w-[90%] max-w-7xl bg-white rounded-3xl py-1"
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -113,21 +115,33 @@ export default function Navbar() {
           {/* Desktop nav */}
           <div className="hidden md:flex items-center justify-center flex-1">
             <div className="flex space-x-6 lg:space-x-10">
-              {navItems.map((item) => (
-                <NavLink
-                  key={item.label}
-                  to={item.path}
-                  onClick={(e) => handleNavClick(e, item)}
-                  className={() =>
-                    `text-[14px] lg:text-[15px] font-bold uppercase tracking-wider transition-colors duration-200 ${activeSection === item.label
-                      ? "text-[rgb(var(--brand-primary))] font-extrabold"
-                      : "text-gray-700 hover:text-[rgb(var(--brand-primary))]"
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
+              {navItems.map((item) =>
+                item.href ? (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[14px] lg:text-[15px] font-bold uppercase tracking-wider text-gray-700 hover:text-[rgb(var(--brand-primary))]"
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <NavLink
+                    key={item.label}
+                    to={item.path}
+                    onClick={(e) => handleNavClick(e, item)}
+                    className={() =>
+                      `text-[14px] lg:text-[15px] font-bold uppercase tracking-wider ${activeSection === item.label
+                        ? "text-[rgb(var(--brand-primary))] font-extrabold"
+                        : "text-gray-700 hover:text-[rgb(var(--brand-primary))]"
+                      }`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                )
+              )}
             </div>
           </div>
 
@@ -188,21 +202,37 @@ export default function Navbar() {
           }`}
       >
         <div className="px-4 pt-2 pb-6 space-y-2 bg-white border-t border-gray-100 shadow-xl">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.label}
-              to={item.path}
-              onClick={(e) => handleNavClick(e, item)}
-              className={() =>
-                `block px-3 py-3 rounded-md text-base font-bold uppercase tracking-wide ${activeSection === item.label
+          {navItems.map((item) =>
+            item.href ? (
+              <a
+                key={item.label}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`block px-3 py-3 rounded-md text-base font-bold uppercase tracking-wide ${activeSection === item.label
                   ? "text-[rgb(var(--brand-primary))] bg-blue-50"
                   : "text-gray-700 hover:text-[rgb(var(--brand-primary))] hover:bg-gray-50"
-                }`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
+                  }`}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </a>
+            ) : (
+              <NavLink
+                key={item.label}
+                to={item.path}
+                onClick={(e) => handleNavClick(e, item)}
+                className={() =>
+                  `block px-3 py-3 rounded-md text-base font-bold uppercase tracking-wide ${activeSection === item.label
+                    ? "text-[rgb(var(--brand-primary))] bg-blue-50"
+                    : "text-gray-700 hover:text-[rgb(var(--brand-primary))] hover:bg-gray-50"
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            )
+          )}
 
           <button
             onClick={() => {

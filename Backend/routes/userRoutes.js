@@ -262,7 +262,7 @@ router.put("/update/:id", verifyUser, cloudinaryUpload.single("profile_pic"), as
     }
     if (typeof req.body.location === "string") {
       try {
-        updateData.location = JSON.parse(location);
+        updateData.location = JSON.parse(req.body.location);
       } catch (e) {
         return res.status(400).json({
           success: false,
@@ -270,10 +270,10 @@ router.put("/update/:id", verifyUser, cloudinaryUpload.single("profile_pic"), as
         });
       }
     }
-    // ✅ Parse location JSON if string
+    // ✅ Parse proof JSON if string
     if (typeof req.body.proof === "string") {
       try {
-        updateData.proof = JSON.parse(proof);
+        updateData.proof = JSON.parse(req.body.proof);
       } catch (e) {
         return res.status(400).json({
           success: false,

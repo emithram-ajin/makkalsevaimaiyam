@@ -7,6 +7,27 @@ import User from "../models/user.js";
 import { fileURLToPath } from 'url';
 
 
+let transporter;
+function getTransporter() {
+  if (!transporter) {
+    transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASS,
+      },
+    });
+    transporter.verify((err, success) => {
+      if (err) {
+        console.error("SMTP transporter initialization failed:", err);
+      } else {
+        console.log("SMTP transporter ready");
+      }
+    });
+  }
+  return transporter;
+}
+
 export async function sendWelcomeEmail(userId) {
   try {
     // 1. Fetch user
@@ -37,37 +58,21 @@ export async function sendWelcomeEmail(userId) {
     // 5. Save PDF
     const pdfBytes = await pdfDoc.save();
 
-    // 6. Create mail transporter
-    let transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: `${process.env.EMAIL_USER}`,
-        pass: `${process.env.EMAIL_PASS}`,
-      },
-    });
-
-    await new Promise((resolve, reject) => {
-      transporter.verify((err, success) => {
-        if (err) {
-          console.log("SMTP error:", err);
-          reject(err);
-        } else {
-          console.log("SMTP ready:", success);
-          resolve(success);
-        }
-      });
-    });
+    // 6. Get mail transporter
+    const mailTransporter = getTransporter();
 
 
 
     const __filename = fileURLToPath(import.meta.url);
     const __dirname = path.dirname(__filename);
     const logoPath = path.join(__dirname, "../uploads/digimithramlogo.png");
-    const hero = path.join(__dirname, "../uploads/emailer.png")
+    const hero = path.join(__dirname, "../uploads/hero.png")
     const phone = path.join(__dirname, "../uploads/phone.png")
     const facebook = path.join(__dirname, "../uploads/facebook.png")
     const instagram = path.join(__dirname, "../uploads/instagram.png")
     const youtube = path.join(__dirname, "../uploads/youtube.png")
+    const dashboard = path.join(__dirname, "../uploads/dashboard.png")
+
 
 
 
@@ -124,8 +129,8 @@ export async function sendWelcomeEmail(userId) {
 
     <!-- Hero -->
     <tr>
-      <td align="center">
-        <img src="cid:hero" width="100%" style="display:block; max-width:100%; height:auto;" alt="Hero Image">
+      <td align="center" style="padding:0 24px;">
+        <img src="cid:hero" width="100%" style="display:block; max-width:100%; height:auto; border-radius:8px;" alt="Hero Image">
       </td>
     </tr>
 
@@ -192,44 +197,244 @@ export async function sendWelcomeEmail(userId) {
     </tr>
     <!-- App + Training card -->
     <tr>
-      <td style="padding:0 24px 24px;">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f8fafc; border-radius:12px;">
-          <tr>
-            <td style="padding:18px;">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
-                <tr>
-                  <!-- Phone image -->
-                  <td width="40%" style="padding:6px; text-align:center;">
-                    <img src="cid:phone" width="200" alt="Digimitram App" style="display:block; border:0; border-radius:12px; max-width:100%; height:auto;">
-                  </td>
-                  <!-- Text -->
-                  <td width="60%"style="padding:6px; color:#4b5563; font-size:15px; line-height:22px;">
-                    <p style="margin:0 0 10px; color:#6b7280; font-weight:600;">
-                      Additionally, to enhance your experience and provide seamless access to our resources, we invite you to:
-                    </p>
-                    <p style="margin:0 0 8px;">
-                      <span style="display:inline-block; width:14px; height:14px; background:#E2F1EC; color:#10b981; border-radius:50%; text-align:center; line-height:20px; font-size:10px; margin-right:6px;">✓</span>
-                      <a href="https://course.eservicetraining.com/web/login" target="_blank" style="color:#2563eb; text-decoration:none;">Access our exclusive training portal</a>
-                    </p>
-                    <p style="margin:0 0 10px;">
-                      <span style="display:inline-block; width:14px; height:14px; background:#E2F1EC; color:#10b981; border-radius:50%; text-align:center; line-height:20px; font-size:10px; margin-right:6px;">✓</span>
-                      Download our free mobile application
-                    </p>
-                    <p style="margin:8px 0 12px;">
-                      <a href="https://apps.apple.com/us/app/eservice-training-app/id6740231765" target="_blank" style="display:inline-block; padding:8px 12px; background:#404040; color:#ffffff; text-decoration:none; border-radius:10px; font-weight:500; font-size:12px;">App Store</a>
-                      <a href="https://play.google.com/store/apps/details?id=com.tagmango.eservicetrainingacademy" target="_blank" style="display:inline-block; padding:8px 12px; background:#404040; color:#ffffff; text-decoration:none; border-radius:10px; font-weight:500; font-size:12px;">Google Play</a>
-                    </p>
-                    <p style="margin:0; font-size:14px; color:#6b7280;">
-                      You can log in to both the portal and mobile app using your registered mobile number and immediately begin your online training to familiarize yourself with our services and processes.
-                    </p>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>
+    <td style="padding:0 24px 24px;">
+    <table
+      role="presentation"
+      width="100%"
+      cellspacing="0"
+      cellpadding="0"
+      border="0"
+      style="
+        background:#f8fafc;
+        border-radius:12px;
+      "
+    >
+      <tr>
+        <td style="padding:24px;">
+
+          <table
+            role="presentation"
+            width="100%"
+            cellspacing="0"
+            cellpadding="0"
+            border="0"
+          >
+            <tr>
+
+              <!-- Dashboard Image -->
+              <td
+                width="48%"
+                valign="middle"
+                align="center"
+                style="padding-right:20px;"
+              >
+                <img
+                  src="cid:dashboard"
+                  alt="DigiMitram Dashboard"
+                  width="340"
+                  style="
+                    display:block;
+                    width:100%;
+                    max-width:340px;
+                    height:auto;
+                    border:0;
+                    border-radius:12px;
+                  "
+                >
+              </td>
+
+              <!-- Content -->
+              <td
+                width="52%"
+                valign="top"
+                style="
+                  font-family:Arial,sans-serif;
+                  color:#4b5563;
+                "
+              >
+
+                <h2
+                  style="
+                    margin:0 0 10px;
+                    font-size:28px;
+                    line-height:34px;
+                    color:#111827;
+                    font-weight:700;
+                  "
+                >
+                  Welcome to DigiMitram
+                </h2>
+
+                <div
+                  style="
+                    width:60px;
+                    height:3px;
+                    background:#2563eb;
+                    margin-bottom:16px;
+                  "
+                ></div>
+
+                <p
+                  style="
+                    margin:0 0 18px;
+                    font-size:15px;
+                    line-height:24px;
+                    color:#6b7280;
+                  "
+                >
+                  Your franchise is active and ready to begin.
+                </p>
+
+                <p style="margin:0 0 10px;font-size:15px;color:#374151;">
+                  • Access the Training Portal
+                </p>
+
+                <p style="margin:0 0 10px;font-size:15px;color:#374151;">
+                  • Complete Your Onboarding
+                </p>
+
+                <p style="margin:0 0 10px;font-size:15px;color:#374151;">
+                  • Explore Available Services
+                </p>
+
+                <p style="margin:0 0 20px;font-size:15px;color:#374151;">
+                  • Start Serving Customers
+                </p>
+
+                <table
+                  cellpadding="0"
+                  cellspacing="0"
+                  border="0"
+                >
+                  <tr>
+                    <td
+                      bgcolor="#2563eb"
+                      style="border-radius:8px;"
+                    >
+                      <a
+                        href="https://community.digimitram.com/"
+                        target="_blank"
+                        style="
+                          display:inline-block;
+                          padding:12px 22px;
+                          color:#ffffff;
+                          text-decoration:none;
+                          font-size:14px;
+                          font-weight:600;
+                        "
+                      >
+                        Access Training Portal
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+
+              </td>
+
+            </tr>
+          </table>
+
+          <!-- Stats Bar -->
+          <table
+            role="presentation"
+            width="100%"
+            cellspacing="0"
+            cellpadding="0"
+            border="0"
+            style="
+              margin-top:24px;
+              background:#ffffff;
+              border-radius:10px;
+            "
+          >
+            <tr>
+
+              <td
+                align="center"
+                style="padding:16px;"
+              >
+                <div
+                  style="
+                    font-size:24px;
+                    font-weight:700;
+                    color:#2563eb;
+                  "
+                >
+                  100+
+                </div>
+
+                <div
+                  style="
+                    font-size:13px;
+                    color:#6b7280;
+                  "
+                >
+                  Digital Services
+                </div>
+              </td>
+
+              <td
+                align="center"
+                style="
+                  padding:16px;
+                  border-left:1px solid #e5e7eb;
+                "
+              >
+                <div
+                  style="
+                    font-size:24px;
+                    font-weight:700;
+                    color:#10b981;
+                  "
+                >
+                  Expert
+                </div>
+
+                <div
+                  style="
+                    font-size:13px;
+                    color:#6b7280;
+                  "
+                >
+                  Training
+                </div>
+              </td>
+
+              <td
+                align="center"
+                style="
+                  padding:16px;
+                  border-left:1px solid #e5e7eb;
+                "
+              >
+                <div
+                  style="
+                    font-size:24px;
+                    font-weight:700;
+                    color:#2563eb;
+                  "
+                >
+                  Dedicated
+                </div>
+
+                <div
+                  style="
+                    font-size:13px;
+                    color:#6b7280;
+                  "
+                >
+                  Support
+                </div>
+              </td>
+
+            </tr>
+          </table>
+
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>
 
     <!-- What Happens Next -->
     <tr>
@@ -305,7 +510,7 @@ export async function sendWelcomeEmail(userId) {
 `
 
     // 8. Send email with attachment
-    await transporter.sendMail({
+    await mailTransporter.sendMail({
       from: '"DigiMithram" <digimitramofficial@gmail.com>',
       to: email,
       subject: "🎉 Welcome Kit",
@@ -327,9 +532,9 @@ export async function sendWelcomeEmail(userId) {
           cid: 'hero',
         },
         {
-          filename: 'phone.png',
-          path: phone,
-          cid: 'phone',
+          filename: 'dashboard.png',
+          path: dashboard,
+          cid: 'dashboard',
         },
         {
           filename: 'facebook.png',

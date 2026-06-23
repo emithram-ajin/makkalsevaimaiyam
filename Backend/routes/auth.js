@@ -1,7 +1,7 @@
 import express from "express";
 import bcrypt from "bcryptjs";
 import nodemailer from "nodemailer";
-import User from "../models/user.js";
+import User, { SharedUser } from "../models/user.js";
 import dotenv from "dotenv";
 
 dotenv.config();
@@ -23,7 +23,10 @@ const transporter = nodemailer.createTransport({
 router.post("/forgot-password", async (req, res) => {
     try {
         const { mobile } = req.body;
-        const user = await User.findOne({ mobile, role: "admin" });
+        let user = await SharedUser.findOne({ mobile, role: "admin" });
+        if (!user) {
+            user = await User.findOne({ mobile, role: "admin" });
+        }
 
         if (!user) {
             return res.status(404).json({ success: false, message: "Admin not found" });
@@ -74,7 +77,10 @@ router.post("/verify-otp", (req, res) => {
 router.post("/reset-password", async (req, res) => {
     try {
         const { mobile, newPassword } = req.body;
-        const user = await User.findOne({ mobile, role: "admin" });
+        let user = await SharedUser.findOne({ mobile, role: "admin" });
+        if (!user) {
+            user = await User.findOne({ mobile, role: "admin" });
+        }
 
         if (!user) {
             return res.status(404).json({ success: false, message: "Admin not found" });

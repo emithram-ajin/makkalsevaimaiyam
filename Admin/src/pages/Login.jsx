@@ -30,7 +30,7 @@ export default function Login() {
         setLoading(true);
         try {
             const res = await api.post(
-                `/auth/login`,
+                `/auth/admin-login`,
                 { mobile, password },
                 {
                     headers: {

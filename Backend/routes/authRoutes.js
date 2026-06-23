@@ -236,6 +236,41 @@ router.put("/change-status/:id", verifyAdmin,
     }
 );
 
+router.post("/admin-login", async (req, res) => {
+    try {
+        const { mobile, password } = req.body;
+        if (!mobile || !password) {
+            return res.status(400).json({ success: false, message: "Enter both phone number and password" });
+        }
+
+        let user = await SharedUser.findOne({ mobile, role: "admin" }).select("-profile_pic");
+        if (!user) {
+            user = await User.findOne({ mobile, role: "admin" }).select("-profile_pic");
+        }
+        if (!user) return res.status(400).json({ success: false, message: "Invalid admin phone number" });
+
+        // Verify password
+        const isMatch = await user.comparePassword(password);
+        if (!isMatch) return res.status(400).json({ success: false, message: "Invalid password" });
+
+        // Generate token
+        const token = jwt.sign(
+            { id: user._id, mobile: user.mobile, role: user.role },
+            process.env.JWT_SECRET || "your_secret_key",
+            { expiresIn: "7d" } // Token valid for 7 days
+        );
+        if (user.activeSessions.length >= user.maxLogins) {
+            user.activeSessions.shift(); // removes first (oldest) session
+        }
+        // Push new session
+        user.activeSessions.push({ token, createdAt: new Date() });
+        await user.save();
+        res.json({ success: true, message: "Admin Login Successfull", accessToken: token, role: user.role, user });
+    } catch (err) {
+        res.status(500).json({ success: false, message: err.message });
+    }
+});
+
 router.post("/login", async (req, res) => {
     try {
         const { mobile, password } = req.body;
@@ -243,9 +278,9 @@ router.post("/login", async (req, res) => {
             return res.status(400).json({ success: false, message: "Enter both phone number and password" })
         }
 
-        let user = await SharedUser.findOne({ mobile }).select("-profile_pic");
+        let user = await SharedUser.findOne({ mobile, role: { $ne: "admin" } }).select("-profile_pic");
         if (!user) {
-            user = await User.findOne({ mobile }).select("-profile_pic");
+            user = await User.findOne({ mobile, role: { $ne: "admin" } }).select("-profile_pic");
         }
         if (!user) return res.status(400).json({ success: false, message: "Invalid phone number" });
 
@@ -445,15 +480,20 @@ router.post("/sendwelcomekit", async (req, res) => {
             return res.status(400).json({ success: false, message: "User ID is required" });
         }
 
-        const result = await sendWelcomeEmail(userId);
-
-        if (!result.success) {
-            return res.status(500).json({ success: false, message: result.error });
-        }
+        // Trigger welcome email asynchronously in the background
+        sendWelcomeEmail(userId).then(result => {
+            if (!result.success) {
+                console.error("Background welcome kit sending failed for user:", userId, result.error);
+            } else {
+                console.log("Background welcome kit sent successfully for user:", userId);
+            }
+        }).catch(err => {
+            console.error("Error in background welcome kit execution for user:", userId, err);
+        });
 
         res.status(200).json({
             success: true,
-            message: result.message,
+            message: "Welcome kit sending initiated in background",
         });
     } catch (error) {
         console.error("Error in /sendwelcome-kit:", error);

@@ -12,13 +12,13 @@ const testimonials = [
     name: "Sumesh A S ",
     role: "Franchise Owner",
     text: "Training and support are very helpful. Even without prior experience, I was able to manage all services",
-    image: "/testimonial2.png"
+    image: "/testimonials5.jpeg"
   },
   {
     name: "Jyothi V Pillai",
     role: "Franchise Owner",
     text: "Good income opportunity with continuous support. Customers trust our center for all digital and government services.",
-    image: "/testimonial3.png"
+    image: "/testimonials4.jpeg"
   },
 ];
 

@@ -1001,36 +1001,43 @@ router.put("/reset-password", verifyUser, async (req, res) => {
     const { oldPassword, newPassword, confirmPassword } = req.body;
 
     if (!oldPassword || !newPassword || !confirmPassword) {
-      return res.status(400).json({ message: "All fields are required" });
+      return res.status(400).json({ success: false, message: "All fields are required" });
     }
 
     if (newPassword !== confirmPassword) {
-      return res.status(400).json({ message: "Passwords do not match" });
+      return res.status(400).json({ success: false, message: "Passwords do not match" });
     }
 
     if (newPassword.length < 8) {
-      return res.status(400).json({ message: "Password must be at least 8 characters" });
+      return res.status(400).json({ success: false, message: "Password must be at least 8 characters" });
     }
 
-    const admin = await User.findById(req.user._id);
-    if (!admin) {
-      return res.status(404).json({ message: "Admin not found" });
+    let userModel = User;
+    let user = await User.findById(req.user._id);
+    if (!user) {
+      user = await SharedUser.findById(req.user._id);
+      userModel = SharedUser;
     }
 
-    const isMatch = await bcrypt.compare(oldPassword, admin.password);
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" });
+    }
+
+    const isMatch = await bcrypt.compare(oldPassword, user.password);
     if (!isMatch) {
-      return res.status(400).json({ message: "Old password is incorrect" });
+      return res.status(400).json({ success: false, message: "Old password is incorrect" });
     }
 
-    const hashed = await bcrypt.hash(newPassword, 10)
-    admin.password = hashed;
-    await admin.save();
+    const salt = await bcrypt.genSalt(10);
+    const hashed = await bcrypt.hash(newPassword.trim(), salt);
+
+    await userModel.findByIdAndUpdate(req.user._id, { password: hashed });
 
     return res.json({ success: true, message: "Password updated successfully" });
   }
   catch (err) {
     console.error(err);
-    return res.status(500).json({ message: "Server error", error: err.message });
+    return res.status(500).json({ success: false, message: "Server error", error: err.message });
   }
 });
 

@@ -78,17 +78,20 @@ router.post("/reset-password", async (req, res) => {
     try {
         const { mobile, newPassword } = req.body;
         let user = await SharedUser.findOne({ mobile, role: "admin" });
+        let userModel = SharedUser;
         if (!user) {
             user = await User.findOne({ mobile, role: "admin" });
+            userModel = User;
         }
 
         if (!user) {
             return res.status(404).json({ success: false, message: "Admin not found" });
         }
 
-        const hashed = await bcrypt.hash(newPassword, 10);
-        user.password = hashed;
-        await user.save();
+        const salt = await bcrypt.genSalt(10);
+        const hashed = await bcrypt.hash(newPassword.trim(), salt);
+
+        await userModel.findByIdAndUpdate(user._id, { password: hashed });
 
         delete otpStore[mobile]; // clear OTP
 

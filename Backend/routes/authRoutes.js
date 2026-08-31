@@ -18,6 +18,8 @@ import { extractLatLng } from "../services/parseLocation.js";
 import { sendWelcomeEmail } from "../services/sendWelcome.js";
 
 
+import { hashPassword, updateUserPassword } from "../utils/passwordHelper.js";
+
 const storage = multer.memoryStorage();
 const upload = multer({ storage: storage });
 dotenv.config();
@@ -162,8 +164,7 @@ router.put("/change-status/:id", verifyAdmin,
 
             let hashedPassword;
             if (password) {
-                const salt = await bcrypt.genSalt(10);
-                hashedPassword = await bcrypt.hash(password, salt);
+                hashedPassword = await hashPassword(password);
             }
             // ✅ Parse location JSON if string
             if (typeof proof === "string") {
@@ -206,7 +207,12 @@ router.put("/change-status/:id", verifyAdmin,
             }
 
             // ✅ Fetch user first
-            const user = await User.findById(req.params.id);
+            let user = await User.findById(req.params.id);
+            let userModel = User;
+            if (!user) {
+                user = await SharedUser.findById(req.params.id);
+                userModel = SharedUser;
+            }
             if (!user) {
                 return res.status(404).json({ success: false, message: "User not found" });
             }
@@ -221,12 +227,17 @@ router.put("/change-status/:id", verifyAdmin,
                 await financeRecord.save();
             }
 
-            // ✅ Update user
-            const updatedUser = await User.findByIdAndUpdate(
+            // ✅ Update user in matching collection
+            const updatedUser = await userModel.findByIdAndUpdate(
                 req.params.id,
                 updateData,
                 { new: true, runValidators: true }
             ).select("-profile_pic");
+
+            // Also update password in both collections if password was updated
+            if (password) {
+                await updateUserPassword(req.params.id, password);
+            }
 
             res.json({ success: true, message: "User approved successfully", user: updatedUser });
 
@@ -243,14 +254,18 @@ router.post("/admin-login", async (req, res) => {
             return res.status(400).json({ success: false, message: "Enter both phone number and password" });
         }
 
-        let user = await SharedUser.findOne({ mobile, role: "admin" }).select("-profile_pic");
+        const cleanMobile = mobile.trim();
+        const cleanPassword = password.trim();
+
+        // Check local User DB first for active admins, then SharedUser
+        let user = await User.findOne({ mobile: cleanMobile, role: "admin" }).select("-profile_pic");
         if (!user) {
-            user = await User.findOne({ mobile, role: "admin" }).select("-profile_pic");
+            user = await SharedUser.findOne({ mobile: cleanMobile, role: "admin" }).select("-profile_pic");
         }
         if (!user) return res.status(400).json({ success: false, message: "Invalid admin phone number" });
 
         // Verify password
-        const isMatch = await user.comparePassword(password);
+        const isMatch = await user.comparePassword(cleanPassword);
         if (!isMatch) return res.status(400).json({ success: false, message: "Invalid password" });
 
         // Generate token
@@ -278,9 +293,13 @@ router.post("/login", async (req, res) => {
             return res.status(400).json({ success: false, message: "Enter both phone number and password" })
         }
 
-        let user = await SharedUser.findOne({ mobile, role: { $ne: "admin" } }).select("-profile_pic");
+        const cleanMobile = mobile.trim();
+        const cleanPassword = password.trim();
+
+        // Check local User DB first (active users), then SharedUser
+        let user = await User.findOne({ mobile: cleanMobile, role: { $ne: "admin" } }).select("-profile_pic");
         if (!user) {
-            user = await User.findOne({ mobile, role: { $ne: "admin" } }).select("-profile_pic");
+            user = await SharedUser.findOne({ mobile: cleanMobile, role: { $ne: "admin" } }).select("-profile_pic");
         }
         if (!user) return res.status(400).json({ success: false, message: "Invalid phone number" });
 
@@ -292,7 +311,7 @@ router.post("/login", async (req, res) => {
         }
 
         // Verify password
-        const isMatch = await user.comparePassword(password);
+        const isMatch = await user.comparePassword(cleanPassword);
         if (!isMatch) return res.status(400).json({ success: false, message: "Invalid password" });
 
         if (user.role !== "admin" && user.status !== "active") {

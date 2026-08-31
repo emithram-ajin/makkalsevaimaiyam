@@ -18,6 +18,7 @@ import { upload as cloudinaryUpload } from "../middlewares/upload.js";
 import cloudinary from "../config/cloudinary.js";
 import { validatePhone } from "../utils/phone.js";
 import { validateId } from "../utils/id.js";
+import { updateUserPassword } from "../utils/passwordHelper.js";
 
 const router = express.Router();
 // Set a 5MB limit for staff uploads
@@ -113,7 +114,7 @@ router.post(
         name,
         mobile,
         email,
-        password,
+        password: password.trim(),
         remarks,
         ...(parsedLocation && {
           location: {
@@ -304,6 +305,10 @@ router.put(
       }
 
       await user.save();
+
+      if (password) {
+        await updateUserPassword(userId, password);
+      }
 
       // ✅ Find staff document
       const staff = await Staff.findOne({ user: userId });

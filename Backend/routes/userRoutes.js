@@ -19,6 +19,7 @@ import puppeteer from "puppeteer";
 import Training from "../models/training.js";
 import { extractLatLng } from "../services/parseLocation.js";
 import { sendWelcomeEmail } from "../services/sendWelcome.js";
+import { hashPassword, updateUserPassword } from "../utils/passwordHelper.js";
 
 const router = express.Router();
 const storage = multer.memoryStorage();
@@ -306,18 +307,19 @@ router.put("/change-password/:id", verifyUser, async (req, res) => {
     if (req.user.role !== "admin" && req.user._id.toString() !== id) {
       return res.status(403).json({ success: false, message: "Not authorized to update this user" });
     }
-    const salt = await bcrypt.genSalt(10);
-    const hased = await bcrypt.hash(password.trim(), salt);
+    if (!password) {
+      return res.status(400).json({ success: false, message: "Password is required" });
+    }
 
-    const updatedUser = await User.findByIdAndUpdate(id, { password: hased }, { new: true }).select("-profile_pic");
+    const { success, updatedUser } = await updateUserPassword(id, password);
 
-    if (!updatedUser) {
+    if (!success || !updatedUser) {
       return res.status(404).json({ success: false, message: "User not found" });
     }
 
     res.json({
       success: true,
-      message: "User updated successfully",
+      message: "User password updated successfully",
       user: updatedUser
     });
 
@@ -554,8 +556,7 @@ router.post("/new-user", verifyStaffAdmin, cloudinaryUpload.single("profile_pic"
 
     let hashedPassword;
     if (password) {
-      const salt = await bcrypt.genSalt(10);
-      hashedPassword = await bcrypt.hash(password, salt);
+      hashedPassword = await hashPassword(password);
     }
     let loc = undefined
     if (location_link) {
@@ -602,6 +603,8 @@ router.post("/new-user", verifyStaffAdmin, cloudinaryUpload.single("profile_pic"
       // Save to Local DB directly
       const newUser = new User(userData);
       savedUser = await newUser.save();
+      // Clean up any stale pending entry with same mobile from SharedUser
+      await SharedUser.deleteMany({ mobile });
     }
 
     if (franchise_fee) {
@@ -1023,15 +1026,12 @@ router.put("/reset-password", verifyUser, async (req, res) => {
       return res.status(404).json({ success: false, message: "User not found" });
     }
 
-    const isMatch = await bcrypt.compare(oldPassword, user.password);
+    const isMatch = await bcrypt.compare(oldPassword.trim(), user.password);
     if (!isMatch) {
       return res.status(400).json({ success: false, message: "Old password is incorrect" });
     }
 
-    const salt = await bcrypt.genSalt(10);
-    const hashed = await bcrypt.hash(newPassword.trim(), salt);
-
-    await userModel.findByIdAndUpdate(req.user._id, { password: hashed });
+    await updateUserPassword(req.user._id, newPassword);
 
     return res.json({ success: true, message: "Password updated successfully" });
   }
@@ -1386,8 +1386,7 @@ router.put("/update-user/:id", verifyUser, cloudinaryUpload.single("profile_pic"
     }
     let hashedPassword;
     if (password) {
-      const salt = await bcrypt.genSalt(10);
-      hashedPassword = await bcrypt.hash(password, salt);
+      hashedPassword = await hashPassword(password);
     }
 
     // ✅ Build update object dynamically
@@ -1418,6 +1417,10 @@ router.put("/update-user/:id", verifyUser, cloudinaryUpload.single("profile_pic"
       }
     } else if (location_link === "") {
       updateData.location_link = null;
+    }
+
+    if (password) {
+      await updateUserPassword(id, password);
     }
 
     // ✅ Fetch user first

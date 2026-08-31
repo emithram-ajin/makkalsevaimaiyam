@@ -77,23 +77,23 @@ router.post("/verify-otp", (req, res) => {
 router.post("/reset-password", async (req, res) => {
     try {
         const { mobile, newPassword } = req.body;
-        let user = await SharedUser.findOne({ mobile, role: "admin" });
-        let userModel = SharedUser;
+        if (!mobile || !newPassword) {
+            return res.status(400).json({ success: false, message: "Mobile and new password are required" });
+        }
+
+        const cleanMobile = mobile.trim();
+        let user = await User.findOne({ mobile: cleanMobile, role: "admin" });
         if (!user) {
-            user = await User.findOne({ mobile, role: "admin" });
-            userModel = User;
+            user = await SharedUser.findOne({ mobile: cleanMobile, role: "admin" });
         }
 
         if (!user) {
             return res.status(404).json({ success: false, message: "Admin not found" });
         }
 
-        const salt = await bcrypt.genSalt(10);
-        const hashed = await bcrypt.hash(newPassword.trim(), salt);
+        await updateUserPassword(cleanMobile, newPassword);
 
-        await userModel.findByIdAndUpdate(user._id, { password: hashed });
-
-        delete otpStore[mobile]; // clear OTP
+        delete otpStore[cleanMobile]; // clear OTP
 
         res.json({ success: true, message: "Password reset successful" });
     } catch (error) {

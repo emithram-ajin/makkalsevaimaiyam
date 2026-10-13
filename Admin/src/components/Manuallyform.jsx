@@ -9,7 +9,7 @@ import ImageCropper from "./ImageCropper";
 import { sanitizeIdForType, validateIdForType } from "../utils/id";
 import { Listbox, ListboxButton, ListboxOption, ListboxOptions, Transition } from "@headlessui/react";
 import DatePicker from "react-datepicker";
-import CustomCalendar from "./CustomCalendar"; 
+import CustomCalendar from "./CustomCalendar";
 import "react-datepicker/dist/react-datepicker.css";
 
 // Modern upward-opening custom select
@@ -30,8 +30,8 @@ const CustomSelect = ({ value, onChange, name, options, placeholder = "Select an
         disabled={disabled}
         onClick={() => !disabled && setOpen((p) => !p)}
         className={`w-full flex items-center justify-between rounded-lg border px-3 py-2 text-sm sm:text-base text-left transition-all focus:outline-none ${disabled ? "border-gray-200 bg-gray-50 text-gray-400 cursor-not-allowed"
-            : open ? "border-blue-500 ring-1 ring-blue-500 bg-white cursor-pointer"
-              : "border-blue-400 bg-white hover:border-blue-500 cursor-pointer"}`}
+          : open ? "border-blue-500 ring-1 ring-blue-500 bg-white cursor-pointer"
+            : "border-blue-400 bg-white hover:border-blue-500 cursor-pointer"}`}
       >
         <span className={sel && sel.value !== "" ? "text-gray-800" : "text-gray-400"}>
           {sel && sel.value !== "" ? sel.label : placeholder}
@@ -47,9 +47,9 @@ const CustomSelect = ({ value, onChange, name, options, placeholder = "Select an
                 type="button"
                 onClick={() => pick(opt.value)}
                 className={`w-full text-left px-4 py-2.5 text-sm transition-colors flex items-center gap-2 ${String(value) === String(opt.value)
-                    ? "bg-blue-50 text-blue-700 font-semibold"
-                    : opt.value === "" ? "text-gray-400 hover:bg-gray-50"
-                      : "text-gray-700 hover:bg-blue-50 hover:text-blue-700"}`}
+                  ? "bg-blue-50 text-blue-700 font-semibold"
+                  : opt.value === "" ? "text-gray-400 hover:bg-gray-50"
+                    : "text-gray-700 hover:bg-blue-50 hover:text-blue-700"}`}
               >
                 {String(value) === String(opt.value) && opt.value !== "" && (
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0 inline-block"></span>
@@ -102,7 +102,9 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
     packageName: "",
     trainingScheduled: "false",
     address1: "",
-    address2: ""
+    address2: "",
+    posterNumber: "",
+    posterPlace: ""
   });
   const [resolving, setResolving] = useState(false);
   const [resolvedCoords, setResolvedCoords] = useState(null);
@@ -287,6 +289,8 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
     data.append("address1", formData.address1 || "");
     data.append("address2", formData.address2 || "");
     data.append("maxLogins", formData.maxLogins || 2);
+    data.append("posterNumber", formData.posterNumber || "");
+    data.append("posterPlace", formData.posterPlace || "");
 
     if (formData.proof_type !== "" && formData.proof_data !== "") {
       const proof = {
@@ -367,6 +371,8 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
       region: user.region || "",
       address1: user.location?.address1 || "",
       address2: user.location?.address2 || "",
+      posterNumber: user.posterNumber || "",
+      posterPlace: user.posterPlace || ""
 
     })
     setSelectedState(user.location.state)
@@ -396,6 +402,8 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
     data.append("region", formData.region || "");
     data.append("trainingScheduled", formData.trainingScheduled === "true");
     data.append("maxLogins", formData.maxLogins || 2);
+    data.append("posterNumber", formData.posterNumber || "");
+    data.append("posterPlace", formData.posterPlace || "");
     if (activeMode) {
       data.append("status", "active");
       data.append("password", formData.password || "")
@@ -470,7 +478,9 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
       proof_data: "",
       packageName: "",
       region: "",
-      trainingScheduled: "false"
+      trainingScheduled: "false",
+      posterNumber: "",
+      posterPlace: ""
     });
     setSelectedState("");
     setSelectedDistrict("");
@@ -965,6 +975,70 @@ const Manuallyform = ({ editMode = false, user = null, closefn = () => { }, acti
             placeholder="Enter comments"
             className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
+        </div>
+
+        {/* Poster Information */}
+        <div className="lg:col-span-2 mt-4 pt-4 border-t border-gray-200">
+          <h3 className="text-base sm:text-lg font-semibold text-teal-700 uppercase mb-3">
+            Poster Information
+          </h3>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+            {/* Poster Number */}
+            <div className="w-full">
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Poster Number
+              </label>
+              <input
+                type="text"
+                name="posterNumber"
+                value={formData.posterNumber}
+                onChange={handleChange}
+                placeholder="Enter poster contact number"
+                className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500 bg-white"
+              />
+              <p className="text-xs text-gray-500 mt-1">
+                If empty, the user's registered phone number will be used automatically.
+              </p>
+              <div className="mt-2 text-xs p-2.5 rounded-lg bg-blue-50/80 border border-blue-100 text-blue-900">
+                <span className="font-semibold block">
+                  Current poster number: {formData.posterNumber?.trim() ? formData.posterNumber.trim() : (formData.mobile || "N/A")}
+                </span>
+                <span className="text-gray-600">
+                  {formData.posterNumber?.trim()
+                    ? "Using custom poster number."
+                    : "Using user's registered phone number because no custom poster number is configured."}
+                </span>
+              </div>
+            </div>
+
+            {/* Poster Place */}
+            <div className="w-full">
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Poster Place
+              </label>
+              <input
+                type="text"
+                name="posterPlace"
+                value={formData.posterPlace}
+                onChange={handleChange}
+                placeholder="Enter poster place/location"
+                className="w-full rounded-lg border border-blue-400 px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-1 focus:ring-blue-500 bg-white"
+              />
+              <p className="text-xs text-gray-500 mt-1">
+                If empty, the user's existing place/location will be used automatically.
+              </p>
+              <div className="mt-2 text-xs p-2.5 rounded-lg bg-blue-50/80 border border-blue-100 text-blue-900">
+                <span className="font-semibold block">
+                  Current poster place: {formData.posterPlace?.trim() ? formData.posterPlace.trim() : (formData.place || "N/A")}
+                </span>
+                <span className="text-gray-600">
+                  {formData.posterPlace?.trim()
+                    ? "Using custom poster place."
+                    : "Using user's existing place because no custom poster place is configured."}
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Address + Upload Section */}

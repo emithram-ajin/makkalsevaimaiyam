@@ -33,9 +33,51 @@ const posterRouter = express.Router();
  */
 function wrapText(text, maxChars = 25) {
   if (!text) return [];
-  const regex = new RegExp(`(.{1,${maxChars}})(\\s|$)`, "g");
-  return text.match(regex) || [];
+  const lines = [];
+
+  const words = text.split(/\s+/);
+
+  let currentLine = "";
+
+
+  for (let word of words) {
+    while (word.length > 0) {
+      const spaceLeft = maxChars - currentLine.length - (currentLine ? 1 : 0);
+
+      if (word.length <= spaceLeft) {
+        currentLine = currentLine ? currentLine + " " + word : word;
+        break; // Word is completely added
+      } else {
+        if (currentLine !== "") {
+          lines.push(currentLine);
+          currentLine = "";
+        } else {
+          // Word itself is longer than maxChars
+          let breakIndex = word.lastIndexOf(",", maxChars - 1);
+          if (breakIndex !== -1) {
+            currentLine = word.substring(0, breakIndex + 1);
+            lines.push(currentLine);
+            word = word.substring(breakIndex + 1);
+            currentLine = "";
+          } else {
+            // Hard break
+            currentLine = word.substring(0, maxChars);
+            lines.push(currentLine);
+            word = word.substring(maxChars);
+            currentLine = "";
+          }
+        }
+      }
+    }
+  }
+
+  if (currentLine) {
+    lines.push(currentLine);
+  }
+
+  return lines;
 }
+
 
 // Escape XML special chars to safely embed user text into SVG
 function escapeXml(unsafe) {
@@ -96,11 +138,57 @@ async function generateFullPoster(
 
 
   // --- Wrap address into tspans
-  const wrappedAddress = wrapText(userInfo.address || "Unknown Address", 30);
+  let addressFontSize = 22;
+  let addressLineHeight = 26;
+  let maxAddressChars = 35;
+  let wrappedAddress = wrapText(userInfo.address || "Unknown Address", maxAddressChars);
+
+  if (wrappedAddress.length > 3) {
+    addressFontSize = 18;
+    addressLineHeight = 22;
+    maxAddressChars = 45;
+    wrappedAddress = wrapText(userInfo.address || "Unknown Address", maxAddressChars);
+  }
+
+  const addressTotalHeight = wrappedAddress.length * addressLineHeight;
+  const addressStartY = 110 + (90 - addressTotalHeight) / 2 + addressFontSize * 0.8;
+
   let addressTspans = "";
   wrappedAddress.forEach((line, i) => {
-    addressTspans += `<tspan x="${metadata.width - 430}" dy="${i === 0 ? 0 : 26}">${escapeXml(line.trim())}</tspan>`;
+    addressTspans += `<tspan x="${metadata.width - 430}" dy="${i === 0 ? 0 : addressLineHeight}">${line.trim()}</tspan>`;
   });
+
+  const placeText = userInfo.place || "Unknown Place";
+  let placeFontSize = 36;
+
+  let placeLineHeight = 42;
+  let maxPlaceChars = 20;
+
+  if (placeText.length > 20) {
+    placeFontSize = 26;
+    placeLineHeight = 32;
+    maxPlaceChars = 28;
+  }
+
+  let wrappedPlace = wrapText(placeText, maxPlaceChars);
+
+  if (wrappedPlace.length > 3) {
+    placeFontSize = 20;
+    placeLineHeight = 26;
+    maxPlaceChars = 38;
+    wrappedPlace = wrapText(placeText, maxPlaceChars);
+  }
+
+  const placeTotalHeight = wrappedPlace.length * placeLineHeight;
+  const placeY = (110 - placeTotalHeight) / 2 + placeFontSize * 0.8;
+
+  let placeTspans = "";
+  const placeX = metadata.width - 400; // Give more width space on the right
+
+  wrappedPlace.forEach((line, i) => {
+    placeTspans += `<tspan x="${placeX}" dy="${i === 0 ? 0 : placeLineHeight}">${line.trim()}</tspan>`;
+  });
+
 
   // --- Footer (logo + © + user info)
   const footerHeight = 200;
@@ -153,7 +241,7 @@ async function generateFullPoster(
       <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
       <circle cx="12" cy="10" r="3"/>
     </svg>
-    <text x="${metadata.width - 240}" y="160" font-size="22" font-family="Arial" fill="white" font-weight="bold">
+    <text x="${metadata.width - 430}" y="${addressStartY}" font-size="${addressFontSize}" font-family="Arial" fill="white" font-weight="bold">
       ${addressTspans}
     </text>
   </svg>
@@ -278,21 +366,35 @@ posterRouter.get("/poster/full/:id", async (req, res) => {
     }
 
     const user = await User.findById(userId);
-    
+
     const capitalize = (str) => {
       if (!str) return "";
       return str.charAt(0).toUpperCase() + str.slice(1);
     };
 
-    const place = capitalize(user?.location?.place);
+    const rawPlaceFallback = user?.location?.place || user?.place || "";
+    const effectivePlaceRaw = (user?.posterPlace && user.posterPlace.trim())
+      ? user.posterPlace.trim()
+      : rawPlaceFallback;
+
+    const place = capitalize(effectivePlaceRaw);
     const district = capitalize(user?.location?.district);
     const state = capitalize(user?.location?.state);
 
     const text = place || "NO_place";
 
+    const effectivePhone = (user?.posterNumber && user.posterNumber.trim())
+      ? user.posterNumber.trim()
+      : (user?.mobile || user?.phone || "N/A");
+
+    let addressParts = [];
+    if (place) addressParts.push(place);
+    if (district) addressParts.push(district);
+    if (state) addressParts.push(state);
+
     const userInfo = {
-      address: `${place || "Unknown Place"}, ${district || "Unknown District"}, ${state || "Unknown State"}`,
-      phone: user?.mobile || "N/A",
+      address: addressParts.length > 0 ? addressParts.join(", ") : "Unknown Address",
+      phone: effectivePhone,
       place: place || "Location Not Found",
     };
 
@@ -378,7 +480,7 @@ posterRouter.put("/posters/:id", verifyAdmin, upload.single("image"), async (req
 posterRouter.delete("/posters/:id", verifyAdmin, async (req, res) => {
   try {
     const poster = await PosterSchema.findById(req.params.id);
-    
+
     if (!poster) {
       return res.status(404).json({ success: false, message: "Poster not found" });
     }

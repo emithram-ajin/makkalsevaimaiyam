@@ -186,14 +186,14 @@ router.put("/approve/:id", verifyAdmin, async (req, res) => {
     const userData = pendingUser.toObject();
     delete userData._id;
     userData.status = "active";
-    
+
     // Regenerate centre_id based on the local DB's actual active users count during approval
     if (userData.region === "india") {
       userData.centre_id = await generateCentreId(userData.location.state, userData.location.district, null, userData.packageName);
     } else {
       userData.centre_id = await generateGccCentreId(userData.address1, userData.address2, null, userData.packageName);
     }
-    
+
     const newUser = new User(userData);
     await newUser.save();
 
@@ -238,6 +238,9 @@ router.put("/update/:id", verifyUser, cloudinaryUpload.single("profile_pic"), as
 
     }
     restrictedFields.forEach(field => delete updateData[field]);
+
+    if (typeof updateData.posterNumber === "string") updateData.posterNumber = updateData.posterNumber.trim();
+    if (typeof updateData.posterPlace === "string") updateData.posterPlace = updateData.posterPlace.trim();
 
     // ✅ Parse location link if provided as a string (URL)
     if (req.body.location_link && typeof req.body.location_link === "string") {
@@ -419,7 +422,7 @@ router.get("/get/:id", verifyStaffAdmin, async (req, res) => {
       user.location.district = capitalize(user.location.district);
       user.location.state = capitalize(user.location.state);
     }
-    
+
     res.status(200).send({ success: true, message: "Successfully fetched", user })
   }
   catch (err) {
@@ -562,7 +565,7 @@ router.post("/new-user", verifyStaffAdmin, cloudinaryUpload.single("profile_pic"
     if (location_link) {
       loc = await extractLatLng(location_link);
     }
-    
+
     const isPending = req.user.role !== "admin" && packageName !== "emitram";
 
     // ✅ Build new user data
@@ -591,7 +594,9 @@ router.post("/new-user", verifyStaffAdmin, cloudinaryUpload.single("profile_pic"
       trainingScheduled,
       region: region || "india",
       address1: address1 || undefined,
-      address2: address2 || undefined
+      address2: address2 || undefined,
+      posterNumber: typeof req.body.posterNumber === "string" ? req.body.posterNumber.trim() : "",
+      posterPlace: typeof req.body.posterPlace === "string" ? req.body.posterPlace.trim() : ""
     };
 
     let savedUser;
@@ -1358,7 +1363,8 @@ router.put("/update-user/:id", verifyUser, cloudinaryUpload.single("profile_pic"
     let {
       name, location, mobile, email, source, expiry_date,
       franchise_fee, bdo, secondary_mobile, remarks,
-      maxLogins, address, package_feature, location_link, proof, status, password, packageName, trainingScheduled
+      maxLogins, address, package_feature, location_link, proof, status, password, packageName, trainingScheduled,
+      posterNumber, posterPlace
     } = req.body;
 
     // ✅ Parse location if sent as string
@@ -1406,7 +1412,9 @@ router.put("/update-user/:id", verifyUser, cloudinaryUpload.single("profile_pic"
       package_feature,
       proof,
       packageName,
-      trainingScheduled
+      trainingScheduled,
+      posterNumber: posterNumber !== undefined ? (typeof posterNumber === "string" ? posterNumber.trim() : posterNumber) : undefined,
+      posterPlace: posterPlace !== undefined ? (typeof posterPlace === "string" ? posterPlace.trim() : posterPlace) : undefined
     };
     if (status) updateData.status = status
     if (password) updateData.password = hashedPassword
@@ -1625,8 +1633,8 @@ router.get("/profile-export/:id", verifyStaffAdmin, async (req, res) => {
       .replace("{{propic}}", user.cloudinaryProfileUrl
         ? `<img src="${user.cloudinaryProfileUrl}" alt="Profile Pic"/>`
         : user.profile_pic?.data
-        ? `<img src="data:${user.profile_pic.contentType};base64,${user.profile_pic.data.toString('base64')}" alt="Profile Pic"/>`
-        : `<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRD41FVYIkCGUt1NV9V6FZ1vZx3NdcCK0QQPA&s" alt="Profile Pic"/>`)
+          ? `<img src="data:${user.profile_pic.contentType};base64,${user.profile_pic.data.toString('base64')}" alt="Profile Pic"/>`
+          : `<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRD41FVYIkCGUt1NV9V6FZ1vZx3NdcCK0QQPA&s" alt="Profile Pic"/>`)
       .replace("{{name}}", user.name || "N/A")
       .replace("{{address_line1}}", user.location.place || user.address || "N/A")
       .replace("{{address_line2}}", fullAddressLine2 || "N/A")
@@ -1696,9 +1704,9 @@ router.post("/resolve-location", verifyUser, async (req, res) => {
 
     const coordinates = await extractLatLng(url);
     if (!coordinates) {
-      return res.status(400).json({ 
-        success: false, 
-        message: "Could not extract coordinates from this link. Try a different link or manual entry." 
+      return res.status(400).json({
+        success: false,
+        message: "Could not extract coordinates from this link. Try a different link or manual entry."
       });
     }
 
@@ -1712,15 +1720,15 @@ router.post("/resolve-location", verifyUser, async (req, res) => {
 router.get("/get-map-data", verifyStaffAdmin, async (req, res) => {
   try {
     const locations = await User.find({
-      location_link: { $exists: true, $ne: null }, 
-      role: "user" 
+      location_link: { $exists: true, $ne: null },
+      role: "user"
     })
-    .select("_id name mobile location location_link centre_id cloudinaryProfileUrl status");
+      .select("_id name mobile location location_link centre_id cloudinaryProfileUrl status");
 
-    return res.status(200).json({ 
-      success: true, 
-      message: "Advanced map data fetched", 
-      locations 
+    return res.status(200).json({
+      success: true,
+      message: "Advanced map data fetched",
+      locations
     });
   }
   catch (err) {

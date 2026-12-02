@@ -77,7 +77,7 @@ const Importform = () => {
         <>
             {/* Instructions */}
             <p className="text-sm text-gray-600 mb-6 text-center">
-                Import CSV of Customers and enroll them into DigiMitram. <br />
+                Import CSV of Customers and enroll them into Makkal Sevai Maiyam. <br />
                 <a
                     href="/dummy.csv"
                     download="dummy.csv"

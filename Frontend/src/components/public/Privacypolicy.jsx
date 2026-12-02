@@ -25,7 +25,7 @@ function Privacypolicy() {
 
             {/* Introduction Paragraph */}
             <p className="text-sm sm:text-base lg:text-lg text-black">
-              This Privacy Policy explains how digimitram.com ("we,") collects, uses, and discloses information about you when you use our website, mobile applications, and other online services (collectively, the "Services").
+              This Privacy Policy explains how Makkal Sevai Maiyam ("we,") collects, uses, and discloses information about you when you use our website, mobile applications, and other online services (collectively, the "Services").
             </p>
 
             {/* Section 1 */}
@@ -140,7 +140,7 @@ function Privacypolicy() {
                 8. Contact Us
               </h2>
               <p className="text-sm sm:text-base lg:text-lg text-black">
-                If you have any questions about this Privacy Policy, please contact us at digimitramcare@gmail.com.
+                If you have any questions about this Privacy Policy, please contact us at makkalsevaimaiyam.official@gmail.com.
               </p>
             </div>
           </div>

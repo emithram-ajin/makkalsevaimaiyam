@@ -77,7 +77,7 @@ const Importform = () => {
         <div className="bg-white rounded-xl p-4 sm:p-6 lg:p-8">
             {/* Instructions */}
             <p className="text-sm text-gray-600 mb-6 text-center">
-                Import CSV of Customers and enroll them into Digimithram. <br />
+                Import CSV of Customers and enroll them into Makkal Sevai Maiyam. <br />
                 <a
                     href="/dummy.csv"
                     download="dummy.csv"

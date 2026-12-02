@@ -87,7 +87,7 @@ const Customers = () => {
     {
       accessorFn: (row) => {
         const name = row.user?.name || "";
-        return name.includes("-") ? name.split("-")[0].toUpperCase() : "EMITRAM";
+        return name.includes("-") ? name.split("-")[0].toUpperCase() : "MSM";
       },
       id: "portal",
       header: "Portal",

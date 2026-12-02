@@ -7,7 +7,7 @@ export default function Navbar() {
     { label: "About", path: "/about", id: "about-section" },
     { label: "Services", path: "/services", id: "services-section" },
     { label: "Contact", path: "/contact", id: "contact-section" },
-    { label: "Courses", href: "https://community.digimitram.com/" },
+    { label: "Courses", href: "https://makkalsevaimaiyam.in/" },
 
   ];
 
@@ -106,7 +106,7 @@ export default function Navbar() {
             >
               <img
                 src="/digimithramlogo.png"
-                alt="DigiMitram Logo"
+                alt="Makkal Sevai Maiyam Logo"
                 className={`transition-all duration-500 w-auto object-contain  ${scrolled ? "h-12 md:h-12" : "h-14 md:h-16"}`}
               />
             </NavLink>

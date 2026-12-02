@@ -48,7 +48,7 @@ export default function Login() {
                     setTimeout(() => {
                         navigate("/admin")
                     }, 1500);
-                }else{
+                } else {
                     toast.warn("You are not a Admin");
                 }
             } else {
@@ -68,15 +68,15 @@ export default function Login() {
             <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-indigo-50 rounded-full blur-3xl opacity-50"></div>
 
             <ToastContainer position="top-right" autoClose={3000} />
-            
+
             <div className="w-full max-w-md px-4 relative z-10">
                 <div className="bg-white p-8 sm:p-10 rounded-3xl shadow-[0_20px_50px_rgba(8_112_184_0.1)] border border-gray-100">
                     {/* Logo & Header */}
                     <div className="flex flex-col items-center mb-10">
                         <div className="mb-6 p-3 bg-blue-50 rounded-2xl">
-                            <img 
-                                src="/images/digimithramlogo.png" 
-                                alt="DigiMithram" 
+                            <img
+                                src="/images/digimithramlogo.png"
+                                alt="Makkal Sevai Maiyam"
                                 className="h-16 w-auto object-contain"
                             />
                         </div>
@@ -162,7 +162,7 @@ export default function Login() {
 
                     <div className="mt-8 pt-8 border-t border-gray-50 text-center">
                         <p className="text-gray-400 text-xs">
-                            &copy; {new Date().getFullYear()} DigiMithram. All rights reserved.
+                            &copy; {new Date().getFullYear()} Makkal Sevai Maiyam. All rights reserved.
                         </p>
                     </div>
                 </div>

@@ -1,28 +1,20 @@
 import codes from './stateDistrictCodes.json' with { type: "json" };
 import User from '../models/user.js';
 
-export async function generateGccCentreId(state, district, number = null, packageName) {
-    if (!packageName || packageName === "") throw new Error("Give package");
+export async function generateGccCentreId(state, district, number = null, packageName = "makkalsevaimaiyam") {
+    if (!packageName || packageName === "") packageName = "makkalsevaimaiyam";
 
-    const stateCode = state.substring(0, 3).toUpperCase();
-    const districtCode=district.substring(0,3).toUpperCase()
-
+    const stateCode = (state || "GCC").substring(0, 3).toUpperCase();
 
     // Prefix for display
-    let prefix = `${stateCode}/${districtCode}`;
-    if (packageName === "digimitram") prefix += "/DM";
-    else if (packageName === "digigramam") prefix += "/DG";
-    // digigramam stays as KL/KN
+    const prefix = `${stateCode}/MSM`;
 
     let nextNumber;
 
     if (number !== null) {
         nextNumber = number;
     } else {
-        // Find last user with the same package only
-        const packageSuffix = packageName === "digimitram" ? "DM" : packageName === "digigramam" ? "DG" : null;
-
-        const regex = packageSuffix ? new RegExp(`/${packageSuffix}/\\d+$`) : new RegExp(`^[A-Z]{2}/[A-Z]{2}/\\d+$`);
+        const regex = new RegExp(`^${stateCode}/MSM/\\d+$`);
 
         const lastUser = await User.aggregate([
             { $match: { centre_id: { $regex: regex } } },

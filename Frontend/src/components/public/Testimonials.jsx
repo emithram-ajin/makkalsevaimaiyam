@@ -5,7 +5,7 @@ const testimonials = [
   {
     name: "Rajesh Kumar",
     role: "Franchise Owner",
-    text: "Starting my DigiMitram center was the best decision. The setup was simple and I started getting regular customers within a short time.",
+    text: "Starting my Makkal Sevai Maiyam center was the best decision. The setup was simple and I started getting regular customers within a short time.",
     image: "/testimonial1.png"
   },
   {
@@ -69,7 +69,7 @@ export default function Testimonials() {
             What Our <span className="gradient-text">Partners Say</span>
           </h2>
           <p className="text-gray-500 max-w-2xl mx-auto text-lg font-medium">
-            Real experiences from DigiMitram franchise owners building successful Janasevana Kendrams.
+            Real experiences from Makkal Sevai Maiyam franchise owners building successful digital service centers.
           </p>
         </div>
 

@@ -108,45 +108,13 @@ router.get("/getAll", verifyStaffAdmin, async (req, res) => {
     let users = [];
     let totalUsers = 0;
 
-    const isNewOnly = status === "new" || (Array.isArray(status) && status.length === 1 && status[0] === "new");
-
-    if (isNewOnly) {
-      filter.packageName = { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" };
-      totalUsers = await SharedUser.countDocuments(filter);
-      users = await SharedUser.find(filter)
-        .populate({ path: "bdo", model: SharedUser })
-        .select("-activeSessions -active_services -profile_pic -agreement")
-        .sort({ created_at: -1 })
-        .skip(skip)
-        .limit(limit);
-    } else if (!status) {
-      // Combine local (active/inactive) and shared pending (new) users
-      const localUsersPromise = User.find(filter)
-        .populate({ path: "bdo", model: SharedUser })
-        .select("-activeSessions -active_services -profile_pic -agreement");
-
-      const pendingFilter = { ...filter, status: "new", packageName: { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" } };
-      delete pendingFilter.status;
-
-      const pendingUsersPromise = SharedUser.find(pendingFilter)
-        .populate({ path: "bdo", model: SharedUser })
-        .select("-activeSessions -active_services -profile_pic -agreement");
-
-      const [localUsers, pendingUsers] = await Promise.all([localUsersPromise, pendingUsersPromise]);
-      const combined = [...localUsers, ...pendingUsers];
-      combined.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
-
-      totalUsers = combined.length;
-      users = combined.slice(skip, skip + limit);
-    } else {
-      totalUsers = await User.countDocuments(filter);
-      users = await User.find(filter)
-        .populate({ path: "bdo", model: SharedUser })
-        .select("-activeSessions -active_services -profile_pic -agreement")
-        .sort({ created_at: -1 })
-        .skip(skip)
-        .limit(limit);
-    }
+    totalUsers = await User.countDocuments(filter);
+    users = await User.find(filter)
+      .populate({ path: "bdo", model: User })
+      .select("-activeSessions -active_services -profile_pic -agreement")
+      .sort({ created_at: -1 })
+      .skip(skip)
+      .limit(limit);
 
     const capitalize = (str) => {
       if (!str) return "";
@@ -179,28 +147,23 @@ router.get("/getAll", verifyStaffAdmin, async (req, res) => {
 // ✅ Approve Pending User (Admin only)
 router.put("/approve/:id", verifyAdmin, async (req, res) => {
   try {
-    const pendingUser = await SharedUser.findById(req.params.id);
+    const pendingUser = await User.findById(req.params.id);
     if (!pendingUser) return res.status(404).json({ success: false, message: "User not found in pending list" });
 
-    // Move to local User collection as active
-    const userData = pendingUser.toObject();
-    delete userData._id;
-    userData.status = "active";
+    pendingUser.status = "active";
 
-    // Regenerate centre_id based on the local DB's actual active users count during approval
-    if (userData.region === "india") {
-      userData.centre_id = await generateCentreId(userData.location.state, userData.location.district, null, userData.packageName);
-    } else {
-      userData.centre_id = await generateGccCentreId(userData.address1, userData.address2, null, userData.packageName);
+    // Generate centre_id if missing during approval
+    if (!pendingUser.centre_id) {
+      if (pendingUser.region === "india") {
+        pendingUser.centre_id = await generateCentreId(pendingUser.location?.state, pendingUser.location?.district, null, pendingUser.packageName || "makkalsevaimaiyam");
+      } else {
+        pendingUser.centre_id = await generateGccCentreId(pendingUser.address1, pendingUser.address2, null, pendingUser.packageName || "makkalsevaimaiyam");
+      }
     }
 
-    const newUser = new User(userData);
-    await newUser.save();
+    await pendingUser.save();
 
-    // Delete from pending list
-    await SharedUser.findByIdAndDelete(req.params.id);
-
-    res.json({ success: true, message: "User approved successfully", user: newUser });
+    res.json({ success: true, message: "User approved successfully", user: pendingUser });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -209,7 +172,7 @@ router.put("/approve/:id", verifyAdmin, async (req, res) => {
 // ✅ Reject Pending User (Admin only)
 router.put("/reject/:id", verifyAdmin, async (req, res) => {
   try {
-    const user = await SharedUser.findByIdAndDelete(req.params.id);
+    const user = await User.findByIdAndDelete(req.params.id);
     if (!user) return res.status(404).json({ success: false, message: "User not found in pending list" });
     res.json({ success: true, message: "User rejected and removed" });
   } catch (err) {
@@ -599,18 +562,8 @@ router.post("/new-user", verifyStaffAdmin, cloudinaryUpload.single("profile_pic"
       posterPlace: typeof req.body.posterPlace === "string" ? req.body.posterPlace.trim() : ""
     };
 
-    let savedUser;
-    if (isPending) {
-      // Save to Shared DB for admins to approve later
-      const newUser = new SharedUser(userData);
-      savedUser = await newUser.save();
-    } else {
-      // Save to Local DB directly
-      const newUser = new User(userData);
-      savedUser = await newUser.save();
-      // Clean up any stale pending entry with same mobile from SharedUser
-      await SharedUser.deleteMany({ mobile });
-    }
+    const newUser = new User(userData);
+    const savedUser = await newUser.save();
 
     if (franchise_fee) {
       const financeRecord = new Finance({ user: savedUser._id, bdo: bdo ?? undefined, amount: franchise_fee, remarks: "New franchise" });
@@ -682,12 +635,9 @@ router.get("/counts", async (req, res) => {
         let totalStatusCount;
 
         if (status === "new") {
-          filter.packageName = { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" };
-          countInRange = await SharedUser.countDocuments(filter);
-          totalStatusCount = await SharedUser.countDocuments({
-            status: "new",
-            packageName: { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" }
-          });
+          filter.status = "new";
+          countInRange = await User.countDocuments(filter);
+          totalStatusCount = await User.countDocuments({ status: "new" });
         } else {
           countInRange = await User.countDocuments(filter);
           if (status === "active") {
@@ -731,9 +681,9 @@ router.get("/counts", async (req, res) => {
       ]
     });
 
-    const newUsers = await SharedUser.countDocuments({
+    const newUsers = await User.countDocuments({
+      role: "user",
       status: "new",
-      packageName: { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" }
     });
 
     // === FINANCE (Revenue) ===
@@ -1081,7 +1031,7 @@ router.post("/import-csv", verifyStaffAdmin, upload.single("file"), async (req, 
           throw new Error(`Invalid district '${district}' for state '${state}'`);
         }
 
-        if (!["digimitram", "digigramam"].includes(packageName)) {
+        if (!["makkalsevaimaiyam", "msm", "digimitram", "digigramam"].includes(packageName)) {
           throw new Error(`Invalid package '${packageName}'`);
         }
 
@@ -1106,27 +1056,13 @@ router.post("/import-csv", verifyStaffAdmin, upload.single("file"), async (req, 
         if (center !== null) {
           // Use provided number directly
           const stateCode = stateInfo.code;
-          const districtCode = stateInfo.districts[district];
-          let prefix = `${stateCode}/${districtCode}`;
-          if (packageName === "digimitram") prefix += "/DM";
-          else if (packageName === "digigramam") prefix += "/DG";
-          centre_id = `${prefix}/${center}`;
+          centre_id = `${stateCode}/MSM/${center}`;
         } else {
-          // Auto-generate next number
-          const key = `${state}-${district}-${packageName}`;
+          // Auto-generate next number per state
+          const key = `${state}-MSM`;
           if (!centreCounters[key]) {
-            // Fetch last used number once for this combo
             const stateCode = stateInfo.code;
-            const districtCode = stateInfo.districts[district];
-
-            const suffix =
-              packageName === "digimitram"
-                ? "/DM/"
-                : packageName === "digigramam"
-                  ? "/DG/"
-                  : "/";
-
-            const regex = new RegExp(`^${stateCode}/${districtCode}${suffix}\\d+$`);
+            const regex = new RegExp(`^${stateCode}/MSM/\\d+$`);
 
             const lastUser = await User.aggregate([
               { $match: { centre_id: { $regex: regex } } },
@@ -1139,19 +1075,14 @@ router.post("/import-csv", verifyStaffAdmin, upload.single("file"), async (req, 
               { $limit: 1 },
             ]);
 
-            centreCounters[key] = lastUser.length > 0 ? lastUser[0].num : 3000;
+            centreCounters[key] = lastUser.length > 0 ? lastUser[0].num : 2999;
           }
 
           // Increment locally
           centreCounters[key]++;
           const nextNumber = centreCounters[key];
-
           const stateCode = stateInfo.code;
-          const districtCode = stateInfo.districts[district];
-          let prefix = `${stateCode}/${districtCode}`;
-          if (packageName === "digimitram") prefix += "/DM";
-          else if (packageName === "digigramam") prefix += "/DG";
-          centre_id = `${prefix}/${nextNumber}`;
+          centre_id = `${stateCode}/MSM/${nextNumber}`;
         }
 
         // ✅ Find BDO if any
@@ -1195,7 +1126,7 @@ router.post("/import-csv", verifyStaffAdmin, upload.single("file"), async (req, 
           expiry_date: expiryDate,
           bdo: bdo ? bdo._id : null,
           created_at: createdAt,
-          packageName: row["Package"],
+          packageName: packageName === "msm" ? "makkalsevaimaiyam" : packageName,
           address: row.Address || "",
           package_feature: row["Package Feature"] || "",
           location_link: loc,
@@ -1434,86 +1365,19 @@ router.put("/update-user/:id", verifyUser, cloudinaryUpload.single("profile_pic"
     // ✅ Fetch user first
     let user = await User.findById(req.params.id);
     if (!user) {
-      const pendingUser = await SharedUser.findById(req.params.id);
-      if (!pendingUser) {
-        return res.status(404).json({ success: false, message: "User not found" });
-      }
+      return res.status(404).json({ success: false, message: "User not found" });
+    }
 
-      // If status is active, move pending user to local active User collection
-      if (status === "active" || updateData.status === "active") {
-        const userData = { ...pendingUser.toObject(), ...updateData };
-        delete userData._id;
-        userData.status = "active";
-
-        // Regenerate centre_id based on the local active database during approval
-        if (userData.region === "india") {
-          userData.centre_id = await generateCentreId(
-            userData.location?.state,
-            userData.location?.district,
-            null,
-            userData.packageName
-          );
-        } else {
-          userData.centre_id = await generateGccCentreId(
-            userData.address1,
-            userData.address2,
-            null,
-            userData.packageName
-          );
-        }
-
-        // Add profile_pic if uploaded to Cloudinary
-        if (req.file) {
-          userData.cloudinaryProfileUrl = req.file.path;
-          userData.cloudinaryProfilePublicId = req.file.filename;
-          userData.profile_pic = undefined;
-        }
-
-        const newUser = new User(userData);
-        await newUser.save();
-
-        if (franchise_fee) {
-          const financeRecord = new Finance({
-            user: newUser._id,
-            bdo: bdo ?? undefined,
-            amount: franchise_fee,
-            remarks: "Renewal"
-          });
-          await financeRecord.save();
-        }
-
-        // Delete from pending list
-        await SharedUser.findByIdAndDelete(req.params.id);
-
-        return res.status(200).json({
-          success: true,
-          message: "User approved and updated successfully",
-          data: newUser
+    if (user.status === "new" && (status === "active" || updateData.status === "active")) {
+      updateData.status = "active";
+      if (franchise_fee) {
+        const financeRecord = new Finance({
+          user: user._id,
+          bdo: bdo ?? user.bdo ?? undefined,
+          amount: franchise_fee,
+          remarks: "Renewal"
         });
-      } else {
-        // Just update the pending user in SharedUser
-        Object.keys(updateData).forEach(key => updateData[key] === undefined && delete updateData[key]);
-
-        if (req.file) {
-          if (pendingUser.cloudinaryProfilePublicId) {
-            await cloudinary.uploader.destroy(pendingUser.cloudinaryProfilePublicId);
-          }
-          updateData.cloudinaryProfileUrl = req.file.path;
-          updateData.cloudinaryProfilePublicId = req.file.filename;
-          updateData.profile_pic = undefined;
-        }
-
-        const updatedPendingUser = await SharedUser.findByIdAndUpdate(
-          id,
-          { $set: updateData },
-          { new: true }
-        );
-
-        return res.status(200).json({
-          success: true,
-          message: "Pending user updated successfully",
-          data: updatedPendingUser
-        });
+        await financeRecord.save();
       }
     }
 
@@ -1648,9 +1512,9 @@ router.get("/profile-export/:id", verifyStaffAdmin, async (req, res) => {
       .replace("{{package_feature}}", user.package_feature || "N/A")
       .replace("{{daysRemaining}}", daysRemaining)
       .replace("{{tto}}", tto)
-      .replace("{{lat}}", user.location_link?.lat || "9.9663")
-      .replace("{{lng}}", user.location_link?.lng || "76.3145")
-      .replace("{{map_query}}", encodeURIComponent(user.location.place || user.location.district || "Kerala"))
+      .replace("{{lat}}", user.location_link?.lat || "11.1271")
+      .replace("{{lng}}", user.location_link?.lng || "78.6569")
+      .replace("{{map_query}}", encodeURIComponent(user.location.place || user.location.district || "Tamil Nadu"))
       .replace("{{activeServicerows}}", activeServicerows)
 
     const browser = await puppeteer.launch();
@@ -1755,7 +1619,7 @@ function parseCsvDate(s) {
 }
 router.get("/centreid", async (req, res) => {
   try {
-    const center = await generateCentreId("Kerala", "Kannur", null, "digimitram")
+    const center = await generateCentreId("Tamil Nadu", "Chennai", null, "makkalsevaimaiyam")
     res.status(400).json({ success: true, center })
   }
   catch (err) {

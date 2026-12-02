@@ -513,10 +513,9 @@ router.get("/bdo-stats", verifyStaffAdmin, async (req, res) => {
       : 0;
 
     // ---------- 2️⃣ Awaiting Approval ----------
-    const awaitingApproval = await SharedUser.countDocuments({
+    const awaitingApproval = await User.countDocuments({
       ...userFilter,
       status: "new",
-      packageName: { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" }
     });
 
     // ---------- 3️⃣ Total Revenue ----------
@@ -651,23 +650,20 @@ router.get("/bdo-sales-report", verifyStaffAdmin, async (req, res) => {
     let currentAwaiting = 0;
     let previousAwaiting = 0;
     if (daysInt) {
-      currentAwaiting = await SharedUser.countDocuments({
+      currentAwaiting = await User.countDocuments({
         ...userFilter,
         status: "new",
-        packageName: { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" },
         created_at: { $gte: currentStart, $lte: now },
       });
-      previousAwaiting = await SharedUser.countDocuments({
+      previousAwaiting = await User.countDocuments({
         ...userFilter,
         status: "new",
-        packageName: { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" },
         created_at: { $gte: previousStart, $lt: currentStart },
       });
     } else {
-      currentAwaiting = await SharedUser.countDocuments({
+      currentAwaiting = await User.countDocuments({
         ...userFilter,
         status: "new",
-        packageName: { $regex: `^${(process.env.PORTAL_NAME || "emitram").trim()}$`, $options: "i" }
       });
     }
 

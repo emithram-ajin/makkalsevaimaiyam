@@ -14,13 +14,15 @@ import axios from "axios";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// go up one folder (..), then into uploads
-const logoPath = path.join(__dirname, "../uploads", "Digimithram Logo.svg");
+// go up one folder (..), then into uploads (prefer Makkal Sevai Maiyam logo if added, fallback to existing logo)
+const customLogoPath = path.join(__dirname, "../uploads", "Makkal Sevai Maiyam Logo.svg");
+const legacyLogoPath = path.join(__dirname, "../uploads", "Digimithram Logo.svg");
+const logoPath = fs.existsSync(customLogoPath) ? customLogoPath : legacyLogoPath;
 
 const logoBase64 = fs.readFileSync(logoPath).toString("base64");
 
 // stamp path
-const stampPath = path.join(__dirname, "../uploads", "Digimithram Logo.svg");
+const stampPath = logoPath;
 
 // read and convert to buffer
 const stampBuffer = fs.readFileSync(stampPath);

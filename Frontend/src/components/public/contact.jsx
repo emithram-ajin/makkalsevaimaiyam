@@ -132,8 +132,8 @@ function Contact({ isSection = false }) {
             <div className="space-y-6">
               {[
                 { icon: Phone, title: "Phone", content: ["+91 70257 47777", "+91 90488 53222"] },
-                { icon: Mail, title: "Email", content: ["digimitram@gmail.com"] },
-                { icon: MapPin, title: "Address", content: ["DD Vyapar Bhavan, KP Vallon Rd", "Kadavanthra, Kochi, Ernakulam", "Pincode: 682020"] },
+                { icon: Mail, title: "Email", content: ["makkalsevaimaiyam.official@gmail.com"] },
+                { icon: MapPin, title: "Address", content: ["Tamil Nadu Head Office", "Chennai, Tamil Nadu"] },
                 { icon: Clock, title: "Business Hours", content: ["Mon - Sat: 9:00 AM - 6:00 PM", "Sunday: Closed"] }
               ].map((item, idx) => (
                 <div key={idx} className="flex items-start gap-5 group">

@@ -43,7 +43,7 @@ router.post("/register", async (req, res) => {
                 remarks: remark,
                 source: "Contact Form",
                 email: "",
-                location: { state: "Kerala", district: "", place: "" },
+                location: { state: "Tamil Nadu", district: "", place: "" },
             });
 
             await newUser.save();
@@ -296,19 +296,9 @@ router.post("/login", async (req, res) => {
         const cleanMobile = mobile.trim();
         const cleanPassword = password.trim();
 
-        // Check local User DB first (active users), then SharedUser
-        let user = await User.findOne({ mobile: cleanMobile, role: { $ne: "admin" } }).select("-profile_pic");
-        if (!user) {
-            user = await SharedUser.findOne({ mobile: cleanMobile, role: { $ne: "admin" } }).select("-profile_pic");
-        }
+        // Standalone mode: query local User DB directly
+        const user = await User.findOne({ mobile: cleanMobile, role: { $ne: "admin" } }).select("-profile_pic");
         if (!user) return res.status(400).json({ success: false, message: "Invalid phone number" });
-
-        if (user.role === "trainer") {
-            return res.status(403).json({
-                success: false,
-                message: "Trainer login is only supported on the main Emitram portal. Please log in there."
-            });
-        }
 
         // Verify password
         const isMatch = await user.comparePassword(cleanPassword);

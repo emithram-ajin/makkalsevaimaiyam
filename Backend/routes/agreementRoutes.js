@@ -30,6 +30,10 @@ async function generateAgreementPdf(user, signatureBuffer = null) {
   let templateFile;
 
   switch (user.packageName?.toLowerCase()) {
+    case "makkalsevaimaiyam":
+      templateFile = "Makkal Sevai Maiyam Franchise Agreement.pdf";
+      break;
+
     case "digimitram":
       templateFile = "DigiMithram Franchise Agreement.pdf";
       break;
@@ -39,13 +43,13 @@ async function generateAgreementPdf(user, signatureBuffer = null) {
       break;
 
     default:
-      templateFile = "DigiMithram Franchise Agreement.pdf"; // default fallback
+      templateFile = "Makkal Sevai Maiyam Franchise Agreement.pdf";
   }
 
   // Build full path
   let templatePath = path.resolve(`./uploads/agreements/${templateFile}`);
 
-  // Fallback if specific template doesn't exist
+  // Fallback to legacy default PDF until Makkal Sevai Maiyam template PDF is uploaded
   if (!fs.existsSync(templatePath)) {
     console.warn(`Specific template not found: ${templatePath}. Falling back to default.`);
     templatePath = path.resolve(`./uploads/agreements/DigiMithram Franchise Agreement.pdf`);
@@ -53,7 +57,7 @@ async function generateAgreementPdf(user, signatureBuffer = null) {
 
   // Final check if even the fallback exists
   if (!fs.existsSync(templatePath)) {
-    throw new Error(`Agreement template PDF not found. Please ensure ./uploads/agreements/DigiMithram Franchise Agreement.pdf exists.`);
+    throw new Error(`Agreement template PDF not found. Please ensure ./uploads/agreements/Makkal Sevai Maiyam Franchise Agreement.pdf exists.`);
   }
 
   // Load the PDF document
@@ -178,10 +182,10 @@ router.post("/send-otp", verifyUser, async (req, res) => {
     await user.save();
 
     await transporter.sendMail({
-      from: process.env.EMAIL_USER,
+      from: `"Makkal Sevai Maiyam" <${process.env.EMAIL_USER}>`,
       to: user.email,
-      subject: "Your Agreement OTP",
-      text: `Your OTP for agreement verification is: ${otp}. It will expire in 5 minutes.`,
+      subject: "Your Makkal Sevai Maiyam Agreement OTP",
+      text: `Your OTP for Makkal Sevai Maiyam agreement verification is: ${otp}. It will expire in 5 minutes.`,
     });
 
     res.json({ success: true, message: "OTP sent to your email" });

@@ -38,25 +38,14 @@ export async function updateUserPassword(identifier, newPassword) {
     filter = identifier;
   }
 
-  let updatedUser = null;
-
-  // 1. Update in local User collection
-  const localUpdated = await User.findOneAndUpdate(
+  // Standalone mode: update password in the local User collection
+  const updatedUser = await User.findOneAndUpdate(
     filter,
     { $set: { password: hashedPassword } },
     { new: true }
   ).select("-profile_pic");
-  if (localUpdated) updatedUser = localUpdated;
 
-  // 2. Update in SharedUser collection
-  const sharedUpdated = await SharedUser.findOneAndUpdate(
-    filter,
-    { $set: { password: hashedPassword } },
-    { new: true }
-  ).select("-profile_pic");
-  if (sharedUpdated && !updatedUser) updatedUser = sharedUpdated;
-
-  if (!localUpdated && !sharedUpdated) {
+  if (!updatedUser) {
     return { success: false, updatedUser: null };
   }
 

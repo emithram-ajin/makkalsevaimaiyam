@@ -47,11 +47,11 @@ export async function sendWelcomeEmail(userId) {
     const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
 
     // 4. Insert fields
-    firstPage.drawText(`${name},`, { x: 330, y: 2033, size: 40, font: boldFont, color: rgb(0, 0, 0) });
-    firstPage.drawText(centre_id, { x: 215, y: 1777, size: 40, font: boldFont, color: rgb(0, 0, 0) });
+    firstPage.drawText(`${name || "Partner"},`, { x: 330, y: 2033, size: 40, font: boldFont, color: rgb(0, 0, 0) });
+    firstPage.drawText(centre_id || "Pending", { x: 215, y: 1777, size: 40, font: boldFont, color: rgb(0, 0, 0) });
 
     const options = { year: "numeric", month: "long", day: "numeric" };
-    const formattedDate = expiry_date.toLocaleDateString("en-US", options);
+    const formattedDate = expiry_date ? new Date(expiry_date).toLocaleDateString("en-US", options) : "Pending";
 
     firstPage.drawText(`${formattedDate}`, { x: 800, y: 1777, size: 40, font: boldFont, color: rgb(0, 0, 0) });
 
@@ -65,7 +65,9 @@ export async function sendWelcomeEmail(userId) {
 
     const __filename = fileURLToPath(import.meta.url);
     const __dirname = path.dirname(__filename);
-    const logoPath = path.join(__dirname, "../uploads/digimithramlogo.png");
+    const customLogoPath = path.join(__dirname, "../uploads/makkalsevaimaiyamlogo.png");
+    const legacyLogoPath = path.join(__dirname, "../uploads/digimithramlogo.png");
+    const logoPath = fs.existsSync(customLogoPath) ? customLogoPath : legacyLogoPath;
     const hero = path.join(__dirname, "../uploads/hero.png")
     const phone = path.join(__dirname, "../uploads/phone.png")
     const facebook = path.join(__dirname, "../uploads/facebook.png")
@@ -83,7 +85,7 @@ export async function sendWelcomeEmail(userId) {
 
   <!-- Preheader (hidden) -->
   <div style="display:none; max-height:0; overflow:hidden; opacity:0; font-size:1px; line-height:1px; color:#f3f5f7;">
-    Welcome to Digimitram — Empowering Digital India
+    Welcome to Makkal Sevai Maiyam — Empowering Digital Tamil Nadu
   </div>
 
   <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color:#ffffff; max-width:1024px; margin:0 auto;">
@@ -96,7 +98,7 @@ export async function sendWelcomeEmail(userId) {
             <!-- Left: Logo -->
             <td align="left" style="vertical-align:middle;">
               <img src="cid:digimithramlogo"
-               alt="Digimitram"
+               alt="Makkal Sevai Maiyam"
                style="display:block; border:0; outline:none; text-decoration:none; width:200px; height:auto; max-height:70px;"">
             </td>
 
@@ -105,17 +107,17 @@ export async function sendWelcomeEmail(userId) {
               <table role="presentation" cellspacing="0" cellpadding="0" border="0">
                 <tr>
                   <td style="padding-left:3px;">
-                    <a href="https://www.facebook.com/digimitramcsp" target="_blank">
+                    <a href="#" target="_blank">
                       <img src="cid:facebook" width="60" height="60" style="display:block; border:0; max-width:100%; height:auto;">
                     </a>
                   </td>
                   <td style="padding-left:3px;">
-                    <a href="https://www.instagram.com/digimitram_csc/" target="_blank">
+                    <a href="#" target="_blank">
                       <img src="cid:instagram" width="60" height="60" style="display:block; border:0; max-width:100%; height:auto;">
                     </a>
                   </td>
                   <td style="padding-left:3px;">
-                    <a href="https://www.youtube.com/@digimitramcsp" target="_blank">
+                    <a href="#" target="_blank">
                       <img src="cid:youtube" width="60" height="60" style="display:block; border:0; max-width:100%; height:auto;">
                     </a>
                   </td>
@@ -139,7 +141,7 @@ export async function sendWelcomeEmail(userId) {
       <td style="padding:24px;">
         <p style="margin:0 0 10px; font-size:18px; line-height:24px; color:#727E8E; font-weight:700;">Dear ${name || 'Partner'},</p>
         <p style="margin:0; font-size:16px; line-height:24px; color:#9BA5AF;">
-          Congratulations and a warm welcome to the Digimitram Customer Service Point network! We're delighted to have you join us as a franchise partner. By becoming part of the Digimitram family, you're stepping into a mission that brings essential digital, financial, and government services closer to citizens right where they live.
+          Congratulations and a warm welcome to the Makkal Sevai Maiyam Customer Service Point network! We're delighted to have you join us as a franchise partner. By becoming part of the Makkal Sevai Maiyam family, you're stepping into a mission that brings essential digital, financial, and government services closer to citizens across Tamil Nadu right where they live.
         </p>
       </td>
     </tr>
@@ -151,7 +153,7 @@ export async function sendWelcomeEmail(userId) {
           <tr>
             <td style="padding:24px;">
               <p style="margin:0 0 12px; font-size:20px; font-weight:800; color:#727E8E;">
-                As a part of the Digimitram family, you will benefit from:
+                As a part of the Makkal Sevai Maiyam family, you will benefit from:
               </p>
 
               <!-- Benefits List -->
@@ -230,7 +232,7 @@ export async function sendWelcomeEmail(userId) {
               >
                 <img
                   src="cid:dashboard"
-                  alt="DigiMitram Dashboard"
+                  alt="Makkal Sevai Maiyam Dashboard"
                   width="340"
                   style="
                     display:block;
@@ -262,7 +264,7 @@ export async function sendWelcomeEmail(userId) {
                     font-weight:700;
                   "
                 >
-                  Welcome to DigiMitram
+                  Welcome to Makkal Sevai Maiyam
                 </h2>
 
                 <div
@@ -312,7 +314,7 @@ export async function sendWelcomeEmail(userId) {
                       style="border-radius:8px;"
                     >
                       <a
-                        href="https://community.digimitram.com/"
+                        href="https://makkalsevaimaiyam.in/"
                         target="_blank"
                         style="
                           display:inline-block;
@@ -482,7 +484,7 @@ export async function sendWelcomeEmail(userId) {
               <table role="presentation" align="center" cellspacing="0" cellpadding="0" border="0">
                 <tr>
                   <td align="center" style="padding:10px; font-size:14px; color:#2563eb;">
-                    <a href="mailto:estacustomerrelations@gmail.com" style="color:#2563eb; text-decoration:none;">estacustomerrelations@gmail.com</a>
+                    <a href="mailto:${process.env.EMAIL_USER}" style="color:#2563eb; text-decoration:none;">${process.env.EMAIL_USER}</a>
                   </td>
                   <td align="center" style="padding:10px; font-size:14px; color:#6b7280;">|</td>
                   <td align="center" style="padding:10px; font-size:14px; color:#2563eb;">
@@ -495,8 +497,8 @@ export async function sendWelcomeEmail(userId) {
 
               <p style="margin:0; font-size:14px; color:#4b5563; line-height:30px;">
                 Warm regards,<br>
-                <strong style="font-size:22px; color:#727E8E;">Team Digimitram</strong><br>
-                <a href="https://digimitram.com" target="_blank" style="color:#4b5563; text-decoration:none;">digimitram.com</a>
+                <strong style="font-size:22px; color:#727E8E;">Team Makkal Sevai Maiyam</strong><br>
+                <a href="https://makkalsevaimaiyam.in" target="_blank" style="color:#4b5563; text-decoration:none;">makkalsevaimaiyam.in</a>
               </p>
             </td>
           </tr>
@@ -511,7 +513,7 @@ export async function sendWelcomeEmail(userId) {
 
     // 8. Send email with attachment
     await mailTransporter.sendMail({
-      from: '"DigiMithram" <digimitramofficial@gmail.com>',
+      from: `"Makkal Sevai Maiyam" <${process.env.EMAIL_USER}>`,
       to: email,
       subject: "🎉 Welcome Kit",
       html: htmlContent,

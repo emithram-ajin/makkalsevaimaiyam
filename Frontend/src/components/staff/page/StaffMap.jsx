@@ -127,7 +127,7 @@ const StaffMap = () => {
       const lng = parseFloat(u?.location_link?.lng);
       if (Number.isFinite(lat) && Number.isFinite(lng)) return [lat, lng];
     }
-    return [10.85, 76.27];
+    return [11.1271, 78.6569];
   };
 
   return (

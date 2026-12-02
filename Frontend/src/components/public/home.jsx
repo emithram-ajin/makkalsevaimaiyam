@@ -36,18 +36,18 @@ function Home() {
               <div className="space-y-4 md:space-y-6 font-anek">
                 <div className="space-y-0 md:space-y-1">
                   <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[#2D3142]">
-                    ആരംഭിക്കൂ ഒരു
+                    தொடங்குங்கள் ஒரு
                   </h1>
                   <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold leading-tight whitespace-nowrap gradient-text">
-                    ഡിജിറ്റൽ ബിസിനസ്
+                    டிஜிட்டல் வணிகம்
                   </h1>
                   <h1 className="text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold text-[#2D3142] leading-tight whitespace-nowrap">
-                    നിങ്ങളുടെ നാട്ടിൽത്തന്നെ
+                    உங்கள் ஊரிலேயே
                   </h1>
                 </div>
                 
                 <p className="text-base md:text-lg text-gray-700 font-bold max-w-lg leading-relaxed">
-                  വിജയിച്ച 3000ൽ അധികം ഡിജിറ്റൽ സംരംഭകരോടൊപ്പം നിങ്ങളും ചേരൂ
+                  வெற்றிகரமான 3000-க்கும் மேற்பட்ட டிஜிட்டல் தொழில்முனைவோருடன் நீங்களும் இணையுங்கள்
                 </p>
 
                 <div className="flex flex-wrap gap-3">
@@ -86,7 +86,7 @@ function Home() {
               
               <img
                 src="/Asset 39@2x.webp"
-                alt="DigiMitram Team"
+                alt="Makkal Sevai Maiyam Team"
                 className="absolute bottom-0 right-0 h-full w-full object-contain object-bottom transform hover:scale-[1.02] transition-transform duration-500"
                 onError={(e) => {
                   e.target.onerror = null;

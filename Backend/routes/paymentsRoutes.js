@@ -36,7 +36,9 @@ paymentsRouter.post("/payments", verifyUser, async (req, res) => {
 
         const __filename = fileURLToPath(import.meta.url);
         const __dirname = path.dirname(__filename);
-        const logoPath = path.join(__dirname, "../uploads/digimithramlogo.png");
+        const customLogoPath = path.join(__dirname, "../uploads/makkalsevaimaiyamlogo.png");
+        const legacyLogoPath = path.join(__dirname, "../uploads/digimithramlogo.png");
+        const logoPath = fs.existsSync(customLogoPath) ? customLogoPath : legacyLogoPath;
         if (!fs.existsSync(logoPath)) throw new Error("Logo file not found");
         const logoBuffer = fs.readFileSync(logoPath);
 

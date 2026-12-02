@@ -133,7 +133,7 @@ const TrainingTable = ({ filter = {} }) => {
                                                     if (rawName.includes("-")) {
                                                         return rawName.split("-")[0].trim().toUpperCase();
                                                     }
-                                                    return "EMITRAM";
+                                                    return "MSM";
                                                 })()}
                                             </td>
                                             {/* Profile */}
@@ -247,11 +247,10 @@ const TrainingTable = ({ filter = {} }) => {
                                     <button
                                         key={p}
                                         onClick={() => setCurrentPage(p)}
-                                        className={`px-3 py-1 border rounded font-medium transition-colors cursor-pointer ${
-                                            currentPage === p
+                                        className={`px-3 py-1 border rounded font-medium transition-colors cursor-pointer ${currentPage === p
                                                 ? "bg-[#5B7CFA] text-white border-[#5B7CFA]"
                                                 : "bg-white text-gray-700 hover:bg-gray-50"
-                                        }`}
+                                            }`}
                                     >
                                         {p}
                                     </button>

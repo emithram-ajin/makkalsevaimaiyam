@@ -9,7 +9,7 @@ const trainingSchema = new mongoose.Schema({
     rate:Number,
 
     // Denormalized Customer Fields for Unified Staff Portal
-    portal: { type: String, enum: ['emitram', 'digigramam', 'digimitram'] },
+    portal: { type: String, enum: ['makkalsevaimaiyam', 'emitram', 'digigramam', 'digimitram'] },
     customerName: String,
     customerMobile: String,
     customerEmail: String,

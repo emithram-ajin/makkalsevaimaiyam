@@ -239,7 +239,7 @@ const Userprofile = ({ Click }) => {
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `emithram-franchise-Agreement.pdf`;
+      link.download = `makkal-sevai-maiyam-franchise-Agreement.pdf`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

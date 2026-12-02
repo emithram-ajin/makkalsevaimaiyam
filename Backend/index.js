@@ -66,12 +66,18 @@ app.use(express.urlencoded({ extended: true, limit: "50mb" }));
 // }));
 
 app.use(cors({
-  origin: ["http://localhost:5175",
-  "http://localhost:5176",
-  "https://digimitram.in",
-  "https://www.digimitram.in",
-  "https://api.digimitram.in",
-  "https://admin.digimitram.in",],
+  origin: [
+    "http://localhost:5175",
+    "http://localhost:5176",
+    "https://makkalsevaimaiyam.in",
+    "https://www.makkalsevaimaiyam.in",
+    "https://api.makkalsevaimaiyam.in",
+    "https://admin.makkalsevaimaiyam.in",
+    "https://makkalsevaimaiyam.com",
+    "https://www.makkalsevaimaiyam.com",
+    "https://api.makkalsevaimaiyam.com",
+    "https://admin.makkalsevaimaiyam.com",
+  ],
   credentials: true,
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
 }));

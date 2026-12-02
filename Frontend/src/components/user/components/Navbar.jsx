@@ -116,7 +116,7 @@ export default function Navbar() {
                     <Link to="/user">
                         <img
                             src="/digimithramlogo.png"
-                            alt="digimithramlogo"
+                            alt="Makkal Sevai Maiyam Logo"
                             className="w-auto h-12 sm:h-14 md:h-16"
                         />
                     </Link>
@@ -128,7 +128,7 @@ export default function Navbar() {
                         <Home className="w-6 h-6 text-[#3B82F6] cursor-pointer" />
                     </a>
                     <a
-                        href="https://community.digimitram.com/"
+                        href="https://makkalsevaimaiyam.in/"
                         target="_blank"
                         className="px-4 py-1 rounded-md transition text-md font-semibold cursor-pointer whitespace-nowrap bg-[#F0F7FF] text-[#3B82F6] border-2 border-[#BEE3F8] hover:bg-[#3B82F6] hover:text-white">
                         Courses

@@ -56,7 +56,7 @@ function About({ isSection = false }) {
             <div className="space-y-8">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 text-[rgb(var(--brand-primary))] font-bold text-sm">
                 <span className="w-2 h-2 rounded-full bg-[rgb(var(--brand-primary))] animate-pulse" />
-                About DigiMitram
+                About Makkal Sevai Maiyam
               </div>
 
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 leading-tight">
@@ -69,7 +69,7 @@ function About({ isSection = false }) {
               <p className="text-lg text-gray-600 leading-relaxed max-w-xl">
                 With 10+ years of experience, we empower individuals to offer
                 digital, education, and IT services through a unified platform.
-                We are the launchpad for entrepreneurs across Kerala.
+                We are the launchpad for entrepreneurs across Tamil Nadu.
               </p>
 
               <div className="flex flex-wrap gap-4">
@@ -96,7 +96,7 @@ function About({ isSection = false }) {
               <div className="absolute -inset-4 bg-blue-50 rounded-[2.5rem] -rotate-2 -z-10" />
               <img
                 src="/Asset 39@2x.webp"
-                alt="About DigiMitram"
+                alt="About Makkal Sevai Maiyam"
                 className="w-full h-auto rounded-[2rem] shadow-2xl object-cover transform rotate-2 hover:rotate-0 transition-transform duration-500"
               />
             </div>
@@ -109,12 +109,12 @@ function About({ isSection = false }) {
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="text-center mb-16 space-y-4">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
-              Why Choose <span className="text-[rgb(var(--brand-primary))]">DigiMitram?</span>
+              Why Choose <span className="text-[rgb(var(--brand-primary))]">Makkal Sevai Maiyam?</span>
             </h2>
 
             <p className="text-gray-500 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
               Start your own digital service business and become a trusted
-              service provider in your community with DigiMitram.
+              service provider in your community with Makkal Sevai Maiyam.
             </p>
           </div>
 
@@ -157,7 +157,7 @@ function About({ isSection = false }) {
               </h2>
 
               <p className="text-gray-600 text-base md:text-lg leading-relaxed max-w-lg">
-                Join a network of successful DigiMitram partners who are
+                Join a network of successful Makkal Sevai Maiyam partners who are
                 building steady income by delivering essential services to
                 their community.
               </p>

@@ -74,7 +74,7 @@ router.post("/", verifyUser, async (req, res) => {
         const newtraining = new Training({
             user: user._id,
             trainer: trainerId,
-            portal: process.env.PORTAL_NAME || "emitram",
+            portal: process.env.PORTAL_NAME || "makkalsevaimaiyam",
             customerName: user.name,
             customerMobile: user.mobile,
             customerEmail: user.email,

@@ -155,7 +155,7 @@ export default function AgreementPage() {
         if (data.pdf) {
           const link = document.createElement("a");
           link.href = data.pdf;
-          link.download = "digimithram-franchise-Agreement.pdf";
+          link.download = "makkal-sevai-maiyam-franchise-Agreement.pdf";
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
@@ -187,7 +187,7 @@ export default function AgreementPage() {
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `digigramam-franchise-Agreement.pdf`;
+      link.download = `makkal-sevai-maiyam-franchise-Agreement.pdf`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

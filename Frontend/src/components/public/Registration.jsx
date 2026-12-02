@@ -134,7 +134,7 @@ function Registration() {
         const requestBody = {
           name: formData.name,
           location: {
-            state: "Kerala",
+            state: "Tamil Nadu",
             district: formData.district,
             place: formData.place,
           },
@@ -171,9 +171,13 @@ function Registration() {
   };
 
   const districts = [
-    "Thiruvananthapuram", "Kollam", "Pathanamthitta", "Alappuzha", "Kottayam",
-    "Idukki", "Ernakulam", "Thrissur", "Palakkad", "Malappuram",
-    "Kozhikkod", "Wayanad", "Kannur", "Kasargod"
+    "Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore", "Dharmapuri",
+    "Dindigul", "Erode", "Kallakurichi", "Kanchipuram", "Kanyakumari", "Karur",
+    "Krishnagiri", "Madurai", "Mayiladuthurai", "Nagapattinam", "Namakkal", "Nilgiris",
+    "Perambalur", "Pudukkottai", "Ramanathapuram", "Ranipet", "Salem", "Sivaganga",
+    "Tenkasi", "Thanjavur", "Theni", "Thiruvallur", "Thiruvarur", "Thoothukudi",
+    "Tiruchirappalli", "Tirunelveli", "Tirupathur", "Tiruppur", "Tiruvannamalai",
+    "Vellore", "Viluppuram", "Virudhunagar"
   ];
 
   return (
@@ -186,7 +190,7 @@ function Registration() {
             Franchise Registration
           </h2>
           <p className="text-gray-500 font-medium">
-            Join the DigiMitram network and start your own digital business today.
+            Join the Makkal Sevai Maiyam network and start your own digital business today.
           </p>
         </div>
 
@@ -293,7 +297,7 @@ function Registration() {
                   <input
                     type="text"
                     className="w-full px-5 py-4 bg-gray-50 border-2 border-transparent rounded-2xl font-bold text-gray-400 cursor-not-allowed"
-                    value="Digimitram CSP"
+                    value="Makkal Sevai Maiyam CSP"
                     disabled
                   />
                 </div>

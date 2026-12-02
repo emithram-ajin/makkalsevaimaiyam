@@ -6,13 +6,13 @@ export async function generateStaffId() {
 
     let newIdNumber = 1001; // default starting number
     if (lastStaff && lastStaff.staffId) {
-        // Extract number from staffId (e.g., "ESTA1001" -> 1001)
-        const match = lastStaff.staffId.match(/ESTA(\d+)/);
+        // Extract number from staffId (e.g., "MSM1001" -> 1001)
+        const match = lastStaff.staffId.match(/(?:MSM|ESTA)(\d+)/);
         if (match) {
             newIdNumber = parseInt(match[1], 10) + 1;
         }
     }
 
-    const newStaffId = `ESTA${newIdNumber}`;
+    const newStaffId = `MSM${newIdNumber}`;
     return newStaffId;
 }

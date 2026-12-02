@@ -78,7 +78,7 @@ const userSchema = new mongoose.Schema({
   },
   favorites: [{ type: mongoose.Schema.Types.ObjectId, ref: "servicelink" }],
   trainingScheduled: { type: Boolean, default: false },
-  packageName: { type: String, enum: ['digimitram', 'digigramam'] },
+  packageName: { type: String, enum: ['makkalsevaimaiyam', 'digimitram', 'digigramam'], default: 'makkalsevaimaiyam' },
   region: { type: String, enum: ['india', 'gcc'], default: "india" },
   address1: { type: String },
   address2: { type: String },
@@ -120,7 +120,7 @@ userSchema.methods.comparePassword = function (plainPassword) {
 
 
 const User = mongoose.models.User || mongoose.model('User', userSchema);
-const SharedUser = sharedConnection.models.User || sharedConnection.model('User', userSchema);
+const SharedUser = User;
 
 export { SharedUser };
 export default User;

@@ -47,7 +47,7 @@ const NewUserModal = ({ isOpen, onClose }) => {
                                 <div className="p-6 pt-0">
                                     <div className="mb-8 text-center">
                                         <h2 className="text-2xl font-bold text-gray-800">
-                                            Digimithram Franchise Registration
+                                            Makkal Sevai Maiyam Franchise Registration
                                         </h2>
                                         <p className="text-gray-600 mt-1">
                                             Please fill in all the required information to complete the registration

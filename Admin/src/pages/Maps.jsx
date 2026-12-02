@@ -102,7 +102,7 @@ function UserMap() {
       const u = filteredLocations[0];
       return [parseFloat(u.location_link.lat), parseFloat(u.location_link.lng)];
     }
-    return [10.85, 76.27];
+    return [11.1271, 78.6569];
   };
 
   return (

@@ -18,12 +18,12 @@ const Cookiepolicy = () => {
           <div className="max-w-4xl mx-auto px-2 sm:px-4 py-4 sm:py-8 space-y-6 sm:space-y-8">
             {/* Heading */}
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-black font-medium">
-              Cookie Policy | <span className="text-black">Digimithram</span>
+              Cookie Policy | <span className="text-black">Makkal Sevai Maiyam</span>
             </h1>
 
             {/* Intro */}
             <p className="text-sm sm:text-base lg:text-lg text-black">
-              At Digimithram, we use cookies to improve your browsing experience,
+              At Makkal Sevai Maiyam, we use cookies to improve your browsing experience,
               analyze website traffic, and personalize content. By using our
               website, you consent to the use of cookies in accordance with this
               Cookie Policy.
@@ -84,7 +84,7 @@ const Cookiepolicy = () => {
                 Updates to This Policy
               </h2>
               <p className="text-sm sm:text-base lg:text-lg text-black">
-                Digimithram reserves the right to update this Cookie Policy at any
+                Makkal Sevai Maiyam reserves the right to update this Cookie Policy at any
                 time. Changes will be posted on this page with the updated
                 effective date.
               </p>
@@ -95,7 +95,7 @@ const Cookiepolicy = () => {
               If you have any questions regarding our Cookie Policy, please
               contact us at{" "}
               <span className="font-semibold text-black">
-                digimitramcare@gmail.com
+                makkalsevaimaiyam.official@gmail.com
               </span>
               .
             </p>

@@ -106,25 +106,25 @@ const UserTable = ({ userfilter, paramStatus = "" }) => {
     }
   };
 
-useEffect(() => {
-  fetchStaff();
-}, []);
+  useEffect(() => {
+    fetchStaff();
+  }, []);
 
-useEffect(() => {
-  fetchUsers(1, "", {
-    status: paramStatus,
-    created_at_from: "",
-    created_at_to: "",
-    expiry_from: "",
-    expiry_to: "",
-    centre_id: "",
-    place: "",
-    district: "",
-    bdo: "",
-    pin: ""
-  });
-}, [paramStatus, pageSize]);
-  
+  useEffect(() => {
+    fetchUsers(1, "", {
+      status: paramStatus,
+      created_at_from: "",
+      created_at_to: "",
+      expiry_from: "",
+      expiry_to: "",
+      centre_id: "",
+      place: "",
+      district: "",
+      bdo: "",
+      pin: ""
+    });
+  }, [paramStatus, pageSize]);
+
   const handleExport = async () => {
     try {
       toast.info("Downloading, It may take time");
@@ -315,7 +315,7 @@ useEffect(() => {
     } catch (err) {
       toast.error("Failed to update user, try again later");
     }
-  }, []); 
+  }, []);
 
   const columns = useMemo(() => [
     {
@@ -821,7 +821,7 @@ useEffect(() => {
               };
               setIsLoading(true);
 
-                fetchUsers(1, "",resetFilters);
+              fetchUsers(1, "", resetFilters);
 
             }}
           >
@@ -1098,7 +1098,7 @@ useEffect(() => {
                 <div className="">
                   {/* Title */}
                   <h2 className="text-center text-lg sm:text-xl lg:text-2xl font-semibold text-gray-800">
-                    DigiMitram User {activemode ? "Activate" : "Edit"}
+                    Makkal Sevai Maiyam User {activemode ? "Activate" : "Edit"}
                   </h2>
                   <p className="text-center text-xs sm:text-sm text-gray-500 mb-4 sm:mb-6 px-2">
                     Please fill in all the required information to complete user  {activemode ? "activate" : "edit"}

@@ -1,8 +1,8 @@
 import codes from './stateDistrictCodes.json' with { type: "json" };
 import User from '../models/user.js';
 
-export async function generateCentreId(state, district, number = null, packageName) {
-    if (!packageName || packageName === "") throw new Error("Give package");
+export async function generateCentreId(state, district, number = null, packageName = "makkalsevaimaiyam") {
+    if (!packageName || packageName === "") packageName = "makkalsevaimaiyam";
 
     const stateInfo = codes[state];
     if (!stateInfo) throw new Error("Invalid state");
@@ -11,21 +11,15 @@ export async function generateCentreId(state, district, number = null, packageNa
     const districtCode = stateInfo.districts[district];
     if (!districtCode) throw new Error("Invalid district");
 
-    // Prefix for display
-    let prefix = `${stateCode}/${districtCode}`;
-    if (packageName === "digimitram") prefix += "/DM";
-    else if (packageName === "digigramam") prefix += "/DG";
-    // digigramam stays as KL/KN
+    // Prefix for display: e.g. TN/MSM
+    const prefix = `${stateCode}/MSM`;
 
     let nextNumber;
 
     if (number !== null) {
         nextNumber = number;
     } else {
-        // Find last user with the same package only
-        const packageSuffix = packageName === "digimitram" ? "DM" : packageName === "digigramam" ? "DG" : null;
-
-        const regex = packageSuffix ? new RegExp(`/${packageSuffix}/\\d+$`) : new RegExp(`^[A-Z]{2}/[A-Z]{2}/\\d+$`);
+        const regex = new RegExp(`^${stateCode}/MSM/\\d+$`);
 
         const lastUser = await User.aggregate([
             { $match: { centre_id: { $regex: regex } } },
@@ -43,7 +37,7 @@ export async function generateCentreId(state, district, number = null, packageNa
         if (lastUser.length > 0) {
             nextNumber = lastUser[0].num + 1;
         } else {
-            nextNumber = 4250;
+            nextNumber = 3000;
         }
     }
 

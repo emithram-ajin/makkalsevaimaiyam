@@ -39,7 +39,7 @@ export default function ServicesSection() {
             Our <span className="gradient-text">Services</span>
           </h2>
           <p className="text-gray-500 max-w-3xl mx-auto text-sm md:text-base font-medium leading-relaxed">
-            Our business model works with the objective of expanding the scope of entrepreneurship among the common class of people by providing them with an ocean of opportunities under Common Services segment. Our businesses have expanded all over the Kerala state with the increase
+            Our business model works with the objective of expanding the scope of entrepreneurship among the common class of people by providing them with an ocean of opportunities under Common Services segment. Our businesses have expanded all over Tamil Nadu with the increase
           </p>
         </div>
 

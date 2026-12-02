@@ -98,7 +98,7 @@ const Termsconditions = () => {
               Intellectual Property
             </h2>
             <ul className="list-disc pl-4 sm:pl-6 space-y-3 text-black text-sm sm:text-base lg:text-lg mt-4 sm:mt-[20px] font-poppins">
-              <li>All content on this website, including logos, graphics, text, and software, is the property of [Company Name] and protected by applicable intellectual property laws.</li>
+              <li>All content on this website, including logos, graphics, text, and software, is the property of Makkal Sevai Maiyam and protected by applicable intellectual property laws.</li>
               <li>Unauthorized reproduction or distribution of any content from this website is strictly prohibited.</li>
             </ul>
           </div>

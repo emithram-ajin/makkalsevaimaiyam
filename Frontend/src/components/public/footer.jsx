@@ -18,9 +18,9 @@ export default function Footer() {
       <div className="max-w-[1400px] mx-auto px-4 md:px-6 flex flex-col lg:flex-row justify-between gap-12 lg:gap-24 mb-16">
         {/* Company Info */}
         <div className="space-y-6 max-w-sm">
-          <h2 className="text-3xl font-bold tracking-tight">DigiMitram</h2>
+          <h2 className="text-3xl font-bold tracking-tight">Makkal Sevai Maiyam</h2>
           <p className="text-gray-400 text-sm md:text-base leading-relaxed font-medium">
-            DigiMitram helps you start and run your own Janasevana Kendram with ease. Get training, support, and a reliable way to earn while serving your community.
+            Makkal Sevai Maiyam helps you start and run your own Digital Service Center in Tamil Nadu with ease. Get training, support, and a reliable way to earn while serving your community.
           </p>
           <div className="flex gap-3">
             {[Facebook, Twitter, Instagram, Linkedin].map((Icon, i) => (
@@ -82,12 +82,12 @@ export default function Footer() {
               </div>
               <div className="flex gap-4">
                 <Mail className="w-5 h-5 text-[#8B5CF6] flex-shrink-0 mt-1" />
-                <p className="text-gray-400 font-medium text-sm md:text-base">digimitram@gmail.com</p>
+                <p className="text-gray-400 font-medium text-sm md:text-base">makkalsevaimaiyam.official@gmail.com</p>
               </div>
               <div className="flex gap-4">
                 <MapPin className="w-5 h-5 text-[#8B5CF6] flex-shrink-0 mt-1" />
                 <p className="text-gray-400 font-medium text-sm md:text-base leading-relaxed">
-                  DD Vyapar Bhavan, KP Vallon Rd, Kadavanthra, Kochi, Ernakulam, Kerala 682020
+                  Tamil Nadu Head Office, Chennai, Tamil Nadu
                 </p>
               </div>
             </div>
@@ -98,7 +98,7 @@ export default function Footer() {
       {/* Bottom Row */}
       <div className="max-w-[1400px] mx-auto px-4 md:px-6 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
         <p className="text-gray-500 text-sm font-medium">
-          © 2026 DigiMitram. All rights reserved.
+          © 2026 Makkal Sevai Maiyam. All rights reserved.
         </p>
         <div className="flex gap-6 md:gap-8">
           {[

@@ -230,7 +230,7 @@ export default function ForgotPasswordFlow() {
 
           <div className="mt-10 pt-8 border-t border-gray-50 text-center">
             <p className="text-gray-400 text-xs">
-              &copy; {new Date().getFullYear()} DigiMithram. All rights reserved.
+              &copy; {new Date().getFullYear()} Makkal Sevai Maiyam. All rights reserved.
             </p>
           </div>
         </div>

@@ -262,7 +262,7 @@ const TrainerDashboard = () => {
                 <span className="py-2 px-4 bg-[#FCFF6E] text-gray-600 font-semibold rounded-2xl" >Time : {times[details?.timeSlot] ?? "Time"}</span>
                 <p className="font-semibold">Title : {details?.title ?? "Undefined"} </p>
                 <div className="flex flex-wrap gap-3 justify-center items-center">
-                  <p className="font-semibold">ID: {details?.user?.centre_id ?? "KL/ERN/2567"} </p>
+                  <p className="font-semibold">ID: {details?.user?.centre_id ?? "TN/MSM/3000"} </p>
                   <span
                     className={`${details.status === "scheduled" ? "bg-amber-400" : details.status === "completed" ? "bg-green-400" : "bg-red-400"} px-4 py-1 rounded-[20px] text-center text-sm font-semibold`}>
                     {details.status === "scheduled" ? "Scheduled" : details.status === "completed" ? "Completed" : "Absent"}

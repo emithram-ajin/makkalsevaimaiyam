@@ -7,7 +7,7 @@ export default function Navbar() {
     { label: "About", path: "/about", id: "about-section" },
     { label: "Services", path: "/services", id: "services-section" },
     { label: "Contact", path: "/contact", id: "contact-section" },
-    { label: "Courses", href: "https://makkalsevaimaiyam.in/" },
+    { label: "Courses", href: "https://makkalsevaimaiyam.online/" },
 
   ];
 
@@ -91,8 +91,8 @@ export default function Navbar() {
   return (
     <nav
       className={`fixed left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ease-in-out ${scrolled
-        ? "top-2 w-[95%] lg:w-[90%] max-w-7xl bg-white shadow-xl rounded-3xl py-1"
-        : "top-4 w-[95%] lg:w-[90%] max-w-7xl bg-white rounded-3xl py-1"
+        ? "top-2 w-[95%] lg:w-[90%] max-w-7xl bg-[#593004] border border-[#FFC107]/25 shadow-xl rounded-3xl py-1"
+        : "top-4 w-[95%] lg:w-[90%] max-w-7xl bg-[#593004] border border-[#FFC107]/25 shadow-lg rounded-3xl py-1"
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -102,13 +102,16 @@ export default function Navbar() {
             <NavLink
               to="/"
               onClick={() => setActiveSection("Home")}
-              className="flex items-center gap-2"
+              className="flex items-center gap-2.5"
             >
               <img
-                src="/digimithramlogo.png"
+                src="/makkalsevaimaiyamlogo.png"
                 alt="Makkal Sevai Maiyam Logo"
-                className={`transition-all duration-500 w-auto object-contain  ${scrolled ? "h-12 md:h-12" : "h-14 md:h-16"}`}
+                className={`transition-all duration-500 w-auto object-contain ${scrolled ? "h-11 md:h-12" : "h-12 md:h-14"}`}
               />
+              <span className="font-extrabold text-sm sm:text-base md:text-lg tracking-tight text-[#FFC107] whitespace-nowrap">
+                Makkal Sevai Maiyam
+              </span>
             </NavLink>
           </div>
 
@@ -122,7 +125,7 @@ export default function Navbar() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[14px] lg:text-[15px] font-bold uppercase tracking-wider text-gray-700 hover:text-[rgb(var(--brand-primary))]"
+                    className="text-[14px] lg:text-[15px] font-bold uppercase tracking-wider text-amber-50 hover:text-[#FFC107]"
                   >
                     {item.label}
                   </a>
@@ -133,8 +136,8 @@ export default function Navbar() {
                     onClick={(e) => handleNavClick(e, item)}
                     className={() =>
                       `text-[14px] lg:text-[15px] font-bold uppercase tracking-wider ${activeSection === item.label
-                        ? "text-[rgb(var(--brand-primary))] font-extrabold"
-                        : "text-gray-700 hover:text-[rgb(var(--brand-primary))]"
+                        ? "text-[#FFC107] font-extrabold"
+                        : "text-amber-50 hover:text-[#FFC107]"
                       }`
                     }
                   >
@@ -150,7 +153,7 @@ export default function Navbar() {
             <button
               onClick={() => navigate("/login")}
               className="px-8 py-2.5 rounded-full font-bold text-sm lg:text-base transition-all duration-500 shadow-lg uppercase tracking-wide cursor-pointer 
-              bg-gradient-to-r from-[rgb(var(--brand-primary))] to-[rgb(var(--brand-primary))] text-white shadow-blue-100 hover:scale-105"
+              bg-[#FFC107] text-[#593004] hover:bg-[#FFD54F] shadow-black/20 hover:scale-105"
             >
               Login
             </button>
@@ -160,7 +163,7 @@ export default function Navbar() {
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className="p-2 rounded-md text-gray-600 hover:bg-gray-100"
+              className="p-2 rounded-md text-[#FFC107] hover:bg-white/10"
             >
               {!menuOpen ? (
                 <svg
@@ -201,7 +204,7 @@ export default function Navbar() {
         className={`md:hidden overflow-hidden transition-all duration-300 ${menuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
           }`}
       >
-        <div className="px-4 pt-2 pb-6 space-y-2 bg-white border-t border-gray-100 shadow-xl">
+        <div className="px-4 pt-2 pb-6 space-y-2 bg-[#593004] border-t border-[#FFC107]/20 shadow-xl rounded-b-3xl">
           {navItems.map((item) =>
             item.href ? (
               <a
@@ -210,8 +213,8 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`block px-3 py-3 rounded-md text-base font-bold uppercase tracking-wide ${activeSection === item.label
-                  ? "text-[rgb(var(--brand-primary))] bg-blue-50"
-                  : "text-gray-700 hover:text-[rgb(var(--brand-primary))] hover:bg-gray-50"
+                  ? "text-[#FFC107] bg-white/10"
+                  : "text-amber-50 hover:text-[#FFC107] hover:bg-white/5"
                   }`}
                 onClick={() => setMenuOpen(false)}
               >
@@ -224,8 +227,8 @@ export default function Navbar() {
                 onClick={(e) => handleNavClick(e, item)}
                 className={() =>
                   `block px-3 py-3 rounded-md text-base font-bold uppercase tracking-wide ${activeSection === item.label
-                    ? "text-[rgb(var(--brand-primary))] bg-blue-50"
-                    : "text-gray-700 hover:text-[rgb(var(--brand-primary))] hover:bg-gray-50"
+                    ? "text-[#FFC107] bg-white/10"
+                    : "text-amber-50 hover:text-[#FFC107] hover:bg-white/5"
                   }`
                 }
               >
@@ -239,7 +242,7 @@ export default function Navbar() {
               setMenuOpen(false);
               navigate("/login");
             }}
-            className="w-full mt-4 bg-[rgb(var(--brand-primary))] text-white px-4 py-3 rounded-full font-bold shadow-md"
+            className="w-full mt-4 bg-[#FFC107] text-[#593004] px-4 py-3 rounded-full font-bold shadow-md"
           >
             Login
           </button>

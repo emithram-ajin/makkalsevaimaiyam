@@ -74,12 +74,15 @@ export default function Navbar() {
             <nav className="w-full flex items-center justify-between px-4 sm:px-6 md:px-8 lg:px-10 py-2 bg-[#FCFDFF] shadow-sm">
                 {/* Logo Section */}
                 <div className="flex items-center gap-3 flex-shrink-0">
-                    <Link to="/user">
+                    <Link to="/user" className="flex items-center gap-2.5">
                         <img
-                            src="/digimithramlogo.png"
+                            src="/makkalsevaimaiyamlogo.png"
                             alt="Makkal Sevai Maiyam Logo"
-                            className="w-auto h-12 sm:h-14 md:h-16"
+                            className="w-auto h-11 sm:h-12 md:h-14 object-contain"
                         />
+                        <span className="font-extrabold text-sm sm:text-base md:text-lg tracking-tight text-[#1E293B] whitespace-nowrap hidden sm:inline">
+                            Makkal Sevai Maiyam
+                        </span>
                     </Link>
                 </div>
 

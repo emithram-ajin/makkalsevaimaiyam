@@ -149,7 +149,7 @@ function FranchiseReport() {
             placeholder="Search by Number and ID"
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
-            className="w-full pl-10 pr-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full pl-10 pr-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#593004]"
           />
         </div>
 
@@ -157,7 +157,7 @@ function FranchiseReport() {
         <div className="relative w-40">
           <Listbox value={daysFilter} onChange={setDaysFilter}>
             <div className="relative">
-              <Listbox.Button className="relative w-full cursor-default rounded-md border bg-gray-100 py-2 pl-3 pr-8 text-left text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <Listbox.Button className="relative w-full cursor-default rounded-md border bg-gray-100 py-2 pl-3 pr-8 text-left text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#593004]">
                 <span>
                   {dayOptions.find((opt) => opt.value === daysFilter)?.label}
                 </span>
@@ -178,7 +178,7 @@ function FranchiseReport() {
                       key={opt.value}
                       value={opt.value}
                       className={({ active }) =>
-                        `relative cursor-pointer select-none py-2 pl-8 pr-4 ${active ? "bg-blue-100 text-blue-900" : "text-gray-900"
+                        `relative cursor-pointer select-none py-2 pl-8 pr-4 ${active ? "bg-amber-100 text-[#593004]" : "text-gray-900"
                         }`
                       }
                     >
@@ -191,7 +191,7 @@ function FranchiseReport() {
                             {opt.label}
                           </span>
                           {selected && (
-                            <span className="absolute inset-y-0 left-2 flex items-center text-blue-600">
+                            <span className="absolute inset-y-0 left-2 flex items-center text-[#593004]">
                               <Check size={16} />
                             </span>
                           )}
@@ -223,10 +223,10 @@ function FranchiseReport() {
             <p className="text-2xl font-bold text-gray-900">
               {filteredCustomers.length}
             </p>
-            <span className="text-xs font-semibold text-[rgb(var(--brand-primary))] bg-blue-50 px-2 py-0.5 rounded-full">
+            <span className="text-xs font-semibold text-[rgb(var(--brand-primary))] bg-amber-100 px-2 py-0.5 rounded-full">
               +12%
             </span>
-            <div className="bg-blue-50 p-1.5 rounded-md text-[rgb(var(--brand-primary))]">
+            <div className="bg-amber-100 p-1.5 rounded-md text-[rgb(var(--brand-primary))]">
               <Users size={18} />
             </div>
           </div>
@@ -244,10 +244,10 @@ function FranchiseReport() {
                 .reduce((sum, c) => sum + c.payment, 0)
                 .toLocaleString()}
             </p>
-            <span className="text-xs font-semibold text-[rgb(var(--brand-primary))] bg-blue-50 px-2 py-0.5 rounded-full">
+            <span className="text-xs font-semibold text-[rgb(var(--brand-primary))] bg-amber-100 px-2 py-0.5 rounded-full">
               +18%
             </span>
-            <div className="bg-blue-50 p-1.5 rounded-md text-[rgb(var(--brand-primary))]">
+            <div className="bg-amber-100 p-1.5 rounded-md text-[rgb(var(--brand-primary))]">
               <IndianRupee size={18} />
             </div>
           </div>
@@ -356,7 +356,7 @@ function FranchiseReport() {
                   <Transition as={Fragment} leave="transition ease-in duration-100" leaveFrom="opacity-100" leaveTo="opacity-0">
                     <Listbox.Options className="absolute mt-1 max-h-40 w-full overflow-auto rounded-md border bg-white py-1 text-sm shadow-lg z-10">
                       {pageSizeOptions.map((opt) => (
-                        <Listbox.Option key={opt.id} value={opt.id} className={({ active }) => `relative cursor-pointer select-none py-2 pl-8 pr-4 ${active ? "bg-blue-100 text-blue-900" : "text-gray-900"}`}>
+                        <Listbox.Option key={opt.id} value={opt.id} className={({ active }) => `relative cursor-pointer select-none py-2 pl-8 pr-4 ${active ? "bg-amber-100 text-[#593004]" : "text-gray-900"}`}>
                           {({ selected }) => <span className={`block truncate ${selected ? "font-medium" : "font-normal"}`}>{opt.label}</span>}
                         </Listbox.Option>
                       ))}

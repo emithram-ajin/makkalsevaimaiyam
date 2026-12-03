@@ -117,15 +117,15 @@ const Importform = () => {
                 {loading ? <button
                     type="button"
                     onClick={() => { }}
-                    className="px-6 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 cursor-pointer"
+                    className="px-6 py-2 rounded-md bg-[#593004] text-[#FFC107] hover:bg-[#422303] cursor-pointer"
                 >
                     <div className="flex items-center justify-center w-5">
-                        <ClipLoader color="#FFFFFF" size={20} />
+                        <ClipLoader color="#FFC107" size={20} />
                     </div>
                 </button> : <button
                     type="button"
                     onClick={handleImport}
-                    className="px-6 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 cursor-pointer"
+                    className="px-6 py-2 rounded-md bg-[#593004] text-[#FFC107] hover:bg-[#422303] cursor-pointer font-semibold"
                 >
                     Import
                 </button>
@@ -139,7 +139,7 @@ const Importform = () => {
                     {response.errorCsv && (<button
                         type="button"
                         onClick={handleErrorCsv}
-                        className="px-6 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 cursor-pointer"
+                        className="px-6 py-2 rounded-md bg-[#593004] text-[#FFC107] hover:bg-[#422303] cursor-pointer font-semibold"
                     >
                         Download Error CSV
                     </button>)}

@@ -87,7 +87,7 @@ function Sidebar() {
       {/* Toggle button when sidebar is CLOSED */}
       <button
         onClick={() => setIsOpen(true)}
-        className={`fixed top-39 left-3 z-[150] px-2 py-1 rounded-md bg-[#F0F7FF] text-[#3B82F6] transition-all duration-300 border-1 border-[#3B82F6] hover:bg-[#E0EBFF] ${
+        className={`fixed top-39 left-3 z-[150] px-2 py-1 rounded-md bg-[#593004] text-[#FFC107] transition-all duration-300 border-1 border-[#FFC107] hover:bg-[#422303] ${
           isOpen ? "opacity-0 pointer-events-none translate-x-[-10px]" : "opacity-100 pointer-events-auto translate-x-0 cursor-pointer"
         }`}
       >
@@ -98,7 +98,7 @@ function Sidebar() {
       <div
         className={`${
           isOpen ? (isShrink ? "w-[60px]" : "w-[220px]") : "w-0"
-        } min-h-screen flex flex-col transition-all duration-300 ease-in-out relative bg-white border-r border-gray-200 overflow-hidden`}
+        } min-h-screen flex flex-col transition-all duration-300 ease-in-out relative bg-[#593004] border-r border-[#FFC107]/20 overflow-hidden text-white`}
       >
         {/* Sidebar content wrapper */}
         <div
@@ -110,7 +110,7 @@ function Sidebar() {
           <div className="relative p-4 pb-0">
             <button
               onClick={() => setIsOpen(false)}
-              className="absolute top-4 right-2 p-2 rounded-l-md text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-colors duration-200 cursor-pointer"
+              className="absolute top-4 right-2 p-2 rounded-l-md text-[#FFC107] hover:bg-white/10 transition-colors duration-200 cursor-pointer"
             >
               <ChevronLeft size={24} />
             </button>
@@ -120,7 +120,7 @@ function Sidebar() {
           <div className="space-y-6 flex-1 overflow-y-auto px-4 pt-8">
             <div>
               <div className={`transition-all duration-300 ${isShrink ? "h-0 opacity-0 mb-0" : "h-auto opacity-100 mb-5"} overflow-hidden`}>
-                <h2 className="text-[16px] font-semibold text-gray-400 whitespace-nowrap">ESSENTIAL TOOLS</h2>
+                <h2 className="text-[16px] font-semibold text-[#FFC107] whitespace-nowrap">ESSENTIAL TOOLS</h2>
               </div>
 
               <div className="flex flex-col space-y-2">
@@ -128,7 +128,7 @@ function Sidebar() {
                   <button
                     key={categoryData._id}
                     onClick={() => handleCategoryClick(categoryData)}
-                    className="flex items-center space-x-2 w-full px-3 py-1.5 cursor-pointer text-[14px] font-semibold rounded-md border border-[#4B7BEC] bg-[#F0F7FF] text-[#4B7BEC] hover:bg-[#4B7BEC] hover:text-white transition-all duration-200 group"
+                    className="flex items-center space-x-2 w-full px-3 py-1.5 cursor-pointer text-[14px] font-semibold rounded-md border border-[#FFC107]/40 bg-white/10 text-amber-50 hover:bg-[#FFC107] hover:text-[#593004] transition-all duration-200 group"
                   >
                     <img
                       src={categoryData.icon ? `data:${categoryData.icon.contentType};base64,${categoryData.icon.data}` : "/default-icon.png"}
@@ -143,11 +143,11 @@ function Sidebar() {
                 ))}
               </div>
             </div>
-            <hr className="text-[#D1E1FF] mt-10" />
+            <hr className="border-[#FFC107]/25 mt-10" />
 
             <div>
               <div className={`transition-all duration-300 ${isShrink ? "h-0 opacity-0 mb-0" : "h-auto opacity-100 mb-5"} overflow-hidden`}>
-                <h2 className="text-[16px] font-semibold text-gray-400 whitespace-nowrap">Quick Access</h2>
+                <h2 className="text-[16px] font-semibold text-[#FFC107] whitespace-nowrap">Quick Access</h2>
               </div>
 
               <div className="flex flex-col space-y-2">
@@ -160,7 +160,7 @@ function Sidebar() {
                   <button
                     key={item.name}
                     onClick={() => handleClick(item.name)}
-                    className="w-full flex items-center gap-2 px-3 py-1.5 text-[14px] font-semibold rounded-md border border-[#4B7BEC] bg-[#F0F7FF] text-[#4B7BEC] hover:bg-[#4B7BEC] hover:text-white transition-all duration-200 relative cursor-pointer"
+                    className="w-full flex items-center gap-2 px-3 py-1.5 text-[14px] font-semibold rounded-md border border-[#FFC107]/40 bg-white/10 text-amber-50 hover:bg-[#FFC107] hover:text-[#593004] transition-all duration-200 relative cursor-pointer"
                   >
                     {item.icon}
                     <span className={`transition-all duration-300 overflow-hidden whitespace-nowrap ${isShrink ? "w-0 opacity-0" : "w-auto opacity-100"}`}>
@@ -175,11 +175,11 @@ function Sidebar() {
 
           {/* Footer */}
           <div className="mt-25 px-4">
-            <hr className="text-[#D1E1FF] mt-10" />
+            <hr className="border-[#FFC107]/25 mt-10" />
             <div className={`transition-all duration-300 ${isShrink ? "h-0 opacity-0 mb-0" : "h-auto opacity-100 mb-2"} overflow-hidden`}>
-              <p className="text-[11px] text-gray-400 whitespace-nowrap">Need immediate assistance?</p>
+              <p className="text-[11px] text-amber-100/80 whitespace-nowrap">Need immediate assistance?</p>
             </div>
-            <button className="w-full px-3 py-2 rounded-md bg-[#3B82F6] text-white text-[13px] font-medium hover:bg-[#2563EB] transition-all duration-200 relative cursor-pointer">
+            <button className="w-full px-3 py-2 rounded-md bg-[#FFC107] text-[#593004] text-[13px] font-bold hover:bg-[#FFD54F] transition-all duration-200 relative cursor-pointer">
               <span className={`transition-all duration-300 ${isShrink ? "opacity-0" : "opacity-100"}`}>Contact Support</span>
             </button>
           </div>

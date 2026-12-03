@@ -2,8 +2,9 @@
 @import "tailwindcss";
 
 :root {
-  --brand-primary: 91, 124, 250;
-  --brand-primary-hover: 75, 105, 220;
+  --brand-primary: 89, 48, 4;
+  --brand-primary-hover: 66, 35, 3;
+  --brand-accent: #FFC107;
   --text-main: #1A1A1A;
   --text-muted: #666666;
   --font-roboto: 'Roboto', sans-serif;
@@ -22,7 +23,7 @@ body {
 }
 
 .gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#5B7CFA] to-[#2E21A1];
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#593004] to-[#B47B1E];
 }
 
 .font-anek {

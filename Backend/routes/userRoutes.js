@@ -186,9 +186,9 @@ router.put("/update/:id", verifyUser, cloudinaryUpload.single("profile_pic"), as
     const { id } = req.params;
 
     // Only allow update if:
-    // 1. Admin is updating anyone
+    // 1. Admin/Staff is updating anyone
     // 2. User is updating their own account
-    if (req.user.role === "admin" && req.user._id.toString() !== id) {
+    if (req.user.role === "user" && req.user._id.toString() !== id) {
       return res.status(403).json({ success: false, message: "Not authorized to update this user" });
     }
 
@@ -299,7 +299,7 @@ router.delete("/delete/:id", verifyAdmin, async (req, res) => {
   try {
     const { id } = req.params;
 
-    const deletedUser = await User.findByIdAndDelete(id);
+    const deletedUser = await User.findByIdAndDelete(id).select("-password -profile_pic");
 
     if (!deletedUser) {
       return res.status(404).json({ success: false, message: "User not found" });
@@ -599,7 +599,7 @@ router.post("/new-user", verifyStaffAdmin, cloudinaryUpload.single("profile_pic"
 
 
 
-router.get("/counts", async (req, res) => {
+router.get("/counts", verifyStaffAdmin, async (req, res) => {
   try {
     const now = new Date();
 
@@ -746,7 +746,7 @@ router.get("/counts", async (req, res) => {
   }
 });
 
-router.get("/graph", async (req, res) => {
+router.get("/graph", verifyStaffAdmin, async (req, res) => {
   try {
     const { bdo } = req.query; // optional filter by BDO
     const matchStage = {};
@@ -1013,195 +1013,206 @@ router.post("/import-csv", verifyStaffAdmin, upload.single("file"), async (req, 
     // ✅ Cache to track centre_id counters for each (state-district-package)
     const centreCounters = {};
 
+    const districtAliases = {
+      "Tiruvallur": "Thiruvallur",
+      "Tiruvarur": "Thiruvarur",
+      "Tirupattur": "Tirupathur",
+    };
+
     for (const row of rows) {
       try {
+        const rawPassword = (row.Password ?? row.password ?? "").toString().trim();
+        const rawState = (row.State ?? "").toString().replace(/\s+/g, " ").trim();
+        const rawDistrict = (row.District ?? "").toString().replace(/\s+/g, " ").trim();
+        const district = districtAliases[rawDistrict] || rawDistrict;
+        const packageVal = (row["Package"] ?? row["package"] ?? "").toString().trim().toLowerCase();
+
         // ✅ Required fields check
-        if (!row.Name || !row.Password || !row.Mobile || !row.State || !row.District || !row["Package"]) {
-          throw new Error("Missing required fields (Name, Password, Mobile, State, District, Package)");
-        }
-
-        const state = row.State.trim();
-        const district = row.District.trim();
-        const packageName = row["Package"].trim().toLowerCase();
-
-        //  Validate state & district
-        const stateInfo = codes[state];
-        if (!stateInfo) throw new Error(`Invalid state: ${state}`);
-        if (!stateInfo.districts[district]) {
-          throw new Error(`Invalid district '${district}' for state '${state}'`);
-        }
-
-        if (!["makkalsevaimaiyam", "msm", "digimitram", "digigramam"].includes(packageName)) {
-          throw new Error(`Invalid package '${packageName}'`);
-        }
-
-        // Uniqueness checks
-        const existsMobile = await User.findOne({ mobile: row.Mobile.trim() });
-        if (existsMobile) throw new Error(`Mobile already exists: ${row.Mobile}`);
-
-        if (row.Email?.trim()) {
-          const existsEmail = await User.findOne({ email: row.Email.trim() });
-          if (existsEmail) throw new Error(`Email already exists: ${row.Email}`);
-        }
-
-        // ✅ Handle Centre ID
-        let centre_id;
-        let center = null;
-
-        if (row["Centre id"] && !isNaN(row["Centre id"].trim()) && row["Centre id"].trim() !== "") {
-          // If CSV has centre id, use that
-          center = Number(row["Centre id"].trim());
-        }
-
-        if (center !== null) {
-          // Use provided number directly
-          const stateCode = stateInfo.code;
-          centre_id = `${stateCode}/MSM/${center}`;
-        } else {
-          // Auto-generate next number per state
-          const key = `${state}-MSM`;
-          if (!centreCounters[key]) {
-            const stateCode = stateInfo.code;
-            const regex = new RegExp(`^${stateCode}/MSM/\\d+$`);
-
-            const lastUser = await User.aggregate([
-              { $match: { centre_id: { $regex: regex } } },
-              {
-                $project: {
-                  num: { $toInt: { $arrayElemAt: [{ $split: ["$centre_id", "/"] }, -1] } },
-                },
-              },
-              { $sort: { num: -1 } },
-              { $limit: 1 },
-            ]);
-
-            centreCounters[key] = lastUser.length > 0 ? lastUser[0].num : 2999;
+          if (!row.Name?.trim() || !rawPassword || !row.Mobile?.trim() || !rawState || !district || !packageVal) {
+            throw new Error("Missing required fields (Name, Password, Mobile, State, District, Package)");
           }
 
-          // Increment locally
-          centreCounters[key]++;
-          const nextNumber = centreCounters[key];
-          const stateCode = stateInfo.code;
-          centre_id = `${stateCode}/MSM/${nextNumber}`;
+          const state = rawState;
+          const packageName = packageVal;
+
+          //  Validate state & district
+          const stateInfo = codes[state];
+          if (!stateInfo) throw new Error(`Invalid state: ${state}`);
+          if (!stateInfo.districts[district]) {
+            throw new Error(`Invalid district '${district}' for state '${state}'`);
+          }
+
+          if (!["makkalsevaimaiyam", "msm", "digimitram", "digigramam"].includes(packageName)) {
+            throw new Error(`Invalid package '${packageName}'`);
+          }
+
+          // Uniqueness checks
+          const existsMobile = await User.findOne({ mobile: row.Mobile.trim() });
+          if (existsMobile) throw new Error(`Mobile already exists: ${row.Mobile}`);
+
+          if (row.Email?.trim()) {
+            const existsEmail = await User.findOne({ email: row.Email.trim() });
+            if (existsEmail) throw new Error(`Email already exists: ${row.Email}`);
+          }
+
+          // ✅ Handle Centre ID
+          let centre_id;
+          let center = null;
+
+          if (row["Centre id"] && !isNaN(row["Centre id"].trim()) && row["Centre id"].trim() !== "") {
+            // If CSV has centre id, use that
+            center = Number(row["Centre id"].trim());
+          }
+
+          if (center !== null) {
+            // Use provided number directly
+            const stateCode = stateInfo.code;
+            centre_id = `${stateCode}/MSM/${center}`;
+          } else {
+            // Auto-generate next number per state
+            const key = `${state}-MSM`;
+            if (!centreCounters[key]) {
+              const stateCode = stateInfo.code;
+              const regex = new RegExp(`^${stateCode}/MSM/\\d+$`);
+
+              const lastUser = await User.aggregate([
+                { $match: { centre_id: { $regex: regex } } },
+                {
+                  $project: {
+                    num: { $toInt: { $arrayElemAt: [{ $split: ["$centre_id", "/"] }, -1] } },
+                  },
+                },
+                { $sort: { num: -1 } },
+                { $limit: 1 },
+              ]);
+
+              centreCounters[key] = lastUser.length > 0 ? lastUser[0].num : 2999;
+            }
+
+            // Increment locally
+            centreCounters[key]++;
+            const nextNumber = centreCounters[key];
+            const stateCode = stateInfo.code;
+            centre_id = `${stateCode}/MSM/${nextNumber}`;
+          }
+
+          // ✅ Find BDO if any
+          const bdo = await User.findOne({ mobile: row["BDO Number"]?.trim() });
+
+          // ✅ Hash password
+          const salt = await bcrypt.genSalt(10);
+          const hashed = await bcrypt.hash(rawPassword, salt);
+
+          // ✅ Parse lat/lng
+          const loc = row["Location Link"] ? await extractLatLng(row["Location Link"]) : undefined;
+
+          // ✅ Parse training complete
+          const trainingScheduled = row["Training Complete"]?.toString().toUpperCase() === "TRUE";
+          const agreementSigned = row["Agreement Signed"]?.toString().toUpperCase() === "TRUE";
+
+          // ✅ Parse and validate dates
+          const createdAt = row["Created at"] ? parseCsvDate(row["Created at"]) : undefined;
+          const expiryDate = row["Expiry Date"] ? parseCsvDate(row["Expiry Date"]) : null;
+          if (createdAt && isNaN(createdAt)) throw new Error(`Invalid Created at: ${row["Created at"]}`);
+          if (expiryDate && isNaN(expiryDate)) throw new Error(`Invalid Expiry Date: ${row["Expiry Date"]}`);
+
+          // ✅ Construct User object
+          validUsers.push({
+            name: row.Name.trim(),
+            password: hashed,
+            centre_id,
+            location: {
+              state,
+              district,
+              place: row.Place || "",
+              pin: row.Pin || "",
+            },
+            mobile: row.Mobile.trim(),
+            email: row.Email?.trim() || "",
+            secondary_mobile: row["Secondary Mobile"]?.trim(),
+            source: row.Source || "",
+            franchise_fee: row["Franchise Fee"] || "",
+            remarks: row.Remarks || "",
+            status: row.Status?.toLowerCase() || "new",
+            expiry_date: expiryDate,
+            bdo: bdo ? bdo._id : null,
+            created_at: createdAt,
+            packageName: packageName === "msm" ? "makkalsevaimaiyam" : packageName,
+            address: row.Address || "",
+            package_feature: row["Package Feature"] || "",
+            location_link: loc,
+            trainingScheduled,
+            agreementSigned,
+          });
+        } catch (err) {
+          failedRows.push({ ...row, Error: err.message });
         }
-
-        // ✅ Find BDO if any
-        const bdo = await User.findOne({ mobile: row["BDO Number"]?.trim() });
-
-        // ✅ Hash password
-        const salt = await bcrypt.genSalt(10);
-        const hashed = await bcrypt.hash(row.Password.trim(), salt);
-
-        // ✅ Parse lat/lng
-        const loc = row["Location Link"] ? await extractLatLng(row["Location Link"]) : undefined;
-
-        // ✅ Parse training complete
-        const trainingScheduled = row["Training Complete"]?.toString().toUpperCase() === "TRUE";
-        const agreementSigned = row["Agreement Signed"]?.toString().toUpperCase() === "TRUE";
-
-        // ✅ Parse and validate dates
-        const createdAt = row["Created at"] ? parseCsvDate(row["Created at"]) : undefined;
-        const expiryDate = row["Expiry Date"] ? parseCsvDate(row["Expiry Date"]) : null;
-        if (createdAt && isNaN(createdAt)) throw new Error(`Invalid Created at: ${row["Created at"]}`);
-        if (expiryDate && isNaN(expiryDate)) throw new Error(`Invalid Expiry Date: ${row["Expiry Date"]}`);
-
-        // ✅ Construct User object
-        validUsers.push({
-          name: row.Name.trim(),
-          password: hashed,
-          centre_id,
-          location: {
-            state,
-            district,
-            place: row.Place || "",
-            pin: row.Pin || "",
-          },
-          mobile: row.Mobile.trim(),
-          email: row.Email?.trim() || "",
-          secondary_mobile: row["Secondary Mobile"]?.trim(),
-          source: row.Source || "",
-          franchise_fee: row["Franchise Fee"] || "",
-          remarks: row.Remarks || "",
-          status: row.Status?.toLowerCase() || "new",
-          expiry_date: expiryDate,
-          bdo: bdo ? bdo._id : null,
-          created_at: createdAt,
-          packageName: packageName === "msm" ? "makkalsevaimaiyam" : packageName,
-          address: row.Address || "",
-          package_feature: row["Package Feature"] || "",
-          location_link: loc,
-          trainingScheduled,
-          agreementSigned,
-        });
-      } catch (err) {
-        failedRows.push({ ...row, Error: err.message });
       }
-    }
 
     // ✅ Insert valid users (with robust error handling)
     let newUsers = [];
-    if (validUsers.length > 0) {
-      try {
-        newUsers = await User.insertMany(validUsers, { ordered: false });
-      } catch (bulkErr) {
-        console.warn("Partial insert error:", bulkErr?.writeErrors?.length || 0, "errors");
+      if (validUsers.length > 0) {
+        try {
+          newUsers = await User.insertMany(validUsers, { ordered: false });
+        } catch (bulkErr) {
+          console.warn("Partial insert error:", bulkErr?.writeErrors?.length || 0, "errors");
 
-        // ✅ Collect failed documents
-        if (bulkErr?.writeErrors?.length) {
-          bulkErr.writeErrors.forEach((e) => {
-            const idx = e.index;
-            failedRows.push({ ...validUsers[idx], Error: e.errmsg || e.message });
-          });
+          // ✅ Collect failed documents
+          if (bulkErr?.writeErrors?.length) {
+            bulkErr.writeErrors.forEach((e) => {
+              const idx = e.index;
+              failedRows.push({ ...validUsers[idx], Error: e.errmsg || e.message });
+            });
+          }
+
+          // ✅ Recover successfully inserted users
+          const failedMobiles = failedRows.map((f) => f.Mobile?.trim());
+          const insertedMobiles = validUsers
+            .map((u) => u.mobile)
+            .filter((m) => !failedMobiles.includes(m));
+
+          newUsers = await User.find({ mobile: { $in: insertedMobiles } });
         }
 
-        // ✅ Recover successfully inserted users
-        const failedMobiles = failedRows.map((f) => f.Mobile?.trim());
-        const insertedMobiles = validUsers
-          .map((u) => u.mobile)
-          .filter((m) => !failedMobiles.includes(m));
-
-        newUsers = await User.find({ mobile: { $in: insertedMobiles } });
+        // ✅ Finance records
+        await Promise.all(
+          newUsers.map(async (u) => {
+            if (u.franchise_fee) {
+              const financeRecord = new Finance({
+                user: u._id,
+                bdo: u.bdo ?? undefined,
+                amount: u.franchise_fee,
+                remarks: "New franchise",
+              });
+              await financeRecord.save();
+            }
+          })
+        );
       }
 
-      // ✅ Finance records
-      await Promise.all(
-        newUsers.map(async (u) => {
-          if (u.franchise_fee) {
-            const financeRecord = new Finance({
-              user: u._id,
-              bdo: u.bdo ?? undefined,
-              amount: u.franchise_fee,
-              remarks: "New franchise",
-            });
-            await financeRecord.save();
-          }
-        })
-      );
-    }
+      // ✅ Generate error CSV
+      let errorCsv = null;
+      if (failedRows.length > 0) {
+        const parser = new Parser();
+        errorCsv = parser.parse(failedRows);
+      }
 
-    // ✅ Generate error CSV
-    let errorCsv = null;
-    if (failedRows.length > 0) {
-      const parser = new Parser();
-      errorCsv = parser.parse(failedRows);
+      res.status(200).json({
+        success: true,
+        message: "CSV processed",
+        inserted: newUsers.length,
+        failed: failedRows.length,
+        errorCsv,
+      });
+    } catch (err) {
+      console.error("Import CSV Error:", err);
+      res.status(500).json({
+        success: false,
+        message: "Server error",
+        error: err.message,
+      });
     }
-
-    res.status(200).json({
-      success: true,
-      message: "CSV processed",
-      inserted: newUsers.length,
-      failed: failedRows.length,
-      errorCsv,
-    });
-  } catch (err) {
-    console.error("Import CSV Error:", err);
-    res.status(500).json({
-      success: false,
-      message: "Server error",
-      error: err.message,
-    });
-  }
-});
+  });
 
 // router.get("/get/:id", verifyStaffAdmin, async (req, res) => {
 //   try {
@@ -1272,6 +1283,9 @@ router.put("/active-services/:id", verifyAdmin, async (req, res) => {
 router.get("/active-services/:id", verifyUser, async (req, res) => {
   try {
     const id = req.params.id;
+    if (req.user.role === "user" && req.user._id.toString() !== id) {
+      return res.status(403).json({ success: false, message: "Forbidden" });
+    }
 
     const user = await User.findById(id).select("active_services");
     if (!user) {
@@ -1288,7 +1302,7 @@ router.get("/active-services/:id", verifyUser, async (req, res) => {
   }
 });
 
-router.put("/update-user/:id", verifyUser, cloudinaryUpload.single("profile_pic"), async (req, res) => {
+router.put("/update-user/:id", verifyStaffAdmin, cloudinaryUpload.single("profile_pic"), async (req, res) => {
   try {
     const id = req.params.id;
     let {
@@ -1617,16 +1631,4 @@ function parseCsvDate(s) {
   }
   return new Date(str);
 }
-router.get("/centreid", async (req, res) => {
-  try {
-    const center = await generateCentreId("Tamil Nadu", "Chennai", null, "makkalsevaimaiyam")
-    res.status(400).json({ success: true, center })
-  }
-  catch (err) {
-    res.status(500).json({ success: false, message: err.message });
-  }
-})
-
-
-
 export default router;

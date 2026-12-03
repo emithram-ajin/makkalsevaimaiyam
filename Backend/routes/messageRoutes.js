@@ -138,6 +138,9 @@ router.post("/send-message/:id", verifyAdmin, upload.single("image"), async (req
 router.get("/notifications/:userId", verifyUser, async (req, res) => {
   try {
     const { userId } = req.params;
+    if (req.user.role === "user" && req.user._id.toString() !== userId) {
+      return res.status(403).json({ success: false, message: "Forbidden" });
+    }
 
     // Populate messages array with actual Message documents
     const notification = await Notification.findOne({ userId }).populate({
@@ -175,6 +178,9 @@ router.get("/notifications/:userId", verifyUser, async (req, res) => {
 router.patch('/notifications/:userId/mark-all-read', verifyUser, async (req, res) => {
   try {
     const { userId } = req.params;
+    if (req.user.role === "user" && req.user._id.toString() !== userId) {
+      return res.status(403).json({ success: false, message: "Forbidden" });
+    }
 
     // Find user's notification document
     const notification = await Notification.findOne({ userId });
@@ -206,6 +212,9 @@ router.patch('/notifications/:userId/mark-all-read', verifyUser, async (req, res
 router.patch('/notifications/:userId/mark-read/:messageId', verifyUser, async (req, res) => {
   try {
     const { userId, messageId } = req.params;
+    if (req.user.role === "user" && req.user._id.toString() !== userId) {
+      return res.status(403).json({ success: false, message: "Forbidden" });
+    }
     // Try to find the notification entry by either the referenced Message id
     // or the notifications subdocument id. This makes the endpoint tolerant
     // to frontend sending either `msg.message._id` or the subdocument `msg._id`.
@@ -255,6 +264,9 @@ router.patch('/notifications/:userId/mark-read/:messageId', verifyUser, async (r
 router.delete('/notifications/:userId/clear-all', verifyUser, async (req, res) => {
   try {
     const { userId } = req.params;
+    if (req.user.role === "user" && req.user._id.toString() !== userId) {
+      return res.status(403).json({ success: false, message: "Forbidden" });
+    }
 
     const result = await Notification.updateOne(
       { userId },
@@ -275,9 +287,12 @@ router.delete('/notifications/:userId/clear-all', verifyUser, async (req, res) =
   }
 });
 
-router.get('/count/:userId', async (req, res) => {
+router.get('/count/:userId', verifyUser, async (req, res) => {
   try {
     const { userId } = req.params;
+    if (req.user.role === "user" && req.user._id.toString() !== userId) {
+      return res.status(403).json({ success: false, message: "Forbidden" });
+    }
 
     const notification = await Notification.findOne({ userId });
 

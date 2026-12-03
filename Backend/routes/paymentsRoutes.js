@@ -1,6 +1,7 @@
 import express from "express"
 import { PaymentsSchema } from "../models/payments.js"
 import { verifyUser } from "../middlewares/userAuth.js"
+import verifyStaffAdmin from "../middlewares/staffAuth.js"
 import PDFDocument from "pdfkit";
 import User from "../models/user.js";
 import fs from "fs";
@@ -14,6 +15,9 @@ const paymentsRouter = express.Router()
 paymentsRouter.post("/payments", verifyUser, async (req, res) => {
     try {
         const { user, customerName, phone, service } = req.body;
+        if (req.user.role === "user" && String(user) !== req.user._id.toString()) {
+            return res.status(403).json({ success: false, message: "Forbidden" });
+        }
         const receiptId = await generateReceiptId();
 
         // Save payment data
@@ -48,13 +52,13 @@ paymentsRouter.post("/payments", verifyUser, async (req, res) => {
         const contentWidth = doc.page.width - left - right;
 
         const colors = {
-            primary: "#0056F3",        // teal header + footer
-            stripe: "#E9FFFB",        // light bar
-            text: "#111827",        // main text
-            muted: "#6B7280",        // secondary text
-            border: "#DCEAF0",        // card border
-            divider: "#E7EEF3",        // row divider
-            accent: "#4C52A3"         // accent rule (header/total)
+            primary: "#593004",        // brand brown header + footer
+            stripe: "#FFF8E1",         // light amber bar
+            text: "#111827",           // main text
+            muted: "#6B7280",          // secondary text
+            border: "#F3E5AB",         // card border
+            divider: "#F5ECD7",        // row divider
+            accent: "#FFC107"          // amber accent rule
         };
 
         const formatINR = (n) =>
@@ -64,16 +68,17 @@ paymentsRouter.post("/payments", verifyUser, async (req, res) => {
         const headerHeight = 120;
         doc.rect(0, 0, doc.page.width, headerHeight).fill(colors.primary);
 
-        // Right logo (keep yours)
-        const logoWidth = 250;
-        const logoX = doc.page.width - logoWidth - 30;
-        const logoY = -5;
-        doc.image(logoBuffer, logoX, logoY, { width: logoWidth });
+        // Right circular logo + company info inside header
+        const logoSize = 68;
+        const logoX = 270;
+        const logoY = 26;
+        doc.image(logoBuffer, logoX, logoY, { width: logoSize, height: logoSize });
 
-        // Company block under logo
-        let companyY = 50;
-        doc.fillColor("white").font("Helvetica-Bold").fontSize(12)
-            // .text("DigiMitram CSP", logoX, companyY);
+        // Company block beside logo
+        const infoX = logoX + logoSize + 14;
+        let companyY = 30;
+        doc.fillColor(colors.accent).font("Helvetica-Bold").fontSize(13)
+            .text("Makkal Sevai Maiyam", infoX, companyY);
 
         companyY += 18;
         const capitalize = (str) => {
@@ -85,18 +90,18 @@ paymentsRouter.post("/payments", verifyUser, async (req, res) => {
         const district = capitalize(userData.location.district);
         const state = capitalize(userData.location.state);
 
-        doc.font("Helvetica").fontSize(10)
-            .text(`${place}, ${district}, ${state}`, logoX, companyY);
+        doc.fillColor("white").font("Helvetica").fontSize(10)
+            .text(`${place}, ${district}, ${state}`, infoX, companyY);
 
         companyY += 14;
-        doc.text(`Phone: ${userData.mobile} | Email: ${userData.email}`, logoX, companyY);
+        doc.text(`Phone: ${userData.mobile} | Email: ${userData.email}`, infoX, companyY);
 
         companyY += 14;
         doc.font("Helvetica-Bold")
-            .text(`Centre ID: ${userData.centre_id}`, logoX, companyY);
+            .text(`Centre ID: ${userData.centre_id}`, infoX, companyY);
 
         // Big title on the left
-        doc.fillColor("white").font("Helvetica").fontSize(40).text("Receipt", left, 40);
+        doc.fillColor(colors.accent).font("Helvetica-Bold").fontSize(40).text("Receipt", left, 40);
 
         // ---------- Thin light bar under header ----------
         doc.font("Helvetica-Bold").fontSize(12);
@@ -241,7 +246,7 @@ paymentsRouter.post("/payments", verifyUser, async (req, res) => {
 });
 
 
-paymentsRouter.get('/payments', verifyUser, async (req, res) => {
+paymentsRouter.get('/payments', verifyStaffAdmin, async (req, res) => {
     try {
         const payments = await PaymentsSchema.find().populate("user", "mobile centre_id")
         res.status(200).json({ success: true, message: "Payments getting succesfully", payments })
@@ -264,8 +269,15 @@ paymentsRouter.get('/payments-user', verifyUser, async (req, res) => {
 
 paymentsRouter.delete('/payments/:id', verifyUser, async (req, res) => {
     try {
-        const deletepayment = await PaymentsSchema.findByIdAndDelete(req.params.id)
-        res.status(200).json({ success: true, message: "Payment delete successfully", deletepayment })
+        const payment = await PaymentsSchema.findById(req.params.id);
+        if (!payment) {
+            return res.status(404).json({ success: false, message: "Payment not found" });
+        }
+        if (req.user.role === "user" && payment.user?.toString() !== req.user._id.toString()) {
+            return res.status(403).json({ success: false, message: "Forbidden" });
+        }
+        await payment.deleteOne();
+        res.status(200).json({ success: true, message: "Payment delete successfully", deletepayment: payment })
     } catch (error) {
         res.status(500).json({ success: false, message: "Payment delete Error" })
     }

@@ -9,7 +9,7 @@ const upload = multer({ storage });
 
 const aboutbannerRouter = express.Router();
 
-aboutbannerRouter.post('/aboutbanner', upload.single('image'), async (req, res) => {
+aboutbannerRouter.post('/aboutbanner', verifyAdmin, upload.single('image'), async (req, res) => {
   try {
     const { heading, subheading, sentence } = req.body;
 
@@ -69,7 +69,7 @@ aboutbannerRouter.get("/aboutbanner/image/:id", async (req, res) => {
   }
 });
 
-aboutbannerRouter.put("/aboutbanner/:id", upload.single("image"), async (req, res) => {
+aboutbannerRouter.put("/aboutbanner/:id", verifyAdmin, upload.single("image"), async (req, res) => {
   try {
     const { heading, subheading, sentence } = req.body;
     const updateData = { heading, subheading, sentence };
@@ -107,7 +107,7 @@ aboutbannerRouter.put("/aboutbanner/:id", upload.single("image"), async (req, re
 
 
 
-aboutbannerRouter.delete("/aboutbanner/:id", async (req, res) => {
+aboutbannerRouter.delete("/aboutbanner/:id", verifyAdmin, async (req, res) => {
   try {
     const deletedBanner = await AboutbannerSchema.findByIdAndDelete(req.params.id);
     

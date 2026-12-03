@@ -131,7 +131,7 @@ export default function Dashboard() {
       {showExpiryAlert && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300">
           <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300">
-            <div className="bg-gradient-to-r from-blue-500 to-blue-600 p-6 flex justify-between items-center relative overflow-hidden">
+            <div className="bg-[#593004] p-6 flex justify-between items-center relative overflow-hidden">
               <div className="absolute -right-4 -top-4 text-white/20">
                 <AlertTriangle size={100} />
               </div>
@@ -142,7 +142,7 @@ export default function Dashboard() {
             </div>
 
             <div className="p-8 space-y-6 text-center">
-              <div className="w-20 h-20 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mx-auto">
+              <div className="w-20 h-20 bg-[#FDF8F2] text-[#593004] rounded-full flex items-center justify-center mx-auto">
                 <AlertTriangle size={40} className="animate-pulse text-red-500" />
               </div>
               <div>
@@ -158,7 +158,7 @@ export default function Dashboard() {
 
               <button
                 onClick={handleCloseExpiryAlert}
-                className="w-full py-3.5 bg-blue-500 text-white font-bold rounded-2xl hover:bg-blue-600 active:scale-[0.98] transition-all shadow-md cursor-pointer"
+                className="w-full py-3.5 bg-[#593004] text-[#FFC107] font-bold rounded-2xl hover:bg-[#422303] active:scale-[0.98] transition-all shadow-md cursor-pointer"
               >
                 Okay, I understand
               </button>
@@ -171,7 +171,7 @@ export default function Dashboard() {
       {showPrompt && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300">
           <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300">
-            <div className="bg-blue-500 p-6 flex justify-between items-center relative overflow-hidden">
+            <div className="bg-[#593004] p-6 flex justify-between items-center relative overflow-hidden">
               <div className="absolute -right-4 -top-4 text-white/20">
                 <MapPinHouse size={100} />
               </div>
@@ -200,7 +200,7 @@ export default function Dashboard() {
                   </p>
                   <button
                     onClick={handleClosePrompt}
-                    className="w-full py-3.5 bg-blue-500 text-white font-bold rounded-2xl hover:bg-blue-600 transition-all shadow-md active:scale-[0.98]"
+                    className="w-full py-3.5 bg-[#593004] text-[#FFC107] font-bold rounded-2xl hover:bg-[#422303] transition-all shadow-md active:scale-[0.98]"
                   >
                     Go to Dashboard
                   </button>
@@ -208,7 +208,7 @@ export default function Dashboard() {
               ) : (
                 <>
                   <div className="text-center space-y-3">
-                    <div className="w-16 h-16 bg-teal-50 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="w-16 h-16 bg-[#FDF8F2] text-[#593004] rounded-full flex items-center justify-center mx-auto mb-4">
                       <MapPinHouse size={32} />
                     </div>
                     <h4 className="text-lg font-bold text-gray-800">Welcome to your Dashboard!</h4>
@@ -253,7 +253,7 @@ export default function Dashboard() {
                       onClick={handleFetchLiveLocation}
                       disabled={isFetchingLocation}
                       className={`w-full py-3.5 rounded-2xl text-sm font-bold transition-all shadow-md flex items-center justify-center gap-2
-                        ${isFetchingLocation ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-blue-500 text-white hover:bg-blue-600 active:scale-[0.98] cursor-pointer'}`}                    >
+                        ${isFetchingLocation ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-[#593004] text-[#FFC107] hover:bg-[#422303] active:scale-[0.98] cursor-pointer'}`}                    >
                       {isFetchingLocation ? (
                         <ClipLoader size={18} color="#9ca3af" />
                       ) : (

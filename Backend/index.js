@@ -31,62 +31,55 @@ import scrollRoutes from "./routes/scrollRoutes.js"
 import ToolsRouter from './routes/sidebarRoutes.js'
 import posterCategoryRouter from './routes/posterCategoryRouter.js'
 import ratechartRoutes from './routes/ratechartRoute.js'
+import { securityHeaders, sanitizeInput, createRateLimiter, getAllowedOrigins, requireJwtSecret } from "./middlewares/security.js";
 dotenv.config();
 
+requireJwtSecret();
+if (!process.env.MONGO_URI) {
+  throw new Error("MONGO_URI environment variable is required");
+}
 
-
+const isProduction = process.env.NODE_ENV === "production";
 const app = express();
 const PORT = process.env.PORT || 4000;
 
+app.set("trust proxy", 1);
+app.disable("x-powered-by");
+app.use(securityHeaders);
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ extended: true, limit: "50mb" }));
+app.use(sanitizeInput);
 
-// app.use(cors({
-//   origin: function (origin, callback) {
-//     const allowedOrigins = [
-//       "https://digimitram.com",
-//       "https://www.digimitram.com",
-//       "https://admin.digimitram.com",
-//       "https://api.digimitram.com",
-//       "http://localhost:5173",
-//       "http://localhost:5174"
-//     ];
-
-//     // For mobile apps, curl, Postman → origin will be null
-//     if (!origin) return callback(null, true);
-
-//     if (allowedOrigins.includes(origin)) {
-//       callback(null, true);
-//     } else {
-//       callback(new Error("CORS blocked for origin: " + origin));
-//     }
-//   },
-//   credentials: true,
-//   methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
-// }));
-
+const allowedOrigins = getAllowedOrigins();
 app.use(cors({
-  origin: [
-    "http://localhost:5175",
-    "http://localhost:5176",
-    "https://makkalsevaimaiyam.in",
-    "https://www.makkalsevaimaiyam.in",
-    "https://api.makkalsevaimaiyam.in",
-    "https://admin.makkalsevaimaiyam.in",
-    "https://makkalsevaimaiyam.com",
-    "https://www.makkalsevaimaiyam.com",
-    "https://api.makkalsevaimaiyam.com",
-    "https://admin.makkalsevaimaiyam.com",
-  ],
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error("CORS origin not allowed"));
+  },
   credentials: true,
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
 }));
 
+const authLoginLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 25, message: "Too many login attempts. Please try again later." });
+const authSensitiveLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 10, message: "Too many verification attempts. Please try again later." });
+const publicFormLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 30, message: "Too many submissions. Please try again later." });
+
+app.use("/api/auth/login", authLoginLimiter);
+app.use("/api/auth/admin-login", authLoginLimiter);
+app.use("/api/auth/forgot-password", authSensitiveLimiter);
+app.use("/api/auth/verify-otp", authSensitiveLimiter);
+app.use("/api/auth/reset-password", authSensitiveLimiter);
+app.use("/api/auth/superuser", authSensitiveLimiter);
+app.use("/api/auth/register", publicFormLimiter);
+app.use("/api/submit-form", publicFormLimiter);
+app.use("/api/contact-form", publicFormLimiter);
+app.use("/api/register-form", publicFormLimiter);
 
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 
-
-app.use(morgan("dev"));
+app.use(morgan(isProduction ? "combined" : "dev"));
 app.use("/api", router);
 app.use("/api/auth", authRouter);
 app.use("/api", adminService);
@@ -117,6 +110,22 @@ app.use('/api/ratechart', ratechartRoutes);
 
 app.get("/", (req, res) => {
   res.send("API Working");
+});
+
+app.use("/api", (req, res) => {
+  res.status(404).json({ success: false, message: "API route not found" });
+});
+
+app.use((err, req, res, next) => {
+  console.error("Unhandled error:", err.message);
+  if (err.message === "CORS origin not allowed") {
+    return res.status(403).json({ success: false, message: "Origin not allowed" });
+  }
+  const status = err.status || 500;
+  return res.status(status).json({
+    success: false,
+    message: isProduction && status >= 500 ? "Internal server error" : (err.message || "Internal server error"),
+  });
 });
 
 

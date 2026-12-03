@@ -1,5 +1,6 @@
 // routes/agreementRoutes.js
 import express from "express";
+import crypto from "crypto";
 import multer from "multer";
 import { PDFDocument, StandardFonts } from "pdf-lib";
 import fs from "fs";
@@ -128,6 +129,9 @@ async function generateAgreementPdf(user, signatureBuffer = null) {
 router.post("/save-details", verifyUser, async (req, res) => {
   try {
     const { userId, fathersName, dob, permanentAddress } = req.body;
+    if (req.user.role === "user" && req.user._id.toString() !== String(userId)) {
+      return res.status(403).json({ success: false, message: "Forbidden" });
+    }
     const user = await User.findById(userId);
     if (!user) return res.status(404).json({ success: false, message: "User not found" });
 
@@ -151,6 +155,9 @@ router.post("/save-details", verifyUser, async (req, res) => {
 router.post("/finalize/:userId", verifyUser, upload.single("signature"), async (req, res) => {
   try {
     const { userId } = req.params;
+    if (req.user.role === "user" && req.user._id.toString() !== userId) {
+      return res.status(403).json({ success: false, message: "Forbidden" });
+    }
     const user = await User.findById(userId);
     if (!user) return res.status(404).json({ success: false, message: "User not found" });
     if (!req.file) return res.status(400).json({ success: false, message: "Signature required" });
@@ -173,10 +180,13 @@ router.post("/finalize/:userId", verifyUser, upload.single("signature"), async (
 router.post("/send-otp", verifyUser, async (req, res) => {
   try {
     const { userId } = req.body;
+    if (req.user.role === "user" && req.user._id.toString() !== String(userId)) {
+      return res.status(403).json({ success: false, message: "Forbidden" });
+    }
     const user = await User.findById(userId);
     if (!user) return res.status(404).json({ success: false, message: "User not found" });
 
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    const otp = crypto.randomInt(100000, 1000000).toString();
     user.agreement.otp = otp;
     user.agreement.otpExpires = new Date(Date.now() + 5 * 60 * 1000);
     await user.save();
@@ -199,6 +209,9 @@ router.post("/send-otp", verifyUser, async (req, res) => {
 router.post("/verify-otp", verifyUser, async (req, res) => {
   try {
     const { userId, otp } = req.body;
+    if (req.user.role === "user" && req.user._id.toString() !== String(userId)) {
+      return res.status(403).json({ success: false, message: "Forbidden" });
+    }
     const user = await User.findById(userId);
     if (!user?.agreement?.otp) return res.status(400).json({ success: false, message: "OTP not sent yet" });
 
@@ -224,6 +237,9 @@ router.post("/verify-otp", verifyUser, async (req, res) => {
 router.get("/download-agreement/:userId", verifyUser, async (req, res) => {
   try {
     const { userId } = req.params;
+    if (req.user.role === "user" && req.user._id.toString() !== userId) {
+      return res.status(403).json({ success: false, message: "Forbidden" });
+    }
     const user = await User.findById(userId);
 
     if (!user || !user.agreement) return res.status(404).json({ success: false, message: "Agreement not found" });

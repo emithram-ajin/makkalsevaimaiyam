@@ -221,7 +221,7 @@ function AvailableService() {
               className="w-full h-full object-contain p-1"
             />
           ) : (
-            <span className="text-[#3B82F6]">
+            <span className="text-[#593004]">
               <HiOutlineLink size={38} />
             </span>
           )}
@@ -299,7 +299,7 @@ function AvailableService() {
                   placeholder="Search services..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-11 pr-4 py-2.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all placeholder:text-gray-400"
+                  className="w-full pl-11 pr-4 py-2.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#593004]/20 focus:border-[#593004] transition-all placeholder:text-gray-400"
                 />
               </div>
  
@@ -307,7 +307,7 @@ function AvailableService() {
               <div className="relative w-52" ref={dropdownRef}>
                 <button
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className="relative w-full py-2.5 pl-10 pr-10 bg-white border border-gray-300 rounded-lg text-left focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 cursor-pointer transition-all"
+                  className="relative w-full py-2.5 pl-10 pr-10 bg-white border border-gray-300 rounded-lg text-left focus:outline-none focus:ring-2 focus:ring-[#593004]/20 focus:border-[#593004] cursor-pointer transition-all"
                 >
                   <span className="absolute inset-y-0 left-0 flex items-center pl-3.5">
                     <Filter className="w-5 h-5 text-gray-400" />
@@ -331,8 +331,8 @@ function AvailableService() {
                         onClick={() => handleOptionSelect(option)}
                         className={`w-full py-2.5 px-6 text-left text-[13px] font-bold uppercase transition-all duration-200 cursor-pointer ${
                           selected === option
-                            ? "bg-blue-50 text-[#3B82F6]"
-                            : "text-gray-600 hover:bg-[#3B82F6] hover:text-white"
+                            ? "bg-[#FDF8F2] text-[#593004]"
+                            : "text-gray-600 hover:bg-[#593004] hover:text-[#FFC107]"
                         }`}
                       >
                         {option}
@@ -488,9 +488,9 @@ function AvailableService() {
                 Close
               </button>
               <button
-                className={`px-4 py-2 rounded-lg text-white cursor-pointer ${customerName.trim() && /^\d{10}$/.test(customerMobile)
-                    ? "bg-[#3B82F6]"
-                    : "bg-gray-400 cursor-not-allowed"
+                className={`px-4 py-2 rounded-lg cursor-pointer ${customerName.trim() && /^\d{10}$/.test(customerMobile)
+                    ? "bg-[#593004] text-[#FFC107] hover:bg-[#422303]"
+                    : "bg-gray-400 text-white cursor-not-allowed"
                   }`}
                 disabled={!customerName.trim() || !customerMobile.trim()}
                 onClick={async () => {

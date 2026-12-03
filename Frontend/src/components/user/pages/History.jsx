@@ -62,14 +62,14 @@ function Historypage() {
     }, [daysFilter, customers,]);
     return (
         <div className="p-5  h-screen w-full">
-            <h1 className="text-2xl font-bold text-[#3B82F6] text-center">History</h1>
-            <hr className="text-[#3B82F6] mt-5" />
+            <h1 className="text-2xl font-bold text-[#593004] text-center">History</h1>
+            <hr className="border-[#593004]/30 mt-5" />
             <div className="flex justify-end items-center mt-4">
                 {/* Headless UI Dropdown */}
                 <div className="relative w-40">
                     <Listbox value={daysFilter} onChange={setDaysFilter}>
                         <div className="relative">
-                            <Listbox.Button className="relative w-full cursor-default rounded-md border bg-gray-100 py-2 pl-3 pr-8 text-left text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <Listbox.Button className="relative w-full cursor-default rounded-md border bg-gray-100 py-2 pl-3 pr-8 text-left text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#593004]">
                                 <span>
                                     {dayOptions.find((opt) => opt.value === daysFilter)?.label}
                                 </span>
@@ -90,7 +90,7 @@ function Historypage() {
                                             key={opt.value}
                                             value={opt.value}
                                             className={({ active }) =>
-                                                `relative cursor-pointer select-none py-2 pl-8 pr-4 ${active ? "bg-blue-100 text-blue-900" : "text-gray-900"
+                                                `relative cursor-pointer select-none py-2 pl-8 pr-4 ${active ? "bg-amber-100 text-[#593004]" : "text-gray-900"
                                                 }`
                                             }
                                         >
@@ -103,7 +103,7 @@ function Historypage() {
                                                         {opt.label}
                                                     </span>
                                                     {selected && (
-                                                        <span className="absolute inset-y-0 left-2 flex items-center text-blue-600">
+                                                        <span className="absolute inset-y-0 left-2 flex items-center text-[#593004]">
                                                             <Check size={16} />
                                                         </span>
                                                     )}
@@ -143,7 +143,7 @@ function Historypage() {
 
             {/* table */}
             <div className="bg-white rounded-lg shadow-sm border border-gray-100 mt-8">
-                <div className="bg-[#F0F7FF] p-5 rounded-t-xl border border-[#BEE3F8] shadow-sm w-full">
+                <div className="bg-[#FDF8F2] p-5 rounded-t-xl border border-[#F3E5AB] shadow-sm w-full">
                     <h2 className="text-gray-600 text-sm font-medium">
                         Number of Customers
                     </h2>
@@ -151,10 +151,10 @@ function Historypage() {
                         <p className="text-2xl font-bold text-gray-900">
                             {filteredCustomers.length}
                         </p>
-                        <span className="text-xs font-semibold text-[#3B82F6] bg-blue-50 px-2 py-0.5 rounded-full">
+                        <span className="text-xs font-semibold text-[#593004] bg-amber-100 px-2 py-0.5 rounded-full">
                             +12%
                         </span>
-                        <div className="bg-blue-50 p-1.5 rounded-md text-[#3B82F6]">
+                        <div className="bg-amber-100 p-1.5 rounded-md text-[#593004]">
                             <Users size={18} />
                         </div>
                     </div>
@@ -166,9 +166,9 @@ function Historypage() {
                 <div className="overflow-x-auto">
                     <table className="w-full">
                         <thead>
-                            <tr className="bg-[#3B82F6]">
+                            <tr className="bg-[#593004]">
                                 <th
-                                    className="text-left py-3 px-6 text-white font-medium text-sm"
+                                    className="text-left py-3 px-6 text-[#FFC107] font-medium text-sm"
                                 // style={{ borderTopLeftRadius: "13px" }}
                                 >
                                     Date

@@ -164,7 +164,7 @@ function AddCategory() {
       {/* Add Category Button */}
       <button
         onClick={() => setIsAddOpen(true)}
-        className="flex items-center gap-2 bg-[#5B7CFA] text-white p-2 rounded hover:bg-[#4B69DC] cursor-pointer"
+        className="flex items-center gap-2 bg-[#593004] text-white p-2 rounded hover:bg-[#422303] cursor-pointer"
       >
         <Plus size={18} />
         <span>Add a new Category</span>
@@ -173,7 +173,7 @@ function AddCategory() {
       {/* ✅ Table */}
       <div className="overflow-x-auto mt-6">
         <table className="w-full border border-gray-200 rounded-lg overflow-hidden">
-          <thead className="bg-[#5B7CFA] text-white">
+          <thead className="bg-[#593004] text-white">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
@@ -214,7 +214,7 @@ function AddCategory() {
       {isAddOpen && (
         <div className="fixed inset-0 bg-black/40 bg-opacity-40 flex justify-center items-center z-50">
           <div className="bg-white rounded-lg shadow-lg w-[400px]">
-            <div className="bg-[#5B7CFA] text-white px-4 py-3 flex justify-between items-center rounded-t-lg">
+            <div className="bg-[#593004] text-white px-4 py-3 flex justify-between items-center rounded-t-lg">
               <h2 className="text-lg font-bold">Add a new category</h2>
               <button onClick={() => setIsAddOpen(false)}>✖</button>
             </div>
@@ -225,16 +225,16 @@ function AddCategory() {
                 placeholder="Category Name"
                 value={categoryName}
                 onChange={(e) => setCategoryName(e.target.value)}
-                className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300"
+                className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#593004]"
               />
               <input type="number" value={priority} onChange={(e) => setPriority(e.target.value)}
-                className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300" placeholder="Enter Priority" />
+                className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#593004]" placeholder="Enter Priority" />
             </div>
 
             <div className="p-4 flex justify-center gap-4">
               <button
                 onClick={handleSave}
-                className="bg-[#5B7CFA] text-white px-5 py-2 rounded hover:bg-[#4B69DC] cursor-pointer"
+                className="bg-[#593004] text-white px-5 py-2 rounded hover:bg-[#422303] cursor-pointer"
               >
                 Save
               </button>
@@ -253,7 +253,7 @@ function AddCategory() {
       {isEditOpen && (
         <div className="fixed inset-0 bg-black/40 bg-opacity-40 flex justify-center items-center z-50">
           <div className="bg-white rounded-lg shadow-lg w-[400px]">
-            <div className="bg-[#5B7CFA] text-white px-4 py-3 flex justify-between items-center rounded-t-lg">
+            <div className="bg-[#593004] text-white px-4 py-3 flex justify-between items-center rounded-t-lg">
               <h2 className="text-lg font-bold">Edit Category</h2>
               <button onClick={() => setIsEditOpen(false)}>✖</button>
             </div>
@@ -264,16 +264,16 @@ function AddCategory() {
                 placeholder="Category Name"
                 value={categoryName}
                 onChange={(e) => setCategoryName(e.target.value)}
-                className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300"
+                className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#593004]"
               />
               <input type="number" value={priority} onChange={(e) => setPriority(e.target.value)}
-                className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300" />
+                className="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#593004]" />
             </div>
 
             <div className="p-4 flex justify-center gap-4">
               <button
                 onClick={handleUpdate}
-                className="bg-[#5B7CFA] text-white px-5 py-2 rounded hover:bg-[#4B69DC] cursor-pointer"
+                className="bg-[#593004] text-white px-5 py-2 rounded hover:bg-[#422303] cursor-pointer"
               >
                 Update
               </button>

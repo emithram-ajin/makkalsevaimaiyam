@@ -4,7 +4,7 @@ import Swal from "sweetalert2";
 export function Loading1() {
     return (
         <div className="flex items-center justify-center h-64">
-            <ClipLoader color="#19A684" size={50} />
+            <ClipLoader color="#593004" size={50} />
         </div>
     );
 }

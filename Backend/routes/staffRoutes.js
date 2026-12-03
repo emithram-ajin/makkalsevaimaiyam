@@ -27,13 +27,26 @@ const upload = multer({
   limits: { fileSize: 5 * 1024 * 1024 } 
 });
 
-router.post(
-  "/add",
-  verifyAdmin,
+const handleStaffUpload = (req, res, next) => {
   upload.fields([
     { name: "profile_pic", maxCount: 1 },
     { name: "id_proof", maxCount: 1 },
-  ]),
+  ])(req, res, (err) => {
+    if (err) {
+      console.error("Staff upload error:", err);
+      return res.status(err.http_code || 500).json({
+        success: false,
+        message: err.message || "File upload failed",
+      });
+    }
+    next();
+  });
+};
+
+router.post(
+  "/add",
+  verifyAdmin,
+  handleStaffUpload,
   async (req, res) => {
     try {
       const {
@@ -50,10 +63,10 @@ router.post(
       let official_phone = req.body.official_phone;
 
       // ✅ Required fields check (location not mandatory anymore)
-      if (!name || !password || !mobile || !email) {
+      if (!name || !password || !mobile || !email || !designation) {
         return res.status(400).json({
           success: false,
-          message: "Name, Mobile, Email, and Password are required",
+          message: "Name, Mobile, Email, Designation, and Password are required",
         });
       }
 
@@ -370,7 +383,7 @@ router.put(
   }
 );
 
-router.get("/financeall", verifyUser, async (req, res) => {
+router.get("/financeall", verifyStaffAdmin, async (req, res) => {
   try {
     const { user, bdo, amount, days } = req.query;
     let filter = {};
@@ -421,7 +434,7 @@ router.get("/financeall", verifyUser, async (req, res) => {
 });
 
 
-router.put("/finance/:id", verifyUser, async (req, res) => {
+router.put("/finance/:id", verifyAdmin, async (req, res) => {
   try {
     const { amount } = req.body;
 
@@ -446,7 +459,7 @@ router.put("/finance/:id", verifyUser, async (req, res) => {
 });
 
 
-router.delete("/finance/:id", verifyUser, async (req, res) => {
+router.delete("/finance/:id", verifyAdmin, async (req, res) => {
   try {
     const finance = await Finance.findById(req.params.id); // <-- add await
 

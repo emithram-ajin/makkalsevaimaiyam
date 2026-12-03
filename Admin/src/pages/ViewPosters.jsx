@@ -133,8 +133,8 @@ function ViewPosters() {
             key={cat._id}
             onClick={() => setActiveTab(cat.name)}
             className={`px-5 py-2 rounded-lg font-medium transition-colors cursor-pointer shrink-0 ${activeTab === cat.name
-              ? "bg-blue-500 text-white"
-              : "bg-blue-100 text-blue-600"
+              ? "bg-[#593004] text-[#FFC107]"
+              : "bg-amber-100 text-[#593004]"
               }`}
           >
             {cat.name}
@@ -168,7 +168,7 @@ function ViewPosters() {
                 {/* Actions */}
                 <div className="flex gap-2 mt-auto">
                   <button
-                    className="flex-1 flex items-center justify-center gap-1 bg-[#5B7CFA] hover:opacity-90 text-white py-1.5 px-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors shadow-sm"
+                    className="flex-1 flex items-center justify-center gap-1 bg-[#593004] hover:opacity-90 text-white py-1.5 px-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors shadow-sm"
                     onClick={() => {
                       setEditingPoster(poster);
                       setNewTitle(poster.title);
@@ -208,7 +208,7 @@ function ViewPosters() {
               ✖
             </button>
 
-            <h2 className="text-xl font-bold text-center text-blue-600 mb-6 pb-2 border-b border-blue-100">
+            <h2 className="text-xl font-bold text-center text-[#593004] mb-6 pb-2 border-b border-amber-200">
               Edit Poster
             </h2>
 
@@ -222,10 +222,10 @@ function ViewPosters() {
                     type="file"
                     accept="image/*"
                     onChange={(e) => setNewImage(e.target.files[0])}
-                    className="w-full border border-gray-200 rounded-xl p-2.5 pr-10 text-sm focus:ring-2 focus:ring-blue-500 outline-none cursor-pointer"
+                    className="w-full border border-gray-200 rounded-xl p-2.5 pr-10 text-sm focus:ring-2 focus:ring-[#593004] outline-none cursor-pointer"
                   />
                   <Upload
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-blue-500 pointer-events-none"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#593004] pointer-events-none"
                     size={20}
                   />
                 </div>
@@ -239,7 +239,7 @@ function ViewPosters() {
                   type="text"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full border border-gray-200 rounded-xl p-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full border border-gray-200 rounded-xl p-2.5 text-sm focus:ring-2 focus:ring-[#593004] outline-none"
                 />
               </div>
             </div>
@@ -253,7 +253,7 @@ function ViewPosters() {
               </button>
               <button
                 onClick={handleUpdatePoster}
-                className="px-5 py-2 bg-[#5B7CFA] hover:opacity-90 text-white font-bold rounded-xl transition-colors shadow-md cursor-pointer"
+                className="px-5 py-2 bg-[#593004] hover:opacity-90 text-white font-bold rounded-xl transition-colors shadow-md cursor-pointer"
               >
                 Update
               </button>
@@ -273,7 +273,7 @@ function ViewPosters() {
               ✖
             </button>
 
-            <h2 className="text-xl font-bold text-center text-[#5B7CFA] mb-4 pb-2 border-b border-blue-100">
+            <h2 className="text-xl font-bold text-center text-[#593004] mb-4 pb-2 border-b border-amber-200">
               Delete Poster
             </h2>
             <p className="text-center text-gray-600 mb-8 font-medium">

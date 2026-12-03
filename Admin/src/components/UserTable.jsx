@@ -340,7 +340,7 @@ const UserTable = ({ userfilter, paramStatus = "" }) => {
             />
             {row.original.verification && (
               <div className="absolute -top-1 -right-1 bg-white rounded-full p-[0.5px] shadow-sm z-10">
-                <CheckBadgeIcon className="h-4 w-4 text-blue-500" />
+                <CheckBadgeIcon className="h-4 w-4 text-[#593004]" />
               </div>
             )}
           </div>
@@ -409,9 +409,9 @@ const UserTable = ({ userfilter, paramStatus = "" }) => {
       cell: ({ row }) => (
         <span
           className={`px-2 py-1 rounded text-xs ${row.original.status === "active"
-            ? "bg-blue-100 text-blue-600"
+            ? "bg-green-100 text-green-600"
             : row.original.status === "new"
-              ? "bg-blue-100 text-blue-600"
+              ? "bg-amber-100 text-[#593004]"
               : "bg-red-100 text-red-600"
             }`}
         >
@@ -444,7 +444,7 @@ const UserTable = ({ userfilter, paramStatus = "" }) => {
             >
               <div className="py-1">
                 <MenuItem as="button" onClick={() => navigate(`/admin/ViewUser/${user._id}`)} className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
-                  <EyeIcon className="h-5 w-5 text-indigo-500" />
+                  <EyeIcon className="h-5 w-5 text-[#593004]" />
                   View User
                 </MenuItem>
                 {
@@ -455,7 +455,7 @@ const UserTable = ({ userfilter, paramStatus = "" }) => {
                     </MenuItem> :
                     user.status === "inactive" ?
                       <MenuItem as="button" onClick={() => { setRenewModal(true); setSelectedUser(user); }} className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
-                        <ArrowPathIcon className="h-5 w-5 text-blue-500" />
+                        <ArrowPathIcon className="h-5 w-5 text-[#593004]" />
                         Renew ID
                       </MenuItem> :
                       <MenuItem
@@ -463,7 +463,7 @@ const UserTable = ({ userfilter, paramStatus = "" }) => {
                         onClick={() => { setShowForm(true); setActivemode(true); setSelectedUser(user); }}
                         className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
                       >
-                        <CheckCircleIcon className="h-5 w-5 text-blue-500" />
+                        <CheckCircleIcon className="h-5 w-5 text-[#593004]" />
                         Active User
                       </MenuItem>
                 }
@@ -473,7 +473,7 @@ const UserTable = ({ userfilter, paramStatus = "" }) => {
                   onClick={() => { setShowForm(true); setSelectedUser(user); }}
                   className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
                 >
-                  <PencilSquareIcon className="h-5 w-5 text-blue-500" />
+                  <PencilSquareIcon className="h-5 w-5 text-[#593004]" />
                   Edit Details
                 </MenuItem>
 
@@ -494,7 +494,7 @@ const UserTable = ({ userfilter, paramStatus = "" }) => {
                   Change Password
                 </MenuItem>
                 <MenuItem as="button" onClick={() => handlesendwelcome(user._id)} className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
-                  <Mail className="h-5 w-5 text-blue-500" />
+                  <Mail className="h-5 w-5 text-[#593004]" />
 
                   Send Welcome Kit
                 </MenuItem>
@@ -646,7 +646,7 @@ const UserTable = ({ userfilter, paramStatus = "" }) => {
               setGlobalFilter(value);
               fetchUsers(1, value); // always fetch page 1 with search term
             }}
-            className="w-full sm:w-2/3 md:w-3/4 lg:w-[400px]  px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+            className="w-full sm:w-2/3 md:w-3/4 lg:w-[400px]  px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#593004] outline-none"
           />
 
 
@@ -861,7 +861,7 @@ const UserTable = ({ userfilter, paramStatus = "" }) => {
                       key={option.id}
                       value={option.id}
                       className={({ active }) =>
-                        `relative cursor-pointer select-none py-2 pl-4 pr-4 rounded-lg mx-1 ${active ? "bg-blue-100 text-blue-900" : "text-gray-700"
+                        `relative cursor-pointer select-none py-2 pl-4 pr-4 rounded-lg mx-1 ${active ? "bg-amber-100 text-[#593004]" : "text-gray-700"
                         }`
                       }
                     >
@@ -1051,14 +1051,14 @@ const UserTable = ({ userfilter, paramStatus = "" }) => {
                 placeholder="New Password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#593004] focus:border-[#593004] transition"
               />
               <input
                 type="text"
                 placeholder="Confirm Password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#593004] focus:border-[#593004] transition"
               />
             </div>
 
@@ -1072,7 +1072,7 @@ const UserTable = ({ userfilter, paramStatus = "" }) => {
               </button>
               <button
                 onClick={handleChangePassword}
-                className="px-5 py-2 rounded-xl bg-[rgb(var(--brand-primary))] text-white font-medium hover:bg-blue-700 shadow-md transition cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[rgb(var(--brand-primary))] text-[#FFC107] font-semibold hover:bg-[rgb(var(--brand-primary-hover))] shadow-md transition cursor-pointer"
               >
                 Update
               </button>
@@ -1163,7 +1163,7 @@ const UserTable = ({ userfilter, paramStatus = "" }) => {
               <select
                 value={bdo}
                 onChange={(e) => setBdo(e.target.value)}
-                className="w-full flex items-center justify-between rounded-lg border border-blue-400 bg-white px-3 py-2 text-sm sm:text-base text-left cursor-pointer hover:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all"
+                className="w-full flex items-center justify-between rounded-lg border border-[#593004]/50 bg-white px-3 py-2 text-sm sm:text-base text-left cursor-pointer hover:border-[#593004] focus:outline-none focus:ring-1 focus:ring-[#593004] transition-all"
               >
                 <option value="">Select BDO </option>
                 {staff.map((member) => {
@@ -1199,7 +1199,7 @@ const UserTable = ({ userfilter, paramStatus = "" }) => {
               </button>
               <button
                 onClick={handleRenew}
-                className="px-4 py-2 bg-blue-500 text-white rounded-full   hover:bg-blue-600 cursor-pointer"
+                className="px-4 py-2 bg-[#593004] text-[#FFC107] rounded-full hover:bg-[#422303] cursor-pointer font-semibold"
               >
                 Save
               </button>
@@ -1227,7 +1227,7 @@ const UserTable = ({ userfilter, paramStatus = "" }) => {
               <select
                 value={notifitcationtype}
                 onChange={(e) => setNotifitcationtype(e.target.value)}
-                className="border-2 border-gray-300 uppercase rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-100"
+                className="border-2 border-gray-300 uppercase rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#593004]/30"
               >
                 <option value="notification">Notification</option>
                 <option value="Promotion">Promotion</option>
@@ -1239,14 +1239,14 @@ const UserTable = ({ userfilter, paramStatus = "" }) => {
                 placeholder="Enter title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="border-2 border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-100"
+                className="border-2 border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#593004]/30"
               />
 
               <textarea
                 placeholder="Enter message"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="border-2 border-gray-300 rounded-md px-3 py-2 h-24 resize-none focus:outline-none focus:ring-2 focus:ring-blue-100"
+                className="border-2 border-gray-300 rounded-md px-3 py-2 h-24 resize-none focus:outline-none focus:ring-2 focus:ring-[#593004]/30"
               />
               <div className="flex justify-end gap-3 mt-3">
                 <button
@@ -1258,7 +1258,7 @@ const UserTable = ({ userfilter, paramStatus = "" }) => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#5B7CFA] text-white rounded-lg hover:bg-[#4B69DC] cursor-pointer"
+                  className="px-4 py-2 bg-[#593004] text-white rounded-lg hover:bg-[#422303] cursor-pointer"
                 >
                   Send
                 </button>

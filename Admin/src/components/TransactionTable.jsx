@@ -117,7 +117,7 @@ const TransactionTable = ({ filter }) => {
           className={`px-2 py-1 rounded text-xs ${row.original.user?.status === "active"
             ? "bg-green-100 text-green-600"
             : row.original.user?.status === "new"
-              ? "bg-blue-100 text-blue-600"
+              ? "bg-amber-100 text-[#593004]"
               : "bg-red-100 text-red-600"
             }`}
         >

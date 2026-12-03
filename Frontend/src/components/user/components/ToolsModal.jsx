@@ -20,13 +20,13 @@ function ToolsModal({ isOpen, onClose, categoryData }) {
     <div className="fixed inset-0 bg-black/40 bg-opacity-50 flex items-center justify-center z-[200]">
       <div className="bg-white rounded-lg w-[900px] max-h-[600px] overflow-hidden">
         {/* Modal Header */}
-        <div className="relative flex items-center justify-center p-6 border-b border-[#3B82F6]">
-          <h2 className="text-2xl font-bold text-[#3B82F6]">
+        <div className="relative flex items-center justify-center p-6 border-b border-[#593004]/20 bg-[#593004]">
+          <h2 className="text-2xl font-bold text-[#FFC107]">
             {categoryData.category}
           </h2>
           <button
             onClick={onClose}
-            className="absolute right-6 text-gray-500 hover:text-gray-700 cursor-pointer"
+            className="absolute right-6 text-[#FFC107] hover:text-white cursor-pointer"
           >
             <X size={24} />
           </button>
@@ -37,7 +37,7 @@ function ToolsModal({ isOpen, onClose, categoryData }) {
           <div className="flex-1 p-6 overflow-y-auto">
             {/* Description */}
             <div className="mb-6">
-              <p className="text-sm text-[#3B82F6] leading-relaxed text-center">
+              <p className="text-sm text-[#593004] leading-relaxed text-center">
                 {categoryData.description}
               </p>
             </div>
@@ -51,8 +51,8 @@ function ToolsModal({ isOpen, onClose, categoryData }) {
                       key={sub.name}
                       onClick={() => setActiveSubcategory(sub.name)}
                       className={`px-4 py-2 text-sm rounded-full border transition-colors cursor-pointer ${activeSubcategory === sub.name
-                          ? "bg-[#3B82F6] text-white border-[#3B82F6]"
-                          : "bg-blue-50 text-[#3B82F6] border-[#BEE3F8] hover:bg-[#E0EBFF]"
+                          ? "bg-[#593004] text-[#FFC107] border-[#593004]"
+                          : "bg-[#FDF8F2] text-[#593004] border-[#F3E5AB] hover:bg-amber-100"
                         }`}
                     >
                       {sub.name}
@@ -88,7 +88,7 @@ function ToolsModal({ isOpen, onClose, categoryData }) {
                           />
                         )}
                       </div>
-                      <p className="text-xs text-gray-700 group-hover:text-[#3B82F6] font-medium">
+                      <p className="text-xs text-gray-700 group-hover:text-[#593004] font-medium">
                         {tool.title}
                       </p>
                     </a>

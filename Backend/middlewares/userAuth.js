@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
 import User, { SharedUser } from "../models/user.js";
+import { requireJwtSecret } from "./security.js";
 
 export const verifyUser = async (req, res, next) => {
   try {
@@ -12,7 +13,7 @@ export const verifyUser = async (req, res, next) => {
     const token = authHeader.split(" ")[1];
 
     // Verify token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || "your_secret_key");
+    const decoded = jwt.verify(token, requireJwtSecret());
 
     // Find user - check shared DB first, then local DB
     let user = await SharedUser.findById(decoded.id).select("-password");

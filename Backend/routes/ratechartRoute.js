@@ -3,6 +3,7 @@ import multer from "multer";
 import path from "path";
 import fs from "fs";
 import { verifyUser } from "../middlewares/userAuth.js";
+import verifyAdmin from "../middlewares/adminAuth.js";
 
 const router = express.Router();
 
@@ -21,10 +22,21 @@ const storage = multer.diskStorage({
   },
 });
 
-const upload = multer({ storage });
+const upload = multer({
+  storage,
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype !== "application/pdf") {
+      return cb(new Error("Only PDF files are allowed"));
+    }
+    cb(null, true);
+  },
+});
 
 // ✅ Upload/Replace Rate Chart
-router.post("/", upload.single("file"), (req, res) => {
+router.post("/", verifyAdmin, upload.single("file"), (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ success: false, message: "PDF file is required" });
+  }
   return res.json({
     success: true,
     message: "Rate chart uploaded and replaced successfully",

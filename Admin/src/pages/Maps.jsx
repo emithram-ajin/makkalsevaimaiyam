@@ -174,7 +174,7 @@ function UserMap() {
             </div>
             <div style={{ borderTop: "1px solid #E5E7EB", paddingTop: "8px", marginTop: "4px", display: "flex", justifyContent: "space-between" }}>
               <span style={{ fontSize: "11px", fontWeight: "800", color: "#111827" }}>Visible</span>
-              <span style={{ fontSize: "11px", fontWeight: "900", color: "#2563EB" }}>{filteredLocations.length}</span>
+              <span style={{ fontSize: "11px", fontWeight: "900", color: "#593004" }}>{filteredLocations.length}</span>
             </div>
           </div>
         </div>
@@ -210,7 +210,7 @@ function UserMap() {
                       <img src={user.cloudinaryProfileUrl ? user.cloudinaryProfileUrl.replace("/upload/", "/upload/w_100,h_100,c_thumb/") : "/images/fallbackprofile.jpg"} className="w-12 h-12 rounded-full mb-2 border-2 border-gray-100 shadow-sm" alt={user.name} />
                       <strong className="text-sm block">{user.name}</strong>
                       <span className="text-xs text-gray-500">{user.centre_id}</span>
-                      <span className="text-xs text-blue-600 font-medium block mt-1">{user.mobile}</span>
+                      <span className="text-xs text-[#593004] font-medium block mt-1">{user.mobile}</span>
                       <div className="mt-2 flex items-center gap-1">
                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: user.status === 'active' ? '#22C55D' : user.status === 'new' ? '#EAB308' : '#9CA3AF' }}></span>
                          <span className="text-[10px] uppercase font-bold text-gray-600">{user.status}</span>

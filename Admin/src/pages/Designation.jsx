@@ -222,7 +222,7 @@ function Designation() {
                                 Cancel
                             </button>
                             <button
-                                className="px-4 py-1 bg-blue-600 text-white rounded cursor-pointer"
+                                className="px-4 py-1 bg-[#593004] text-[#FFC107] hover:bg-[#422303] rounded cursor-pointer font-semibold"
                                 onClick={handlesubmit}
                             >
                                 {editId ? "Update" : "Submit"}

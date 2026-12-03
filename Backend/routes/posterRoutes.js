@@ -202,43 +202,49 @@ async function generateFullPoster(
 
     <!-- Top Row -->
     <image href="data:image/svg+xml;base64,${logoBase64}"
-           x="70" y="-30" height="170" width="500" />
+           x="45" y="10" height="90" width="90" />
+    <text x="150" y="54" font-size="34" font-weight="bold" font-family="Arial" fill="#593004">
+      Makkal Sevai Maiyam
+    </text>
+    <text x="150" y="84" font-size="18" font-weight="bold" font-family="Arial" fill="#8B5A19">
+      Digital &amp; Citizen Service Center
+    </text>
 
            <svg viewBox="0 0 10 100" xmlns="http://www.w3.org/2000/svg" style="width:20px; height:100px;" x="670" y="15">
-  <line x1="5" y1="0" x2="5" y2="70" stroke="#2F2C68" stroke-width="3" stroke-linecap="round" />
+  <line x1="5" y1="0" x2="5" y2="70" stroke="#593004" stroke-width="3" stroke-linecap="round" />
 </svg>
 
 
   <text x="${metadata.width - 350}" y="70"
       font-size="36" font-weight="bold"
-      font-family="Arial" fill="#003366"
+      font-family="Arial" fill="#593004"
       textLength="400" lengthAdjust="spacingAndGlyphs" >
   ${escapeXml(userInfo.place || "Unknown Place")}
 </text>
 
 
     <!-- Divider line -->
-    <line x1="0" y1="110" x2="${metadata.width}" y2="110" stroke="#ccc" stroke-width="2" />
+    <line x1="0" y1="110" x2="${metadata.width}" y2="110" stroke="#FFC107" stroke-width="3" />
 
     <!-- Bottom Row Background -->
-    <rect x="0" y="110" width="100%" height="90" fill="#0a4dad" />
+    <rect x="0" y="110" width="100%" height="90" fill="#593004" />
 
     <!-- Phone Section -->
-    <circle cx="80" cy="155" r="25" fill="white" />
+    <circle cx="80" cy="155" r="25" fill="#FFC107" />
     <svg xmlns="http://www.w3.org/2000/svg" x="68" y="140" width="26" height="26" 
-         viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5" 
+         viewBox="0 0 24 24" fill="none" stroke="#593004" stroke-width="2.5" 
          stroke-linecap="round" stroke-linejoin="round">
       <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>
     </svg>
-    <text x="120" y="150" font-size="18" font-family="Arial" fill="white">For More Info</text>
+    <text x="120" y="150" font-size="18" font-family="Arial" fill="#FFC107" font-weight="bold">For More Info</text>
     <text x="120" y="177" font-size="30" font-family="Arial" font-weight="bold" fill="white" letter-spacing="2">
       ${escapeXml(userInfo.phone || "+91 00000 00000")}
     </text>
 
     <!-- Location Section -->
-    <circle cx="${metadata.width - 470}" cy="155" r="25" fill="white" />
+    <circle cx="${metadata.width - 470}" cy="155" r="25" fill="#FFC107" />
     <svg xmlns="http://www.w3.org/2000/svg" x="${597}" y="140" width="26" height="26" 
-         viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5" 
+         viewBox="0 0 24 24" fill="none" stroke="#593004" stroke-width="2.5" 
          stroke-linecap="round" stroke-linejoin="round">
       <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
       <circle cx="12" cy="10" r="3"/>

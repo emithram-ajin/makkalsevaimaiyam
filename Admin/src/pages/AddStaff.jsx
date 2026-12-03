@@ -175,7 +175,7 @@ function AddStaff({ mode = "add", onCancel, onSubmitSuccess, initialData = null 
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                className="relative w-full cursor-pointer rounded-lg border border-blue-400 bg-white py-2.5 pl-3 pr-10 text-left focus:outline-none focus:ring-1 focus:ring-blue-500 sm:text-sm hover:border-blue-500 transition-all"
+                className="relative w-full cursor-pointer rounded-lg border border-[#593004]/50 bg-white py-2.5 pl-3 pr-10 text-left focus:outline-none focus:ring-1 focus:ring-[#593004] sm:text-sm hover:border-[#593004] transition-all"
                 placeholder="Enter Full Name"
                 required
               />
@@ -197,7 +197,7 @@ function AddStaff({ mode = "add", onCancel, onSubmitSuccess, initialData = null 
                 }
               >
                 <div className="relative">
-                  <ListboxButton className="relative w-full cursor-pointer rounded-lg border border-blue-400 bg-white py-2.5 pl-3 pr-10 text-left focus:outline-none focus:ring-1 focus:ring-blue-500 sm:text-sm hover:border-blue-500 transition-all">
+                  <ListboxButton className="relative w-full cursor-pointer rounded-lg border border-[#593004]/50 bg-white py-2.5 pl-3 pr-10 text-left focus:outline-none focus:ring-1 focus:ring-[#593004] sm:text-sm hover:border-[#593004] transition-all">
                     {formData.designation ? (
                       <span className="truncate">
                         {designations.find((d) => d._id === formData.designation)?.name}
@@ -217,7 +217,7 @@ function AddStaff({ mode = "add", onCancel, onSubmitSuccess, initialData = null 
                     leaveFrom="opacity-100"
                     leaveTo="opacity-0"
                   >
-                    <ListboxOptions className="absolute z-50 top-full mt-1 max-h-64 w-full overflow-auto rounded-xl bg-white py-1 shadow-2xl border border-blue-100 focus:outline-none sm:text-sm">
+                    <ListboxOptions className="absolute z-50 top-full mt-1 max-h-64 w-full overflow-auto rounded-xl bg-white py-1 shadow-2xl border border-amber-200 focus:outline-none sm:text-sm">
                       {designations.length > 0 ? (
                         designations.map((designation) => (
                           <ListboxOption
@@ -225,7 +225,7 @@ function AddStaff({ mode = "add", onCancel, onSubmitSuccess, initialData = null 
                             value={designation}
                             className={({ active }) =>
                               `relative cursor-pointer select-none py-2.5 pl-3 pr-4 rounded-lg mx-1 ${active
-                                ? "bg-blue-50 text-blue-900"
+                                ? "bg-[#FDF8F2] text-[#593004]"
                                 : "text-gray-700"
                               }`
                             }
@@ -235,7 +235,7 @@ function AddStaff({ mode = "add", onCancel, onSubmitSuccess, initialData = null 
                                 <span
                                   className={
                                     selected
-                                      ? "font-semibold text-blue-700"
+                                      ? "font-semibold text-[#593004]"
                                       : "font-normal"
                                   }
                                 >
@@ -243,7 +243,7 @@ function AddStaff({ mode = "add", onCancel, onSubmitSuccess, initialData = null 
                                 </span>
 
                                 {selected && (
-                                  <span className="ml-auto w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                                  <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#593004]"></span>
                                 )}
                               </div>
                             )}
@@ -284,7 +284,7 @@ function AddStaff({ mode = "add", onCancel, onSubmitSuccess, initialData = null 
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
-                className="relative w-full cursor-pointer rounded-lg border border-blue-400 bg-white py-2.5 pl-3 pr-10 text-left focus:outline-none focus:ring-1 focus:ring-blue-500 sm:text-sm hover:border-blue-500 transition-all"
+                className="relative w-full cursor-pointer rounded-lg border border-[#593004]/50 bg-white py-2.5 pl-3 pr-10 text-left focus:outline-none focus:ring-1 focus:ring-[#593004] sm:text-sm hover:border-[#593004] transition-all"
                 placeholder="Enter Password"
                 required
                 disabled={mode === "edit"}
@@ -296,7 +296,7 @@ function AddStaff({ mode = "add", onCancel, onSubmitSuccess, initialData = null 
               <label className="block text-sm font-semibold mb-1">
                 Govt ID Proof{!isEdit ? <span className="text-red-600">*</span> : (initialData?.id_proof && <span className="text-red-600"> *Proof Present</span>)}
               </label>
-              <label className="flex items-center justify-between relative w-full  rounded-lg border border-blue-400 bg-white py-2.5 pl-3 pr-3 text-left focus:outline-none focus:ring-1 focus:ring-blue-500 sm:text-sm hover:border-blue-500 transition-all cursor-pointer">
+              <label className="flex items-center justify-between relative w-full  rounded-lg border border-[#593004]/50 bg-white py-2.5 pl-3 pr-3 text-left focus:outline-none focus:ring-1 focus:ring-[#593004] sm:text-sm hover:border-[#593004] transition-all cursor-pointer">
                 <span>{formData.id_proof ? formData.id_proof.name : "Choose File"}</span>
                 <Upload className="w-5 h-5 text-[rgb(var(--brand-primary))]" />
                 <input
@@ -319,7 +319,7 @@ function AddStaff({ mode = "add", onCancel, onSubmitSuccess, initialData = null 
                 Personal Phone Number<span className="text-red-600">*</span>
               </label>
 
-              <div className="flex items-center w-full rounded-lg border border-blue-400 bg-white focus-within:ring-1 focus-within:ring-blue-500 hover:border-blue-500 transition-all overflow-hidden">
+              <div className="flex items-center w-full rounded-lg border border-[#593004]/50 bg-white focus-within:ring-1 focus-within:ring-[#593004] hover:border-[#593004] transition-all overflow-hidden">
                 <span className="px-3 py-2.5 text-sm text-gray-700 border-r border-gray-200 bg-gray-50">
                   +91
                 </span>
@@ -342,7 +342,7 @@ function AddStaff({ mode = "add", onCancel, onSubmitSuccess, initialData = null 
                 Official Phone Number
               </label>
 
-              <div className="flex items-center w-full rounded-lg border border-blue-400 bg-white focus-within:ring-1 focus-within:ring-blue-500 hover:border-blue-500 transition-all overflow-hidden">
+              <div className="flex items-center w-full rounded-lg border border-[#593004]/50 bg-white focus-within:ring-1 focus-within:ring-[#593004] hover:border-[#593004] transition-all overflow-hidden">
                 <span className="px-3 py-2.5 text-sm text-gray-700 border-r border-gray-200 bg-gray-50">
                   +91
                 </span>
@@ -368,7 +368,7 @@ function AddStaff({ mode = "add", onCancel, onSubmitSuccess, initialData = null 
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                className="relative w-full cursor-pointer rounded-lg border border-blue-400 bg-white py-2.5 pl-3 pr-10 text-left focus:outline-none focus:ring-1 focus:ring-blue-500 sm:text-sm hover:border-blue-500 transition-all"
+                className="relative w-full cursor-pointer rounded-lg border border-[#593004]/50 bg-white py-2.5 pl-3 pr-10 text-left focus:outline-none focus:ring-1 focus:ring-[#593004] sm:text-sm hover:border-[#593004] transition-all"
                 placeholder="Enter personal email"
               />
             </div>
@@ -383,7 +383,7 @@ function AddStaff({ mode = "add", onCancel, onSubmitSuccess, initialData = null 
                 name="salary"
                 value={formData.salary}
                 onChange={handleChange}
-                className="relative w-full cursor-pointer rounded-lg border border-blue-400 bg-white py-2.5 pl-3 pr-10 text-left focus:outline-none focus:ring-1 focus:ring-blue-500 sm:text-sm hover:border-blue-500 transition-all"
+                className="relative w-full cursor-pointer rounded-lg border border-[#593004]/50 bg-white py-2.5 pl-3 pr-10 text-left focus:outline-none focus:ring-1 focus:ring-[#593004] sm:text-sm hover:border-[#593004] transition-all"
                 placeholder="Enter Salary"
               />
             </div>
@@ -393,7 +393,7 @@ function AddStaff({ mode = "add", onCancel, onSubmitSuccess, initialData = null 
               <label className="block text-sm font-semibold mb-1">
                 Staff Photo{!isEdit ? <span className="text-red-600">*</span> : (initialData?.id_proof && <span className="text-red-600"> *Porfile Present</span>)}
               </label>
-              <label className="flex items-center justify-between relative w-full  rounded-lg border border-blue-400 bg-white py-2.5 pl-3 pr-3 text-left focus:outline-none focus:ring-1 focus:ring-blue-500 sm:text-sm hover:border-blue-500 transition-all cursor-pointer">
+              <label className="flex items-center justify-between relative w-full  rounded-lg border border-[#593004]/50 bg-white py-2.5 pl-3 pr-3 text-left focus:outline-none focus:ring-1 focus:ring-[#593004] sm:text-sm hover:border-[#593004] transition-all cursor-pointer">
                 <span>
                   {formData.profile_pic ? formData.profile_pic.name : "Choose File"}
                 </span>
@@ -420,7 +420,7 @@ function AddStaff({ mode = "add", onCancel, onSubmitSuccess, initialData = null 
             name="remarks"
             value={formData.remarks}
             onChange={handleChange}
-            className="relative w-full cursor-pointer rounded-lg border border-blue-400 bg-white py-6 pl-3 pr-10 text-left focus:outline-none focus:ring-1 focus:ring-blue-500 sm:text-sm hover:border-blue-500 transition-all"
+            className="relative w-full cursor-pointer rounded-lg border border-[#593004]/50 bg-white py-6 pl-3 pr-10 text-left focus:outline-none focus:ring-1 focus:ring-[#593004] sm:text-sm hover:border-[#593004] transition-all"
             placeholder="Enter remarks"
           />
         </div>

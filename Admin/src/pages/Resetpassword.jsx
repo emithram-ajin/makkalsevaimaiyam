@@ -100,7 +100,7 @@ export default function ResetPassword() {
               <input
                 type={showConfirm ? "text" : "password"}
                 placeholder="Confirm Password"
-                className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#593004]"
                 value={confirmPass}
                 onChange={(e) => setConfirmPass(e.target.value)}
               />
@@ -114,7 +114,7 @@ export default function ResetPassword() {
 
             <div className="flex justify-between">
               <button
-                className="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition cursor-pointer"
+                className="bg-[#593004] text-[#FFC107] py-2 px-4 rounded hover:bg-[#422303] transition cursor-pointer font-semibold"
                 onClick={handleSubmit}
               >
                 Submit

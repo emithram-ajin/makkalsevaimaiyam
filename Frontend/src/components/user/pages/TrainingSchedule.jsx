@@ -159,7 +159,7 @@ const TrainingSchedule = () => {
 
                     <div className="max-w-md mx-auto bg-white shadow-lg rounded-xl p-6 flex flex-col items-center text-center space-y-4 sm:p-8">
                         <div className="flex justify-center items-center">
-                            <img src="/digimithramlogo.png" className="w-[300px] mb-4 max-sm:w-[200px]" alt="" />
+                            <img src="/makkalsevaimaiyamlogo.png" className="w-[120px] mb-4 max-sm:w-[96px]" alt="Makkal Sevai Maiyam" />
                         </div>
                         <img src="/schedule.png" alt="Schedule" className="w-32 h-32 object-contain" />
                         <h1 className="text-2xl font-bold text-gray-800">Schedule Your Training</h1>
@@ -169,7 +169,7 @@ const TrainingSchedule = () => {
                         </p>
                         <button
                             onClick={handleNext}
-                            className="cursor-pointer bg-gradient-to-r from-[#3B82F6] to-blue-600 text-white px-6 py-2 rounded-lg hover:from-blue-500 hover:to-blue-700 transition ">
+                            className="cursor-pointer bg-[#593004] text-[#FFC107] px-6 py-2 rounded-lg hover:bg-[#422303] transition font-semibold">
                             Schedule Training
                         </button>
                     </div>
@@ -181,16 +181,16 @@ const TrainingSchedule = () => {
                     </div>
                 ) : (<div className="px-[100px] py-10 max-xl:p-[40px] max-lg:p-[30px] max-sm:p-1">
                     <div className="flex justify-center items-center">
-                        <img src="/digimithramlogo.png" className="w-[300px] mb-4 max-sm:w-[200px]" alt="Makkal Sevai Maiyam" />
+                        <img src="/makkalsevaimaiyamlogo.png" className="w-[120px] mb-4 max-sm:w-[96px]" alt="Makkal Sevai Maiyam" />
                     </div>
-                    <div className=" p-[30px] border-t-[5px] border-t-blue-500 max-xl:p-[20px]">
+                    <div className=" p-[30px] border-t-[5px] border-t-[#593004] max-xl:p-[20px]">
                         <div className="flex justify-between">
                             <div></div>
-                            <h5 className="text-blue-500 font-semibold text-3xl">Schedule Your Training</h5>
+                            <h5 className="text-[#593004] font-semibold text-3xl">Schedule Your Training</h5>
                             <p onClick={() => { navigate('/user') }} className="text-gray-300 cursor-pointer">skip</p>
                         </div>
                         <div className="grid grid-cols-3 p-[30px] max-[480px]:p-[25px] gap-10 max-lg:grid-cols-2 max-lg:gap-5 max-md:grid-cols-1">
-                            <div className="flex flex-col bg-[#3B82F6] relative rounded-4xl mt-[90px] max-lg:col-span-2 max-md:col-span-1">
+                            <div className="flex flex-col bg-[#593004] relative rounded-4xl mt-[90px] max-lg:col-span-2 max-md:col-span-1">
                                 <div className="absolute w-full flex justify-center items-center  top-[-55px]" >
                                     <div className="flex flex-col w-[80%] bg-gray-100 justify-center items-center rounded-2xl p-4 pt-8">
                                         <img src={
@@ -202,10 +202,10 @@ const TrainingSchedule = () => {
                                         <div className="text-yellow-400 text-xl">
                                             ★★★★☆
                                         </div>
-                                        <p className="max-[450px]:text-[13px]">👋 Hi, I’m <span className="text-blue-600 font-bold">{training?.trainer?.name ?? "Your Trainer"}</span></p>
+                                        <p className="max-[450px]:text-[13px]">👋 Hi, I’m <span className="text-[#593004] font-bold">{training?.trainer?.name ?? "Your Trainer"}</span></p>
                                         <p className="max-[450px]:text-[13px]">Your Technical Training</p>
                                         <p className="max-[450px]:text-[13px]">Officer</p>
-                                        <hr className="border-t-[2px] border-[#3B82F6] my-2 w-full" />
+                                        <hr className="border-t-[2px] border-[#593004] my-2 w-full" />
                                         <p className="flex gap-1.5 items-center justify-center">
                                             <FaWhatsapp className="text-green-500 text-3xl hover:text-green-600 max-[450px]:text-lg" />
                                             +91 {training?.trainer?.mobile ?? "1234567890"}
@@ -256,8 +256,8 @@ const TrainingSchedule = () => {
                                 <div className="flex flex-col rounded-2xl border-gray-300 border-1 p-5 text-[12px] text-gray-500 mt-3">
                                     <p>Online Training Instructions ✅</p>
                                     <ol className="list-decimal ml-4">
-                                        <li>Please download <span className="text-blue-600 font-semibold">Ultraviewer </span>
-                                            or <span className="text-blue-600 font-semibold">Anydesk </span>
+                                        <li>Please download <span className="text-[#593004] font-semibold">Ultraviewer </span>
+                                            or <span className="text-[#593004] font-semibold">Anydesk </span>
                                             before the training session.</li>
                                         <li>Ensure your system is connected to a stable internet connection.</li>
                                         <li>If you wish to reschedule the training, kindly coordinate with the trainer in advance</li>
@@ -295,12 +295,12 @@ const TrainingSchedule = () => {
                                                         const exists = schedules.some(obj => obj.timeSlot === time.value);
                                                         let style;
                                                         if (booked) {
-                                                            if (schedules.some(obj => (obj.timeSlot === time.value && obj.trainingId === training._id))) style = "bg-blue-600 text-white"
+                                                            if (schedules.some(obj => (obj.timeSlot === time.value && obj.trainingId === training._id))) style = "bg-[#593004] text-[#FFC107]"
                                                             else style = "bg-gray-50 text-gray-400"
                                                         }
                                                         else {
                                                             if (exists) style = "bg-gray-50 text-gray-400"
-                                                            else if (selectedTime.value === time.value) style = "bg-blue-600 text-white "
+                                                            else if (selectedTime.value === time.value) style = "bg-[#593004] text-[#FFC107] "
                                                             else style = "bg-white text-gray-800"
                                                         }
                                                         return (
@@ -329,7 +329,7 @@ const TrainingSchedule = () => {
                                     onClick={handleBooking}
                                     className={`${(Object.keys(selectedTime).length === 0 && selectedTime.constructor === Object)
                                         ? "bg-gray-200 text-gray-500 font-semibold" :
-                                        "bg-[#3B82F6] text-white font-bold"} p-2  rounded-md w-full cursor-pointer`}>
+                                        "bg-[#593004] text-[#FFC107] hover:bg-[#422303] font-bold"} p-2  rounded-md w-full cursor-pointer`}>
                                     BOOK SLOT
                                 </button>
                             </div>
@@ -338,7 +338,7 @@ const TrainingSchedule = () => {
                             <button onClick={() => setTab(1)} className="cursor-pointer px-4 py-3 rounded-[30px] bg-gray-300 text-white font-semibold w-[150px]">
                                 &lt;&nbsp;  Back
                             </button>
-                            <button onClick={handleSubmit} className="cursor-pointer px-4 py-3 rounded-[30px] bg-[#3B82F6] text-white font-semibold w-[150px]">
+                            <button onClick={handleSubmit} className="cursor-pointer px-4 py-3 rounded-[30px] bg-[#593004] text-[#FFC107] hover:bg-[#422303] font-semibold w-[150px]">
                                 Submit&nbsp; &gt;
                             </button>
                         </div>
@@ -349,7 +349,7 @@ const TrainingSchedule = () => {
 
                     <div className="max-w-md mx-auto bg-white shadow-lg rounded-xl p-6 flex flex-col items-center text-center space-y-4 sm:p-8">
                         <div className="flex justify-center items-center">
-                            <img src="/digimithramlogo.png" className="w-[300px] mb-4 max-sm:w-[200px]" alt="Makkal Sevai Maiyam" />
+                            <img src="/makkalsevaimaiyamlogo.png" className="w-[120px] mb-4 max-sm:w-[96px]" alt="Makkal Sevai Maiyam" />
                         </div>
                         <img src="/schedule_complete.png" alt="Schedule" className="w-32 h-32 object-contain" />
                         <h1 className="text-2xl font-bold text-gray-800">Your Training Scheduling is completed  </h1>
@@ -359,7 +359,7 @@ const TrainingSchedule = () => {
                         {["makkalsevaimaiyam", "digigramam"].includes(localStorage.getItem("packageName")) ? (
                             <button
                                 onClick={() => navigate("/user")}
-                                className="cursor-pointer bg-gradient-to-r from-[#3B82F6] to-blue-600 text-white px-6 py-2 rounded-lg hover:from-blue-500 hover:to-blue-700 transition"
+                                className="cursor-pointer bg-[#593004] text-[#FFC107] px-6 py-2 rounded-lg hover:bg-[#422303] transition font-semibold"
                             >
                                 Go To User Dashboard
                             </button>
@@ -377,7 +377,7 @@ const TrainingSchedule = () => {
 
                                     navigate("/");
                                 }}
-                                className="cursor-pointer bg-gradient-to-r from-[#3B82F6] to-blue-600 text-white px-6 py-2 rounded-lg hover:from-blue-500 hover:to-blue-700 transition"
+                                className="cursor-pointer bg-[#593004] text-[#FFC107] px-6 py-2 rounded-lg hover:bg-[#422303] transition font-semibold"
                             >
                                 Go To Login
                             </button>

@@ -194,17 +194,17 @@ const toggleMenu = (menu) => {
   };
 
   const activeMainClass =
-    "bg-[rgb(var(--brand-primary))] text-white font-semibold rounded-sm";
-  const activeSubClass = "text-[rgb(var(--brand-primary))] font-medium";
+    "bg-[#FFC107] text-[#593004] font-semibold rounded-sm";
+  const activeSubClass = "text-[#FFC107] font-semibold";
 
   return (
     <div
       className={`${collapsed ? "w-16" : "w-64"
-        } min-h-screen bg-gray-900 text-white flex flex-col transition-all duration-300 select-none overflow-y-auto hide-scrollbar`}
+        } min-h-screen bg-[#593004] text-white flex flex-col transition-all duration-300 select-none overflow-y-auto hide-scrollbar`}
     >
       {/* Sidebar Header */}
-      <div className="flex items-center justify-between p-4 border-b border-white">
-        {!collapsed && <span className="text-xl font-bold">Admin Dashboard</span>}
+      <div className="flex items-center justify-between p-4 border-b border-[#FFC107]/30">
+        {!collapsed && <span className="text-xl font-bold text-[#FFC107]">Admin Dashboard</span>}
         <button
           onClick={() => setCollapsed(!collapsed)}
           className="p-2 rounded hover:bg-[rgb(var(--brand-primary-hover))] transition cursor-pointer"

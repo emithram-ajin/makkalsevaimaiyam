@@ -144,7 +144,7 @@ const AllCategorie = () => {
           {/* Open Modal Button */}
           <button
             onClick={() => setIsOpen(true)}
-            className="px-4 py-2 bg-[#5B7CFA] hover:bg-[#4B69DC] text-white rounded-lg text-sm cursor-pointer"
+            className="px-4 py-2 bg-[#593004] hover:bg-[#422303] text-white rounded-lg text-sm cursor-pointer"
           >
             + Add New Category
           </button>
@@ -154,7 +154,7 @@ const AllCategorie = () => {
             <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50">
               <div className="bg-white rounded-lg w-full max-w-2xl shadow-lg relative">
                 {/* Header */}
-                <div className="flex justify-between items-center bg-[#5B7CFA] text-white px-4 py-3 rounded-t-lg">
+                <div className="flex justify-between items-center bg-[#593004] text-white px-4 py-3 rounded-t-lg">
                   <h2 className="text-lg font-semibold">Add a new category</h2>
                   <button onClick={() => setIsOpen(false)}>
                     <X className="h-5 w-5" />
@@ -195,7 +195,7 @@ const AllCategorie = () => {
                       onChange={(e) =>
                         setFormData({ ...formData, priority: e.target.value })
                       }
-                      className="col-span-1 border border-gray-400  rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-blue-300"
+                      className="col-span-1 border border-gray-400  rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-[#593004]/40 focus:outline-none"
                     />
 
                     {/* Upload Icon */}
@@ -210,7 +210,7 @@ const AllCategorie = () => {
                 <div className="flex justify-center gap-4 pb-6">
                   <button
                     onClick={handleSave}
-                    className="px-6 py-2 bg-[#5B7CFA] text-white rounded hover:bg-[#4B69DC] text-sm cursor-pointer"
+                    className="px-6 py-2 bg-[#593004] text-white rounded hover:bg-[#422303] text-sm cursor-pointer"
                   >
                     Save
                   </button>

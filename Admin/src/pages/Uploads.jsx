@@ -369,7 +369,7 @@ function Uploads() {
                     key={page}
                     onClick={() => fetchDocuments(page)}
                     className={`px-3 py-1 rounded border ${page === currentPage
-                      ? "bg-blue-600 text-white"
+                      ? "bg-[#593004] text-[#FFC107] font-semibold"
                       : "bg-white"
                       }`}
                   >
@@ -448,7 +448,7 @@ function Uploads() {
                             key={num}
                             value={num}
                             className={({ active }) =>
-                              `relative cursor-default select-none py-2 pl-10 pr-4 ${active ? "bg-blue-100 text-blue-900" : "text-gray-900"
+                              `relative cursor-default select-none py-2 pl-10 pr-4 ${active ? "bg-amber-100 text-[#593004]" : "text-gray-900"
                               }`
                             }
                           >
@@ -458,7 +458,7 @@ function Uploads() {
                                   Priority {num}
                                 </span>
                                 {selected ? (
-                                  <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-blue-600">
+                                  <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-[#593004]">
                                     <Check className="h-5 w-5" aria-hidden="true" />
                                   </span>
                                 ) : null}
@@ -492,7 +492,7 @@ function Uploads() {
                   <button
                     type="submit"
                     disabled={uploading}
-                    className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 cursor-pointer flex items-center gap-2"
+                    className="px-4 py-2 bg-[#593004] text-[#FFC107] rounded-md hover:bg-[#422303] cursor-pointer flex items-center gap-2 font-semibold"
                   >
                     {uploading && (
                       <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>

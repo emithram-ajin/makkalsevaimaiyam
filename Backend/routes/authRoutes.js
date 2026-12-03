@@ -5,6 +5,8 @@ import bcrypt from "bcryptjs";
 import dotenv from "dotenv";
 import jwt from "jsonwebtoken";
 import verifyAdmin from "../middlewares/adminAuth.js"
+import { verifyUser } from "../middlewares/userAuth.js";
+import { requireJwtSecret } from "../middlewares/security.js";
 import multer from 'multer';
 import { generateCentreId } from "../services/generateCentreId.js";
 import Finance from '../models/financeReport.js'
@@ -250,7 +252,7 @@ router.put("/change-status/:id", verifyAdmin,
 router.post("/admin-login", async (req, res) => {
     try {
         const { mobile, password } = req.body;
-        if (!mobile || !password) {
+        if (typeof mobile !== "string" || typeof password !== "string" || !mobile.trim() || !password.trim()) {
             return res.status(400).json({ success: false, message: "Enter both phone number and password" });
         }
 
@@ -271,7 +273,7 @@ router.post("/admin-login", async (req, res) => {
         // Generate token
         const token = jwt.sign(
             { id: user._id, mobile: user.mobile, role: user.role },
-            process.env.JWT_SECRET || "your_secret_key",
+            requireJwtSecret(),
             { expiresIn: "7d" } // Token valid for 7 days
         );
         if (user.activeSessions.length >= user.maxLogins) {
@@ -289,7 +291,7 @@ router.post("/admin-login", async (req, res) => {
 router.post("/login", async (req, res) => {
     try {
         const { mobile, password } = req.body;
-        if (!mobile || !password) {
+        if (typeof mobile !== "string" || typeof password !== "string" || !mobile.trim() || !password.trim()) {
             return res.status(400).json({ success: false, message: "Enter both phone number and password" })
         }
 
@@ -312,7 +314,7 @@ router.post("/login", async (req, res) => {
         // Generate token
         const token = jwt.sign(
             { id: user._id, mobile: user.mobile, role: user.role },
-            process.env.JWT_SECRET || "your_secret_key",
+            requireJwtSecret(),
             { expiresIn: "7d" } // Token valid for 7 days
         );
         if (user.activeSessions.length >= user.maxLogins) {
@@ -353,9 +355,12 @@ router.post("/login", async (req, res) => {
     }
 });
 
-router.get("/generate-pdf/:userId", async (req, res) => {
+router.get("/generate-pdf/:userId", verifyUser, async (req, res) => {
     try {
         const { userId } = req.params;
+        if (req.user.role === "user" && req.user._id.toString() !== userId) {
+            return res.status(403).json({ message: "Forbidden" });
+        }
 
         // 1. Fetch user data from MongoDB
         const user = await User.findById(userId);
@@ -419,10 +424,16 @@ router.get("/generate-pdf/:userId", async (req, res) => {
 router.post("/superuser", async (req, res) => {
     try {
         const { name, password, mobile, email, secretCode } = req.body;
-        if (secretCode !== process.env.SUPER_ADMIN_CODE) {
+        if (!process.env.SUPER_ADMIN_CODE || typeof secretCode !== "string" || secretCode !== process.env.SUPER_ADMIN_CODE) {
             return res.status(403).json({
                 success: false,
                 message: "Unauthorized: Invalid secret code",
+            });
+        }
+        if (typeof name !== "string" || typeof password !== "string" || typeof mobile !== "string" || !name.trim() || password.trim().length < 8 || !mobile.trim()) {
+            return res.status(400).json({
+                success: false,
+                message: "Name, mobile, and password (min 8 chars) are required",
             });
         }
 
@@ -458,7 +469,7 @@ router.post("/superuser", async (req, res) => {
         });
 
         const savedUser = await newUser.save();
-        const userResponse = savedUser.toObject();
+        const userResponse = savedUser.toJSON();
 
         res.status(201).json({
             success: true,
@@ -481,7 +492,7 @@ router.post("/superuser", async (req, res) => {
     }
 });
 
-router.post("/sendwelcomekit", async (req, res) => {
+router.post("/sendwelcomekit", verifyAdmin, async (req, res) => {
     try {
         const { userId } = req.body;
 
@@ -511,9 +522,12 @@ router.post("/sendwelcomekit", async (req, res) => {
 });
 
 
-router.get("/preview-welcome/:userId", async (req, res) => {
+router.get("/preview-welcome/:userId", verifyUser, async (req, res) => {
     try {
         const { userId } = req.params;
+        if (req.user.role === "user" && req.user._id.toString() !== userId) {
+            return res.status(403).json({ message: "Forbidden" });
+        }
 
         const user = await User.findById(userId);
         if (!user) {

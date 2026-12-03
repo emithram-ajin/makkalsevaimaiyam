@@ -173,7 +173,7 @@ const TrainingHistory = () => {
 
             {/* TRAINER CARD */}
 
-            <div className="flex flex-wrap p-5 shadow-lg w-fit rounded-2xl gap-5 bg-gradient-to-r from-blue-500 to-blue-400">
+            <div className="flex flex-wrap p-5 shadow-lg w-fit rounded-2xl gap-5 bg-[#593004]">
 
                 <div className="flex flex-col justify-center items-center">
 
@@ -223,7 +223,7 @@ const TrainingHistory = () => {
 
             {/* TITLE */}
 
-            <h2 className="text-2xl font-semibold text-blue-600 my-6">
+            <h2 className="text-2xl font-semibold text-[#593004] my-6">
                 Training Details
             </h2>
 
@@ -267,7 +267,7 @@ const TrainingHistory = () => {
 
                                 <textarea
                                     rows={4}
-                                    className="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                                    className="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-[#593004] focus:outline-none"
                                     placeholder="Write your feedback..."
                                     value={feedback}
                                     onChange={(e) => setFeedback(e.target.value)}
@@ -277,7 +277,7 @@ const TrainingHistory = () => {
 
                                 <button
                                     onClick={handleFeedback}
-                                    className="bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition"
+                                    className="bg-[#593004] text-[#FFC107] py-2 px-4 rounded-lg hover:bg-[#422303] transition font-semibold"
                                 >
                                     Submit Feedback
                                 </button>
@@ -329,7 +329,7 @@ const TrainingHistory = () => {
 
                                         <div className="flex flex-wrap items-center gap-2 text-gray-600 text-sm mb-1">
 
-                                            <CalendarIcon className="h-5 w-5 text-blue-500" />
+                                            <CalendarIcon className="h-5 w-5 text-[#593004]" />
 
                                             <span>
                                                 {
@@ -354,7 +354,7 @@ const TrainingHistory = () => {
 
                                         <div className="flex flex-wrap items-center gap-2 text-gray-600 text-sm mb-1">
 
-                                            <ClockIcon className="h-5 w-5 text-blue-500" />
+                                            <ClockIcon className="h-5 w-5 text-[#593004]" />
 
                                             <span>
                                                 {training.timeSlot || "10:00"}

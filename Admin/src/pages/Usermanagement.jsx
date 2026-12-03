@@ -67,7 +67,7 @@ const Usermanagement = () => {
           <div className="relative w-44 flex justify-end ">
             <Listbox value={days} onChange={setDays}>
               <div className="relative min-w-[121px]">
-                <ListboxButton className="relative cursor-pointer rounded-lg min-w-[121px] bg-[rgb(var(--brand-primary))] py-2.5 pl-4 pr-10 text-left shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm text-white font-medium">
+                <ListboxButton className="relative cursor-pointer rounded-lg min-w-[121px] bg-[rgb(var(--brand-primary))] py-2.5 pl-4 pr-10 text-left shadow-md focus:outline-none focus:ring-2 focus:ring-[#593004] sm:text-sm text-white font-medium">
                   <span>
                     {daysOptions.find(d => d.id === days)?.label}
                   </span>
@@ -91,7 +91,7 @@ const Usermanagement = () => {
                         value={option.id}
                         className={({ active }) =>
                           `relative cursor-pointer select-none py-2 pl-4 pr-4 rounded-lg mx-1 
-                          ${active ? 'bg-blue-100 text-blue-900' : 'text-gray-700'}`
+                          ${active ? 'bg-amber-100 text-[#593004]' : 'text-gray-700'}`
                         }
                       >
                         {({ selected }) => (

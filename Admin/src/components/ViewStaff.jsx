@@ -124,7 +124,7 @@ const ViewStaff = () => {
                         />
                         {user.user?.verification && (
                             <div className='absolute top-0 right-0 bg-white rounded-full flex items-center justify-center p-[1px] z-10 shadow-sm'>
-                                <CheckBadgeIcon className='w-7 h-7 text-blue-500 max-sm:w-6 max-sm:h-6' />
+                                <CheckBadgeIcon className='w-7 h-7 text-[#593004] max-sm:w-6 max-sm:h-6' />
                             </div>
                         )}
                     </div>
@@ -134,7 +134,7 @@ const ViewStaff = () => {
                             <span className="flex items-center gap-2 flex-wrap">
                                 {user.user?.name}
                                 <span
-                                    className={`px-3 py-1 rounded-full text-xs sm:text-sm flex items-center gap-1 ${user.user?.status === "active" ? "bg-blue-500 text-white" : "bg-gray-400 text-white"
+                                    className={`px-3 py-1 rounded-full text-xs sm:text-sm flex items-center gap-1 ${user.user?.status === "active" ? "bg-[#593004] text-[#FFC107]" : "bg-gray-400 text-white"
                                         }`}
                                 >
                                     {user.user?.status}
@@ -248,7 +248,7 @@ const ViewStaff = () => {
                             <select
                                 value={notifitcationtype}
                                 onChange={(e) => setNotifitcationtype(e.target.value)}
-                                className="border-2 border-gray-300 uppercase rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-100"
+                                className="border-2 border-gray-300 uppercase rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#593004]/30"
                             >
                                 <option value="notification">Notification</option>
                                 <option value="Promotion">Promotion</option>
@@ -260,14 +260,14 @@ const ViewStaff = () => {
                                 placeholder="Enter title"
                                 value={title}
                                 onChange={(e) => setTitle(e.target.value)}
-                                className="border-2 border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-100"
+                                className="border-2 border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#593004]/30"
                             />
 
                             <textarea
                                 placeholder="Enter message"
                                 value={message}
                                 onChange={(e) => setMessage(e.target.value)}
-                                className="border-2 border-gray-300 rounded-md px-3 py-2 h-24 resize-none focus:outline-none focus:ring-2 focus:ring-blue-100"
+                                className="border-2 border-gray-300 rounded-md px-3 py-2 h-24 resize-none focus:outline-none focus:ring-2 focus:ring-[#593004]/30"
                             />
                             <div className="flex justify-end gap-3 mt-3">
                                 <button
@@ -279,7 +279,7 @@ const ViewStaff = () => {
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-4 py-2 bg-[#5B7CFA] text-white rounded-lg hover:bg-[#4B69DC] cursor-pointer"
+                                    className="px-4 py-2 bg-[#593004] text-white rounded-lg hover:bg-[#422303] cursor-pointer"
                                 >
                                     Send
                                 </button>

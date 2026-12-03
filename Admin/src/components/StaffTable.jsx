@@ -194,7 +194,7 @@ const StaffTable = ({ userfilter }) => {
                     className={`px-2 py-1 rounded text-xs ${row.original.status === "active"
                         ? "bg-green-100 text-green-600"
                         : row.original.status === "new"
-                            ? "bg-blue-100 text-blue-600"
+                            ? "bg-amber-100 text-[#593004]"
                             : "bg-red-100 text-red-600"
                         }`}
                 >
@@ -242,7 +242,7 @@ const StaffTable = ({ userfilter }) => {
                         >
                             <div className="py-1">
                                 <MenuItem as="button" onClick={() => navigate(`/admin/ViewStaff/${user.userid}`)} className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
-                                    <EyeIcon className="h-5 w-5 text-indigo-500" />
+                                    <EyeIcon className="h-5 w-5 text-[#593004]" />
                                     View Staff
                                 </MenuItem>
                                 {
@@ -253,7 +253,7 @@ const StaffTable = ({ userfilter }) => {
                                         </MenuItem> :
                                         user.status === "inactive" ?
                                             <MenuItem as="button" onClick={() => { handleStatusChange(user.name, user.userid, "active", user.expiry_date) }} className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
-                                                <ArrowPathIcon className="h-5 w-5 text-blue-500" />
+                                                <ArrowPathIcon className="h-5 w-5 text-[#593004]" />
                                                 Set Active
                                             </MenuItem> :
                                             <MenuItem
@@ -549,14 +549,14 @@ const StaffTable = ({ userfilter }) => {
                                 placeholder="New Password"
                                 value={newPassword}
                                 onChange={(e) => setNewPassword(e.target.value)}
-                                className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                                className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#593004] focus:border-[#593004] transition"
                             />
                             <input
                                 type="text"
                                 placeholder="Confirm Password"
                                 value={confirmPassword}
                                 onChange={(e) => setConfirmPassword(e.target.value)}
-                                className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                                className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#593004] focus:border-[#593004] transition"
                             />
                         </div>
 
@@ -570,7 +570,7 @@ const StaffTable = ({ userfilter }) => {
                             </button>
                             <button
                                 onClick={handleChangePassword}
-                                className="px-5 py-2 rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700 shadow-md transition cursor-pointer"
+                                className="px-5 py-2 rounded-xl bg-[#593004] text-[#FFC107] font-semibold hover:bg-[#422303] shadow-md transition cursor-pointer"
                             >
                                 Update
                             </button>

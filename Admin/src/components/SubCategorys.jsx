@@ -167,7 +167,7 @@ const SubCategorys = () => {
             {/* Category Select + Button */}
             <div className="flex items-center gap-6 mt-15">
                 <select
-                    className="border w-lg border-gray-300 rounded-md px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="border w-lg border-gray-300 rounded-md px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#593004]"
                     value={selectedCategory}
                     onChange={(e) => setSelectedCategory(e.target.value)}
                 >
@@ -183,7 +183,7 @@ const SubCategorys = () => {
                         setIsEdit(false);
                         setIsOpen(true);
                     }}
-                    className="bg-[#5B7CFA] text-white px-4 py-2 rounded-md cursor-pointer"
+                    className="bg-[#593004] text-white px-4 py-2 rounded-md cursor-pointer"
                 >
                     Add Sub Category
                 </button>
@@ -196,7 +196,7 @@ const SubCategorys = () => {
                             className="bg-white rounded-md shadow-lg w-[700px]"
                         >
                             {/* Header */}
-                            <div className="flex justify-between items-center bg-[#5B7CFA] text-white px-4 py-3 rounded-t-md">
+                            <div className="flex justify-between items-center bg-[#593004] text-white px-4 py-3 rounded-t-md">
                                 <h3 className="text-lg font-semibold">
                                     {isEdit ? "Edit sub category" : "Add a new sub category"}
                                 </h3>
@@ -215,12 +215,12 @@ const SubCategorys = () => {
                                         value={formData.name}
                                         onChange={handleChange}
                                         placeholder="Sub-category Name"
-                                        className="col-span-1 border border-gray-400 rounded-md px-3 py-2 text-sm focus:ring-1 focus:ring-blue-300"
+                                        className="col-span-1 border border-gray-400 rounded-md px-3 py-2 text-sm focus:ring-1 focus:ring-[#593004] focus:outline-none"
                                     />
 
                                     {/* Category Name */}
                                     <select
-                                        className="col-span-1 border border-gray-400 rounded-md px-3 py-2 text-sm focus:ring-1 focus:ring-blue-300"
+                                        className="col-span-1 border border-gray-400 rounded-md px-3 py-2 text-sm focus:ring-1 focus:ring-[#593004] focus:outline-none"
                                         value={selectedCategory}
                                         onChange={(e) => setSelectedCategory(e.target.value)}
                                     >
@@ -239,7 +239,7 @@ const SubCategorys = () => {
                                         value={formData.priority}
                                         onChange={handleChange}
                                         placeholder="Priority"
-                                        className="col-span-1 border border-gray-400 rounded-md px-3 py-2 text-sm focus:ring-1 focus:ring-blue-300"
+                                        className="col-span-1 border border-gray-400 rounded-md px-3 py-2 text-sm focus:ring-1 focus:ring-[#593004] focus:outline-none"
                                     />
                                 </div>
                             </div>
@@ -248,7 +248,7 @@ const SubCategorys = () => {
                                     <button
                                         type="submit"
                                         onClick={() => handleSubmit}
-                                        className="bg-[#5B7CFA] text-white px-6 py-2 rounded-md hover:bg-blue-600 cursor-pointer"
+                                        className="bg-[#593004] text-[#FFC107] px-6 py-2 rounded-md hover:bg-[#422303] cursor-pointer font-semibold"
                                     >
                                     Save
                                 </button>
@@ -268,7 +268,7 @@ const SubCategorys = () => {
             <div className="mt-13 overflow-x-auto">
                 <table className="w-5xl border-2 rounded-lg overflow-hidden shadow-sm">
                     <thead>
-                        <tr className="bg-[#5B7CFA] text-white text-sm">
+                        <tr className="bg-[#593004] text-white text-sm">
                             <th className="px-4 py-3 w-20 border-r">Sl No</th>
                             <th className="px-4 py-3 border-r">Sub-category Name
                             </th>

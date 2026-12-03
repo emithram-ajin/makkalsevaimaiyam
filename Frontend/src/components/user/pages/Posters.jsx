@@ -75,12 +75,12 @@ function Posters() {
     <div className="w-full bg-white rounded-xl overflow-hidden h-[95vh]">
       {/* Header */}
       <div className="px-10 pt-8 pb-6">
-        <div className="border-b border-[#D1E1FF]">
-          <h2 className="text-3xl font-semibold p-6 text-[#3B82F6] text-center">
+        <div className="border-b border-amber-200">
+          <h2 className="text-3xl font-semibold p-6 text-[#593004] text-center">
             Download Notification Posters
           </h2>
           <div className="flex justify-center">
-            <div className="w-52 h-1 bg-[#3B82F6]"></div>
+            <div className="w-52 h-1 bg-[#FFC107]"></div>
           </div>
         </div>
       </div>
@@ -92,8 +92,8 @@ function Posters() {
             key={cat.name}
             onClick={() => setActiveTab(cat.name)}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-shadow shadow-sm cursor-pointer  ${activeTab === cat.name
-              ? "bg-[#3B82F6] text-white"
-              : "bg-blue-50 text-[#3B82F6] border border-blue-100"
+              ? "bg-[#593004] text-[#FFC107]"
+              : "bg-amber-50 text-[#593004] border border-amber-200"
               }`}
           >
             {cat.name}
@@ -121,13 +121,13 @@ function Posters() {
                   </div>
                 </div>
                 <div className="px-4 pb-2 pt-0 flex-1 flex flex-col justify-end">
-                  <div className="text-ms text-[#3B82F6] text-center mb-3">
+                  <div className="text-ms text-[#593004] font-medium text-center mb-3">
                     {p.title}
                   </div>
                   <button
                     onClick={() => handleDownload(p._id)}
                     disabled={downloadingId === p._id}
-                    className="block text-center bg-[#3B82F6] hover:bg-[#2563EB] text-white rounded-md px-4 py-2 font-medium cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="block text-center bg-[#593004] hover:bg-[#422303] text-[#FFC107] rounded-md px-4 py-2 font-semibold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {downloadingId === p._id ? (
                       <span className="flex items-center justify-center gap-2">
@@ -144,7 +144,7 @@ function Posters() {
           </div>
         ) : loading ? (
           <div className="flex justify-center items-center py-4">
-            <div className="w-10 h-10 border-2 border-[#3B82F6] border-t-transparent rounded-full animate-spin"></div>
+            <div className="w-10 h-10 border-2 border-[#593004] border-t-transparent rounded-full animate-spin"></div>
           </div>) : (
           <p className="text-center text-gray-600">No posters available</p>
         )}

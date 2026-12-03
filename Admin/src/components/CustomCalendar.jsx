@@ -168,7 +168,7 @@ const CustomCalendar = ({
       <button
         type="button"
         onClick={handleOpen}
-        className="w-full flex items-center justify-between rounded-lg border border-blue-400 bg-white px-3 py-2 text-sm sm:text-base text-left cursor-pointer hover:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all"
+        className="w-full flex items-center justify-between rounded-lg border border-[#593004]/50 bg-white px-3 py-2 text-sm sm:text-base text-left cursor-pointer hover:border-[#593004] focus:outline-none focus:ring-1 focus:ring-[#593004] transition-all"
       >
         <span className={value ? "text-gray-800" : "text-gray-400"}>
           {formatDisplay() || placeholder}
@@ -202,7 +202,7 @@ const CustomCalendar = ({
                       key={m}
                       type="button"
                       onClick={() => { setViewMonth(i); setShowMonthDrop(false); }}
-                      className={`w-full text-left px-3 py-1.5 text-sm transition-colors ${i === viewMonth ? "bg-blue-50 text-blue-700 font-semibold" : "text-gray-600 hover:bg-gray-50"}`}
+                      className={`w-full text-left px-3 py-1.5 text-sm transition-colors ${i === viewMonth ? "bg-[#FDF8F2] text-[#593004] font-semibold" : "text-gray-600 hover:bg-gray-50"}`}
                     >
                       {m}
                     </button>
@@ -228,7 +228,7 @@ const CustomCalendar = ({
                       key={y}
                       type="button"
                       onClick={() => { setViewYear(y); setShowYearDrop(false); }}
-                      className={`w-full text-left px-3 py-1.5 text-sm transition-colors ${y === viewYear ? "bg-blue-50 text-blue-700 font-semibold" : "text-gray-600 hover:bg-gray-50"}`}
+                      className={`w-full text-left px-3 py-1.5 text-sm transition-colors ${y === viewYear ? "bg-[#FDF8F2] text-[#593004] font-semibold" : "text-gray-600 hover:bg-gray-50"}`}
                     >
                       {y}
                     </button>
@@ -267,9 +267,9 @@ const CustomCalendar = ({
                     ${!cell.current || disabled
                       ? "text-gray-300 cursor-default"
                       : selected
-                        ? "bg-blue-400 text-white font-bold shadow-md shadow-blue-200"
+                        ? "bg-[#593004] text-[#FFC107] font-bold shadow-md"
                         : todayMark
-                          ? "bg-blue-50 text-blue-700 font-semibold ring-1 ring-blue-300"
+                          ? "bg-[#FDF8F2] text-[#593004] font-semibold ring-1 ring-[#593004]/40"
                           : "text-gray-700 hover:bg-gray-100"
                     }
                   `}
@@ -292,7 +292,7 @@ const CustomCalendar = ({
             <button
               type="button"
               onClick={handleConfirm}
-              className="px-5 py-1.5 rounded-full text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 shadow-sm transition-colors cursor-pointer"
+              className="px-5 py-1.5 rounded-full text-sm font-medium text-[#FFC107] bg-[#593004] hover:bg-[#422303] shadow-sm transition-colors cursor-pointer"
             >
               Confirm
             </button>

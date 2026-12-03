@@ -1,12 +1,17 @@
 import express from "express";
 import { Form, ContactForm,RegisterForm,ImageSchema,Service,VideoSchema} from "./schema.js";
 import multer from 'multer';
+import verifyAdmin from "./middlewares/adminAuth.js";
 
 const router = express.Router();
 
 const storage = multer.memoryStorage(); 
 
 const upload = multer({ storage });
+
+function escapeRegex(str) {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
 
 
 router.post('/submit-form',async(req,res)=>{
@@ -48,7 +53,7 @@ router.post('/register-form',async(req,res)=>{
   }
 })
 
-router.post('/uploads', upload.single('image'), async (req, res) => {
+router.post('/uploads', verifyAdmin, upload.single('image'), async (req, res) => {
   try {
     const { page, position, title, description } = req.body;
 
@@ -85,7 +90,7 @@ router.get('/uploads', async (req, res) => {
     const query = {};
     if (page) query.page = page;
     if (position) query.position = position;
-    if (title) query.title = { $regex: title, $options: 'i' }; 
+    if (title) query.title = { $regex: escapeRegex(title), $options: 'i' }; 
 
     const images = await ImageSchema.find(query).select('-image.data');
 
@@ -124,7 +129,7 @@ router.get('/uploads/image/:id', async (req, res) => {
 
 
 
-router.post("/services", upload.single("image"), async (req, res) => {
+router.post("/services", verifyAdmin, upload.single("image"), async (req, res) => {
   try {
     const { name, title } = req.body;
     let subServices = req.body.subservices;
@@ -222,7 +227,7 @@ router.get('/services/image/:categoryId/:serviceId', async (req, res) => {
 });
 
 
-router.post("/videos", upload.single("video"),  async (req, res) => {
+router.post("/videos", verifyAdmin, upload.single("video"),  async (req, res) => {
 
   try {
     if (!req.file) {
@@ -273,7 +278,7 @@ router.get("/videos", async (req, res) => {
 
 
 // Delete image
-router.delete('/uploads/:id', async (req, res) => {
+router.delete('/uploads/:id', verifyAdmin, async (req, res) => {
   try {
     const deletedImage = await ImageSchema.findByIdAndDelete(req.params.id);
     

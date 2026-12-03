@@ -232,13 +232,13 @@ export default function AgreementPage() {
 
 
   return (
-    <div className="p-6 flex flex-col items-center justify-center min-h-screen bg-[#F0F7FF]">
+    <div className="p-6 flex flex-col items-center justify-center min-h-screen bg-[#FDF8F2]">
       <ToastContainer position="top-right" autoClose={3000} />
       {/* Progress Bar */}
       <div className="w-full max-w-5xl">
         <div className="w-full bg-white  h-2 border-1 border-gray-300  overflow-hidden">
           <div
-            className="bg-[#3B82F6] h-2  transition-all"
+            className="bg-[#593004] h-2  transition-all"
             style={{ width: `${progress}%` }}
           ></div>
         </div>
@@ -248,14 +248,14 @@ export default function AgreementPage() {
       {step === 1 && (
         <div className="w-full max-w-5xl flex flex-col gap-4 bg-white justify-center items-center border-1 border-gray-300 shadow-lg rounded-b-lg  ">
           <div className="w-full max-w-2xl flex flex-col gap-4 p-4">
-            <h2 className="text-2xl font-semibold flex justify-center text-[#3B82F6] pb-4">Franchise Agreement</h2>
+            <h2 className="text-2xl font-semibold flex justify-center text-[#593004] pb-4">Franchise Agreement</h2>
             <span className="w-full flex  gap-4">
               <input
                 type="text"
                 placeholder="Father's Name"
                 value={fathersName}
                 onChange={(e) => setFathersName(e.target.value)}
-                className="flex-1 border p-2 rounded-sm border-[#3B82F6] bg-gray-100 focus:outline-none focus:ring-1 focus:ring-[#3B82F6]"
+                className="flex-1 border p-2 rounded-sm border-[#593004] bg-gray-100 focus:outline-none focus:ring-1 focus:ring-[#593004]"
               />
               <CustomCalendar
                 value={dob}
@@ -269,14 +269,14 @@ export default function AgreementPage() {
               placeholder="Permanent Address"
               value={permanentAddress}
               onChange={(e) => setPermanentAddress(e.target.value)}
-              className="border p-2  border-[#3B82F6] rounded-sm bg-gray-100 focus:outline-none focus:ring-1 focus:ring-[#3B82F6]"
+              className="border p-2  border-[#593004] rounded-sm bg-gray-100 focus:outline-none focus:ring-1 focus:ring-[#593004]"
               rows={3}
             />
             <button
               onClick={handleDetailsSubmit}
               disabled={loading}
               className={`w-1/4 mx-auto px-4 py-1 rounded-full text-lg flex items-center justify-center gap-2 group m-6 cursor-pointer
-              ${loading ? "bg-gray-300 cursor-not-allowed" : "bg-[#3B82F6] text-white hover:bg-[#2563EB]"}`
+              ${loading ? "bg-gray-300 cursor-not-allowed" : "bg-[#593004] text-[#FFC107] hover:bg-[#422303]"}`
               }
             >
               {loading && (
@@ -334,7 +334,7 @@ export default function AgreementPage() {
 
               <label
                 htmlFor="signatureUpload"
-                className="bg-[#60A5FA] text-white px-4 py-3 cursor-pointer text-2xl"
+                className="bg-[#593004] text-[#FFC107] px-4 py-3 cursor-pointer text-2xl"
               >
                 <LuUpload />
               </label>
@@ -356,10 +356,10 @@ export default function AgreementPage() {
               <button
                 onClick={handleSignatureUpload}
                 disabled={!agreed || !signature || loading} // disable while loading
-                className={`px-6 py-2 rounded-full font-semibold text-white flex items-center justify-center gap-2 cursor-pointer
+                className={`px-6 py-2 rounded-full font-semibold flex items-center justify-center gap-2 cursor-pointer
                 ${agreed && signature && !loading
-                    ? "bg-[#3B82F6] hover:bg-[#2563EB]"
-                    : "bg-gray-300 cursor-not-allowed"
+                    ? "bg-[#593004] text-[#FFC107] hover:bg-[#422303]"
+                    : "bg-gray-300 text-white cursor-not-allowed"
                   }`
                 }
               >
@@ -378,7 +378,7 @@ export default function AgreementPage() {
       {/* Step 3 – OTP Verification */}
       {step === 3 && (
         <div className="w-full max-w-5xl flex flex-col gap-3 items-center bg-white py-20">
-          <h2 className="text-2xl font-semibold text-[#3B82F6]">OTP Verification</h2>
+          <h2 className="text-2xl font-semibold text-[#593004]">OTP Verification</h2>
           <p className="font-semibold text-gray-500 mb-2">
             Enter the Code Sent To Your Registered Email Address
           </p>
@@ -390,13 +390,13 @@ export default function AgreementPage() {
                 placeholder="Enter OTP"
                 value={otp}
                 onChange={(e) => setOtp(e.target.value)}
-                className="w-2/6 border border-[#3B82F6] p-2 rounded-lg mb-6 focus:outline-none focus:ring-1 focus:ring-[#3B82F6]"
+                className="w-2/6 border border-[#593004] p-2 rounded-lg mb-6 focus:outline-none focus:ring-1 focus:ring-[#593004]"
               />
               <button
                 onClick={handleVerifyOtp}
                 disabled={loading} // disable while loading
-                className={`bg-[#3B82F6] text-white px-2 py-2 rounded-full w-1/4 flex items-center justify-center gap-2 cursor-pointer
-                ${!loading ? "hover:bg-[#2563EB]" : "cursor-not-allowed"}`
+                className={`bg-[#593004] text-[#FFC107] px-2 py-2 rounded-full w-1/4 flex items-center justify-center gap-2 cursor-pointer
+                ${!loading ? "hover:bg-[#422303]" : "cursor-not-allowed"}`
                 }
               >
                 {loading && (
@@ -436,7 +436,7 @@ export default function AgreementPage() {
       {step === 4 && (
         <div className="w-full max-w-5xl flex flex-col  items-center">
           <div className="w-full max-w-5xl flex flex-col  items-center bg-white py-15 mb-10">
-            <div className="text-[#3B82F6] text-9xl"><IoMdCheckmarkCircleOutline /></div>
+            <div className="text-[#593004] text-9xl"><IoMdCheckmarkCircleOutline /></div>
             <label className="text-2xl text-gray-500 font-bold">Thank You!</label>
             <div className=" text-gray-500 text-lg font-semibold ">
               The Agreement has been successfully signed.
@@ -445,7 +445,7 @@ export default function AgreementPage() {
               <p className="text-sm font-semibold text-gray-500">if the Download didn't start Automatically,
                 <button
                   onClick={() => handleDownload(userId)}
-                  className="text-[#3B82F6] text-base font-bold transition-transform duration-200 hover:scale-102 cursor-pointer"
+                  className="text-[#593004] text-base font-bold transition-transform duration-200 hover:scale-102 cursor-pointer"
                 >
                   click here
                 </button> </p>
@@ -456,13 +456,13 @@ export default function AgreementPage() {
           </div>
           {trainingScheduled ? <button
             onClick={() => navigate("/user")}
-            className="bg-[#3B82F6] text-white px-8 py-2 rounded-full hover:bg-[#2563EB] font-semibold"
+            className="bg-[#593004] text-[#FFC107] px-8 py-2 rounded-full hover:bg-[#422303] font-semibold"
           >
             Go to User Dashboard
           </button> :
             <button
               onClick={() => navigate("/schedule-training")}
-              className="bg-[#3B82F6] text-white px-8 py-2 rounded-full hover:bg-[#2563EB] font-semibold cursor-pointer"
+              className="bg-[#593004] text-[#FFC107] px-8 py-2 rounded-full hover:bg-[#422303] font-semibold cursor-pointer"
             >
               Schedule your training now
             </button>}

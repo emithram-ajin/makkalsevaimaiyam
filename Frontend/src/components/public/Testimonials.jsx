@@ -24,15 +24,15 @@ const testimonials = [
 
 function TestimonialCard({ name, role, text, image }) {
   return (
-    <div className="bg-white p-10 rounded-[2rem] shadow-sm border border-[#EBEFFF] flex flex-col justify-between h-full relative group hover:shadow-md transition-all duration-500">
+    <div className="bg-white p-10 rounded-[2rem] shadow-sm border border-[#F3E5AB] flex flex-col justify-between h-full relative group hover:shadow-md transition-all duration-500">
       <div className="absolute top-10 right-10">
-        <Quote className="text-[#C0D1FF] w-10 h-10 transform rotate-180 opacity-40" />
+        <Quote className="text-[#FFC107] w-10 h-10 transform rotate-180 opacity-40" />
       </div>
 
       <div>
         <div className="flex gap-1 mb-6">
           {[...Array(5)].map((_, i) => (
-            <Star key={i} className="w-5 h-5 fill-[#FFB800] text-[#FFB800]" />
+            <Star key={i} className="w-5 h-5 fill-[#FFC107] text-[#FFC107]" />
           ))}
         </div>
         <p className="text-[#52525B] text-base leading-relaxed font-medium mb-12 italic">
@@ -62,7 +62,7 @@ function TestimonialCard({ name, role, text, image }) {
 
 export default function Testimonials() {
   return (
-    <section className="py-24 bg-[#F5F8FF]">
+    <section className="py-24 bg-[#FDF8F2]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="mb-20 space-y-6">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
@@ -84,7 +84,7 @@ export default function Testimonials() {
             <div className="text-5xl font-bold text-[rgb(var(--brand-primary))]">4.9/5</div>
             <div className="text-gray-500 font-bold text-sm uppercase tracking-wider">Average Partner Rating</div>
           </div>
-          <div className="space-y-2 border-x border-blue-100 hidden md:block">
+          <div className="space-y-2 border-x border-amber-200 hidden md:block">
             <div className="text-5xl font-bold text-[rgb(var(--brand-primary))]">2000+</div>
             <div className="text-gray-500 font-bold text-sm uppercase tracking-wider">People Served Daily</div>
           </div>

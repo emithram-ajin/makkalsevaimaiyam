@@ -25,19 +25,19 @@ function CustomSelect({ label, icon: Icon, options, value, onChange, placeholder
   return (
     <div className="space-y-2 relative" ref={dropdownRef}>
       <label className="flex items-center gap-2 text-sm font-bold text-gray-700 ml-1">
-        <Icon className="w-4 h-4 text-[#5B7CFA]" />
+        <Icon className="w-4 h-4 text-[#593004]" />
         {label}
       </label>
       <div 
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-full px-5 py-4 bg-[#F8FAFF] border-2 rounded-2xl flex items-center justify-between cursor-pointer transition-all ${
-          isOpen ? 'border-[#5B7CFA] ring-4 ring-[#5B7CFA]/5' : (error ? 'border-red-100' : 'border-transparent')
+        className={`w-full px-5 py-4 bg-[#FDF8F2] border-2 rounded-2xl flex items-center justify-between cursor-pointer transition-all ${
+          isOpen ? 'border-[#593004] ring-4 ring-[#593004]/5' : (error ? 'border-red-100' : 'border-transparent')
         }`}
       >
         <span className={`font-medium ${value ? 'text-gray-900' : 'text-gray-400'}`}>
           {value || placeholder}
         </span>
-        <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#5B7CFA]' : ''}`} />
+        <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#593004]' : ''}`} />
       </div>
 
       {isOpen && (
@@ -51,7 +51,7 @@ function CustomSelect({ label, icon: Icon, options, value, onChange, placeholder
                   setIsOpen(false);
                 }}
                 className={`px-5 py-4 hover:bg-blue-50 cursor-pointer transition-colors font-medium text-sm ${
-                  value === option ? 'bg-blue-50 text-[#5B7CFA] font-bold' : 'text-gray-600'
+                  value === option ? 'bg-blue-50 text-[#593004] font-bold' : 'text-gray-600'
                 }`}
               >
                 {option}
@@ -181,7 +181,7 @@ function Registration() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F5F8FF] py-12 px-4 sm:px-6 lg:px-8 font-roboto">
+    <div className="min-h-screen bg-[#FDF8F2] py-12 px-4 sm:px-6 lg:px-8 font-roboto">
       <ToastContainer position="top-right" autoClose={3000} />
       
       <div className="max-w-4xl mx-auto">
@@ -201,7 +201,7 @@ function Registration() {
                 {/* Name */}
                 <div className="space-y-2">
                   <label className="flex items-center gap-2 text-sm font-bold text-gray-700 ml-1">
-                    <User className="w-4 h-4 text-[#5B7CFA]" />
+                    <User className="w-4 h-4 text-[#593004]" />
                     Full Name
                   </label>
                   <input
@@ -209,7 +209,7 @@ function Registration() {
                     value={formData.name}
                     onChange={handleChange}
                     type="text"
-                    className={`w-full px-5 py-4 bg-[#F8FAFF] border-2 rounded-2xl focus:ring-4 focus:outline-none transition-all font-medium text-gray-900 placeholder:text-gray-400 ${errors.name ? 'border-red-100 focus:ring-red-50/50' : 'border-transparent focus:border-[#5B7CFA]/20 focus:ring-[#5B7CFA]/5'}`}
+                    className={`w-full px-5 py-4 bg-[#FDF8F2] border-2 rounded-2xl focus:ring-4 focus:outline-none transition-all font-medium text-gray-900 placeholder:text-gray-400 ${errors.name ? 'border-red-100 focus:ring-red-50/50' : 'border-transparent focus:border-[#593004]/20 focus:ring-[#593004]/5'}`}
                     placeholder="Enter your full name"
                   />
                   {errors.name && <p className="text-xs text-red-500 font-bold ml-1">{errors.name}</p>}
@@ -218,7 +218,7 @@ function Registration() {
                 {/* Place */}
                 <div className="space-y-2">
                   <label className="flex items-center gap-2 text-sm font-bold text-gray-700 ml-1">
-                    <MapPin className="w-4 h-4 text-[#5B7CFA]" />
+                    <MapPin className="w-4 h-4 text-[#593004]" />
                     Place
                   </label>
                   <input
@@ -226,7 +226,7 @@ function Registration() {
                     value={formData.place}
                     onChange={handleChange}
                     type="text"
-                    className={`w-full px-5 py-4 bg-[#F8FAFF] border-2 rounded-2xl focus:ring-4 focus:outline-none transition-all font-medium text-gray-900 placeholder:text-gray-400 ${errors.place ? 'border-red-100 focus:ring-red-50/50' : 'border-transparent focus:border-[#5B7CFA]/20 focus:ring-[#5B7CFA]/5'}`}
+                    className={`w-full px-5 py-4 bg-[#FDF8F2] border-2 rounded-2xl focus:ring-4 focus:outline-none transition-all font-medium text-gray-900 placeholder:text-gray-400 ${errors.place ? 'border-red-100 focus:ring-red-50/50' : 'border-transparent focus:border-[#593004]/20 focus:ring-[#593004]/5'}`}
                     placeholder="Enter your location"
                   />
                   {errors.place && <p className="text-xs text-red-500 font-bold ml-1">{errors.place}</p>}
@@ -257,7 +257,7 @@ function Registration() {
                 {/* Mobile */}
                 <div className="space-y-2">
                   <label className="flex items-center gap-2 text-sm font-bold text-gray-700 ml-1">
-                    <Phone className="w-4 h-4 text-[#5B7CFA]" />
+                    <Phone className="w-4 h-4 text-[#593004]" />
                     Mobile Number
                   </label>
                   <input
@@ -265,7 +265,7 @@ function Registration() {
                     value={formData.mobile}
                     onChange={handleChange}
                     type="tel"
-                    className={`w-full px-5 py-4 bg-[#F8FAFF] border-2 rounded-2xl focus:ring-4 focus:outline-none transition-all font-medium text-gray-900 placeholder:text-gray-400 ${errors.mobile ? 'border-red-100 focus:ring-red-50/50' : 'border-transparent focus:border-[#5B7CFA]/20 focus:ring-[#5B7CFA]/5'}`}
+                    className={`w-full px-5 py-4 bg-[#FDF8F2] border-2 rounded-2xl focus:ring-4 focus:outline-none transition-all font-medium text-gray-900 placeholder:text-gray-400 ${errors.mobile ? 'border-red-100 focus:ring-red-50/50' : 'border-transparent focus:border-[#593004]/20 focus:ring-[#593004]/5'}`}
                     placeholder="10-digit mobile number"
                   />
                   {errors.mobile && <p className="text-xs text-red-500 font-bold ml-1">{errors.mobile}</p>}
@@ -274,7 +274,7 @@ function Registration() {
                 {/* Email */}
                 <div className="space-y-2">
                   <label className="flex items-center gap-2 text-sm font-bold text-gray-700 ml-1">
-                    <Mail className="w-4 h-4 text-[#5B7CFA]" />
+                    <Mail className="w-4 h-4 text-[#593004]" />
                     Email Address
                   </label>
                   <input
@@ -282,7 +282,7 @@ function Registration() {
                     value={formData.email}
                     onChange={handleChange}
                     type="email"
-                    className={`w-full px-5 py-4 bg-[#F8FAFF] border-2 rounded-2xl focus:ring-4 focus:outline-none transition-all font-medium text-gray-900 placeholder:text-gray-400 ${errors.email ? 'border-red-100 focus:ring-red-50/50' : 'border-transparent focus:border-[#5B7CFA]/20 focus:ring-[#5B7CFA]/5'}`}
+                    className={`w-full px-5 py-4 bg-[#FDF8F2] border-2 rounded-2xl focus:ring-4 focus:outline-none transition-all font-medium text-gray-900 placeholder:text-gray-400 ${errors.email ? 'border-red-100 focus:ring-red-50/50' : 'border-transparent focus:border-[#593004]/20 focus:ring-[#593004]/5'}`}
                     placeholder="Enter your email"
                   />
                   {errors.email && <p className="text-xs text-red-500 font-bold ml-1">{errors.email}</p>}
@@ -333,7 +333,7 @@ function Registration() {
                   className={`w-full group relative flex items-center justify-center gap-3 py-5 rounded-[1.5rem] font-black text-lg transition-all duration-300 overflow-hidden ${
                     !captchaStatus || isSubmitting
                       ? "bg-gray-200 text-gray-400 cursor-not-allowed shadow-none"
-                      : "bg-[#5B7CFA] text-white hover:bg-[#4A6BE9] shadow-xl shadow-blue-200 hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
+                      : "bg-[#593004] text-[#FFC107] hover:bg-[#422303] shadow-xl hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
                   }`}
                 >
                   {isSubmitting ? (

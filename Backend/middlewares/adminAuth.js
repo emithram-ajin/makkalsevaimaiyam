@@ -1,6 +1,7 @@
 import jwt from "jsonwebtoken";
 import User, { SharedUser } from "../models/user.js"
 import dotenv from "dotenv";
+import { requireJwtSecret } from "./security.js";
 dotenv.config();
 
 const verifyAdmin = async (req, res, next) => {
@@ -10,7 +11,7 @@ const verifyAdmin = async (req, res, next) => {
       return res.status(401).json({ message: "Access token missing" });
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || "your_secret_key");
+    const decoded = jwt.verify(token, requireJwtSecret());
 
     // Find the user in DB - check shared DB first, then local DB
     let user = await SharedUser.findById(decoded.id);

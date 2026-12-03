@@ -76,7 +76,7 @@ const TrainingTable = ({ filter = {} }) => {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search by User or Trainer"
-                    className="px-3 py-2 border rounded-md w-64 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="px-3 py-2 border rounded-md w-64 text-sm focus:outline-none focus:ring-2 focus:ring-[#593004]"
                 />
                 <button
                     onClick={() => setSearch("")}
@@ -93,7 +93,7 @@ const TrainingTable = ({ filter = {} }) => {
                         <table className="min-w-full bg-white">
                             {/* mb-[50px] */}
                             <thead>
-                                <tr className="bg-[#5B7CFA] text-white text-sm">
+                                <tr className="bg-[#593004] text-white text-sm">
                                     <th className="p-3 text-left border-r">Portal</th>
                                     <th className="p-3 text-left border-r">User Profile</th>
                                     <th className="p-3 text-left border-r">Trainer Profile</th>
@@ -178,7 +178,7 @@ const TrainingTable = ({ filter = {} }) => {
                                             {/* Status */}
                                             <td className="p-3">
                                                 {tr.status === "completed" ? (
-                                                    <span className="flex items-center gap-1 text-blue-600 font-semibold">
+                                                    <span className="flex items-center gap-1 text-[#593004] font-semibold">
                                                         <CheckCircle2 className="h-5 w-5" />
                                                         Completed
                                                     </span>
@@ -206,7 +206,7 @@ const TrainingTable = ({ filter = {} }) => {
                                                         style={{ top: "0px", marginBottom: "1rem" }} // extra space below
                                                     >
                                                         <button onClick={() => { setViewAll(true); setSelected(tr); setOpenRow(null) }} className="flex items-center gap-2 w-full px-3 py-2 text-sm hover:bg-gray-100 cursor-pointer">
-                                                            <Eye className="w-4 h-4 text-blue-500" /> View Schedules
+                                                            <Eye className="w-4 h-4 text-[#593004]" /> View Schedules
                                                         </button>
                                                         {/* <button className="flex items-center gap-2 w-full px-3 py-2 text-sm hover:bg-gray-100">
                                                             <Pencil className="w-4 h-4 text-green-500" /> Edit Details
@@ -248,7 +248,7 @@ const TrainingTable = ({ filter = {} }) => {
                                         key={p}
                                         onClick={() => setCurrentPage(p)}
                                         className={`px-3 py-1 border rounded font-medium transition-colors cursor-pointer ${currentPage === p
-                                                ? "bg-[#5B7CFA] text-white border-[#5B7CFA]"
+                                                ? "bg-[#593004] text-white border-[#593004]"
                                                 : "bg-white text-gray-700 hover:bg-gray-50"
                                             }`}
                                     >

@@ -387,7 +387,7 @@ const ViewUser = () => {
             </div>
             {verified && (
               <div className='absolute top-0 right-0 bg-white rounded-full flex items-center justify-center p-[1px] z-10 shadow-sm'>
-                <CheckBadgeIcon className='w-7 h-7 text-blue-500 max-sm:w-6 max-sm:h-6' />
+                <CheckBadgeIcon className='w-7 h-7 text-[#593004] max-sm:w-6 max-sm:h-6' />
               </div>
             )}
           </div>
@@ -397,7 +397,7 @@ const ViewUser = () => {
               <span className="flex items-center gap-2 flex-wrap">
                 {user.name}
                 <span
-                  className={`px-3 py-1 rounded-full text-xs sm:text-sm flex items-center gap-1 ${user.status === "active" ? "bg-blue-500 text-white" : "bg-gray-400 text-white"
+                  className={`px-3 py-1 rounded-full text-xs sm:text-sm flex items-center gap-1 ${user.status === "active" ? "bg-[#593004] text-[#FFC107]" : "bg-gray-400 text-white"
                     }`}
                 >
                   {user.status}
@@ -417,7 +417,7 @@ const ViewUser = () => {
           className="flex items-center h-fit gap-1 px-2 sm:px-3 py-2 bg-white hover:bg-gray-100 border rounded-md shadow-sm text-xs sm:text-sm font-medium text-gray-700 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isExporting ? "Exporting..." : "Export PDF"}
-          <Upload size={15} color="#5B7CFA" className={isExporting ? "animate-bounce" : ""} />
+          <Upload size={15} color="#593004" className={isExporting ? "animate-bounce" : ""} />
         </button>
       </div>
 
@@ -475,7 +475,7 @@ const ViewUser = () => {
               <span className=" text-pink-600 font-semibold">{diffDays} Days Remaining</span>
             </p>
             <div className="flex items-center gap-2 sm:gap-3 bg-gray-100 text-gray-700 rounded-lg text-xs sm:text-sm w-fit">
-              <Gift size={16} color="blue" /> <span className="font-semibold">{user.remarks}</span>
+              <Gift size={16} color="#593004" /> <span className="font-semibold">{user.remarks}</span>
             </div>
           </div>
         </div>
@@ -503,7 +503,7 @@ const ViewUser = () => {
                   {visibleServices.map((service, i) => (
                     <span
                       key={i}
-                      className="px-2 sm:px-3 py-1 bg-[#5B7CFA] text-white rounded-full text-xs sm:text-sm flex items-center gap-1"
+                      className="px-2 sm:px-3 py-1 bg-[#593004] text-white rounded-full text-xs sm:text-sm flex items-center gap-1"
                     >
                       <CircleCheckBig size={13} /> {service.name}
                     </span>
@@ -512,7 +512,7 @@ const ViewUser = () => {
                     <div className="mt-2">
                       <button
                         onClick={() => setShowAll(true)}
-                        className="text-blue-500 text-xs sm:text-sm font-medium hover:underline cursor-pointer"
+                        className="text-[#593004] text-xs sm:text-sm font-medium hover:underline cursor-pointer"
                       >
                         +{hiddenCount} More
                       </button>
@@ -570,7 +570,7 @@ const ViewUser = () => {
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">
                   <input type="checkbox" className="sr-only peer" checked={verified} onChange={handleVerification} />
-                  <div className="w-11 h-6 bg-gray-200 rounded-full peer-checked:bg-blue-500 transition-colors"></div>
+                  <div className="w-11 h-6 bg-gray-200 rounded-full peer-checked:bg-[#593004] transition-colors"></div>
                   <div className="absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-all peer-checked:translate-x-5"></div>
                   <span className="ml-3 text-xs sm:text-sm font-medium text-gray-600">{verified ? "ON" : "OFF"}</span>
                 </label>
@@ -640,7 +640,7 @@ const ViewUser = () => {
         <div className="fixed inset-0 z-50000 flex items-center justify-center bg-black/40 backdrop-blur-sm ">
           <div className="bg-white w-fit rounded-lg shadow-lg">
             {/* Header */}
-            <div className="flex justify-between items-center bg-[#5B7CFA] text-white px-4 py-2 rounded-t-lg">
+            <div className="flex justify-between items-center bg-[#593004] text-white px-4 py-2 rounded-t-lg">
               <h2 className="text-lg font-semibold">Active Services</h2>
               <button onClick={() => setIsOpen(false)}>✕</button>
             </div>
@@ -678,7 +678,7 @@ const ViewUser = () => {
               {/* Add service button */}
               <button
                 onClick={addService}
-                className="flex items-center gap-1 text-[#5B7CFA] hover:underline cursor-pointer"
+                className="flex items-center gap-1 text-[#593004] hover:underline cursor-pointer"
               >
                 <Plus size={16} /> Add Service
               </button>
@@ -694,7 +694,7 @@ const ViewUser = () => {
               </button>
               <button
                 onClick={handleUpdate}
-                className="px-4 py-2 bg-[#5B7CFA] text-white rounded hover:bg-[#4B69DC] cursor-pointer"
+                className="px-4 py-2 bg-[#593004] text-white rounded hover:bg-[#422303] cursor-pointer"
               >
                 Update
               </button>
@@ -724,7 +724,7 @@ const ViewUser = () => {
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
                   <thead>
-                    <tr className="bg-[#5B7CFA] text-white text-sm">
+                    <tr className="bg-[#593004] text-white text-sm">
                       <th className="p-3 text-left">#</th>
                       <th className="p-3 text-left">Profile</th>
                       <th className="p-3 text-left">Name</th>
@@ -764,7 +764,7 @@ const ViewUser = () => {
                           </td>
                           <td className="p-3">{report.bdo?.name}</td>
                           <td className="p-3">
-                            <span className="px-2 py-1 text-xs rounded-md bg-blue-100 text-[#5B7CFA]">
+                            <span className="px-2 py-1 text-xs rounded-md bg-amber-100 text-[#593004]">
                               {report.user?.status || "Active"}
                             </span>
                           </td>
@@ -862,7 +862,7 @@ const ViewUser = () => {
               </button>
               <button
                 onClick={handleRenew}
-                className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 cursor-pointer"
+                className="px-4 py-2 bg-[#593004] text-[#FFC107] rounded hover:bg-[#422303] cursor-pointer font-medium"
               >
                 Save
               </button>
@@ -875,7 +875,7 @@ const ViewUser = () => {
       {/* Edit Form */}
       {showForm && (
         <div className="fixed inset-0 z-5000 flex items-center justify-center bg-black/40 backdrop-blur-sm bg-opacity-50">
-          <div className="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-[#E0E7FF] rounded-xl shadow-lg pt-11">
+          <div className="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-[#FDF8F2] rounded-xl shadow-lg pt-11">
             <button
               onClick={() => { setShowForm(false); }}
               className="absolute top-3 right-6 text-black hover:text-gray-700 cursor-pointer"
@@ -883,11 +883,11 @@ const ViewUser = () => {
               <X size={22} />
             </button>
 
-            <div className="min-h-screen bg-[#E0E7FF] flex justify-center p-4 sm:p-6 lg:p-8">
+            <div className="min-h-screen bg-[#FDF8F2] flex justify-center p-4 sm:p-6 lg:p-8">
               <div className="w-full max-w-5xl">
                 <div className="">
                   {/* Title */}
-                  <h2 className="text-center text-lg sm:text-xl lg:text-2xl font-semibold text-gray-800">
+                  <h2 className="text-center text-lg sm:text-xl lg:text-2xl font-semibold text-[#593004]">
                     Makkal Sevai Maiyam User Edit
                   </h2>
                   <p className="text-center text-xs sm:text-sm text-gray-500 mb-4 sm:mb-6 px-2">
@@ -900,7 +900,7 @@ const ViewUser = () => {
                   <div className="flex justify-center items-center mb-4 sm:mb-6">
                     {/* Manually */}
                     <button
-                      className={`px-4 sm:px-6 py-2 font-medium text-sm sm:text-base text-gray-700 border-b-2 border-blue-600 cursor-pointer
+                      className={`px-4 sm:px-6 py-2 font-medium text-sm sm:text-base text-[#593004] border-b-2 border-[#593004] cursor-pointer
                               `}
                     >
                       Manually
@@ -933,7 +933,7 @@ const ViewUser = () => {
               <select
                 value={notifitcationtype}
                 onChange={(e) => setNotifitcationtype(e.target.value)}
-                className="border-2 border-gray-300 uppercase rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-100"
+                className="border-2 border-gray-300 uppercase rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#593004]/30"
               >
                 <option value="notification">Notification</option>
                 <option value="Promotion">Promotion</option>
@@ -945,14 +945,14 @@ const ViewUser = () => {
                 placeholder="Enter title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="border-2 border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-100"
+                className="border-2 border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#593004]/30"
               />
 
               <textarea
                 placeholder="Enter message"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="border-2 border-gray-300 rounded-md px-3 py-2 h-24 resize-none focus:outline-none focus:ring-2 focus:ring-blue-100"
+                className="border-2 border-gray-300 rounded-md px-3 py-2 h-24 resize-none focus:outline-none focus:ring-2 focus:ring-[#593004]/30"
               />
               <div className="flex justify-end gap-3 mt-3">
                 <button
@@ -964,7 +964,7 @@ const ViewUser = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#5B7CFA] text-white rounded-lg hover:bg-[#4B69DC] cursor-pointer"
+                  className="px-4 py-2 bg-[#593004] text-white rounded-lg hover:bg-[#422303] cursor-pointer"
                 >
                   Send
                 </button>

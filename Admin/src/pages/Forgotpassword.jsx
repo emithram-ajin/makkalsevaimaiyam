@@ -79,18 +79,18 @@ export default function ForgotPasswordFlow() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center bg-[#593004] relative overflow-hidden">
       {/* Background decorative elements */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-50 rounded-full blur-3xl opacity-50"></div>
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-indigo-50 rounded-full blur-3xl opacity-50"></div>
+      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#FFC107]/15 rounded-full blur-3xl opacity-60"></div>
+      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-[#FFC107]/15 rounded-full blur-3xl opacity-60"></div>
 
       <div className="w-full max-w-md px-4 relative z-10">
-        <div className="bg-white p-8 sm:p-10 rounded-3xl shadow-[0_20px_50px_rgba(8_112_184_0.1)] border border-gray-100">
+        <div className="bg-white p-8 sm:p-10 rounded-3xl shadow-2xl border border-[#FFC107]/30">
           
           {/* Back to Login */}
           <button 
             onClick={() => navigate("/")}
-            className="flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-[#5B7CFA] transition-colors mb-8 cursor-pointer"
+            className="flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-[#593004] transition-colors mb-8 cursor-pointer"
           >
             <ArrowLeft size={16} />
             Back to Login
@@ -98,7 +98,7 @@ export default function ForgotPasswordFlow() {
 
           {/* Header */}
           <div className="mb-10">
-            <h2 className="text-3xl font-bold text-gray-900 tracking-tight">
+            <h2 className="text-3xl font-bold text-[#593004] tracking-tight">
               {step === "mobile" && "Forgot Password"}
               {step === "otp" && "Verification"}
               {step === "reset" && "New Password"}
@@ -124,7 +124,7 @@ export default function ForgotPasswordFlow() {
                       placeholder="9998887766"
                       value={mobile}
                       onChange={(e) => setMobile(e.target.value)}
-                      className="w-full px-11 py-3.5 rounded-2xl border border-gray-200 focus:border-[#5B7CFA] focus:ring-4 focus:ring-blue-500/10 focus:outline-none transition-all duration-200 bg-gray-50/50 hover:bg-white"
+                      className="w-full px-11 py-3.5 rounded-2xl border border-gray-200 focus:border-[#593004] focus:ring-4 focus:ring-[#593004]/10 focus:outline-none transition-all duration-200 bg-gray-50/50 hover:bg-white"
                       required
                     />
                     <Smartphone className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
@@ -133,7 +133,7 @@ export default function ForgotPasswordFlow() {
                 <button
                   onClick={requestOtp}
                   disabled={loading || !mobile}
-                  className="w-full py-4 bg-[#5B7CFA] hover:bg-blue-600 text-white font-bold rounded-2xl shadow-[0_10px_20px_rgba(91,124,250,0.3)] hover:shadow-[0_15px_25px_rgba(91,124,250,0.4)] transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="w-full py-4 bg-[#593004] hover:bg-[#422303] text-[#FFC107] font-bold rounded-2xl shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {loading ? (
                     <>
@@ -157,7 +157,7 @@ export default function ForgotPasswordFlow() {
                       placeholder="Enter OTP"
                       value={otp}
                       onChange={(e) => setOtp(e.target.value)}
-                      className="w-full px-11 py-3.5 rounded-2xl border border-gray-200 focus:border-[#5B7CFA] focus:ring-4 focus:ring-blue-500/10 focus:outline-none transition-all duration-200 bg-gray-50/50 hover:bg-white text-center tracking-widest font-bold"
+                      className="w-full px-11 py-3.5 rounded-2xl border border-gray-200 focus:border-[#593004] focus:ring-4 focus:ring-[#593004]/10 focus:outline-none transition-all duration-200 bg-gray-50/50 hover:bg-white text-center tracking-widest font-bold"
                       required
                     />
                     <KeyRound className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
@@ -167,7 +167,7 @@ export default function ForgotPasswordFlow() {
                 <button
                   onClick={verifyOtp}
                   disabled={loading || !otp}
-                  className="w-full py-4 bg-[#5B7CFA] hover:bg-blue-600 text-white font-bold rounded-2xl shadow-[0_10px_20px_rgba(91,124,250,0.3)] hover:shadow-[0_15px_25px_rgba(91,124,250,0.4)] transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="w-full py-4 bg-[#593004] hover:bg-[#422303] text-[#FFC107] font-bold rounded-2xl shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {loading ? (
                     <>
@@ -180,12 +180,12 @@ export default function ForgotPasswordFlow() {
                 <div className="text-center">
                   {timer > 0 ? (
                     <p className="text-sm text-gray-500">
-                      Resend code in <span className="font-bold text-[#5B7CFA]">{timer}s</span>
+                      Resend code in <span className="font-bold text-[#593004]">{timer}s</span>
                     </p>
                   ) : (
                     <button
                       onClick={requestOtp}
-                      className="text-sm font-bold text-[#5B7CFA] hover:text-blue-700 transition-colors cursor-pointer"
+                      className="text-sm font-bold text-[#593004] hover:text-[#422303] transition-colors cursor-pointer"
                     >
                       Resend OTP
                     </button>
@@ -206,7 +206,7 @@ export default function ForgotPasswordFlow() {
                       placeholder="••••••••"
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
-                      className="w-full px-11 py-3.5 rounded-2xl border border-gray-200 focus:border-[#5B7CFA] focus:ring-4 focus:ring-blue-500/10 focus:outline-none transition-all duration-200 bg-gray-50/50 hover:bg-white"
+                      className="w-full px-11 py-3.5 rounded-2xl border border-gray-200 focus:border-[#593004] focus:ring-4 focus:ring-[#593004]/10 focus:outline-none transition-all duration-200 bg-gray-50/50 hover:bg-white"
                       required
                     />
                     <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
@@ -215,7 +215,7 @@ export default function ForgotPasswordFlow() {
                 <button
                   onClick={resetPassword}
                   disabled={loading || !newPassword}
-                  className="w-full py-4 bg-[#5B7CFA] hover:bg-blue-600 text-white font-bold rounded-2xl shadow-[0_10px_20px_rgba(91,124,250,0.3)] hover:shadow-[0_15px_25px_rgba(91,124,250,0.4)] transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="w-full py-4 bg-[#593004] hover:bg-[#422303] text-[#FFC107] font-bold rounded-2xl shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {loading ? (
                     <>

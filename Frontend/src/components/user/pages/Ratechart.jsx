@@ -56,10 +56,10 @@ function Ratechart() {
 
     return (
         <div className="p-5 h-screen w-full">
-            <h1 className="text-3xl font-semibold text-[#3B82F6] text-center">Rate Chart</h1>
-            <hr className="text-[#3B82F6] mt-5" />
+            <h1 className="text-3xl font-semibold text-[#593004] text-center">Rate Chart</h1>
+            <hr className="border-[#593004]/30 mt-5" />
 
-            <div className="text-[#3B82F6] text-center my-6">
+            <div className="text-[#593004] text-center my-6">
                 <p>
                     The rates mentioned in the chart below represent the average service
                     charges you can collect from customers for the services you provide.
@@ -82,7 +82,7 @@ function Ratechart() {
             <div className="flex justify-center py-8">
                 <button
                     onClick={downloadRateChart}
-                    className="bg-[#3B82F6] text-white px-6  rounded-lg w-full sm:w-auto py-1 cursor-pointer"
+                    className="bg-[#593004] text-[#FFC107] hover:bg-[#422303] px-6 font-semibold rounded-lg w-full sm:w-auto py-1.5 cursor-pointer"
                 >
                     Download
                 </button>

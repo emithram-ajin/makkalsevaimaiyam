@@ -97,9 +97,9 @@ export async function sendWelcomeEmail(userId) {
           <tr>
             <!-- Left: Logo -->
             <td align="left" style="vertical-align:middle;">
-              <img src="cid:digimithramlogo"
+              <img src="cid:makkalsevaimaiyamlogo"
                alt="Makkal Sevai Maiyam"
-               style="display:block; border:0; outline:none; text-decoration:none; width:200px; height:auto; max-height:70px;"">
+               style="display:block; border:0; outline:none; text-decoration:none; width:76px; height:76px;">
             </td>
 
             <!-- Right: Social Icons -->
@@ -314,7 +314,7 @@ export async function sendWelcomeEmail(userId) {
                       style="border-radius:8px;"
                     >
                       <a
-                        href="https://makkalsevaimaiyam.in/"
+                        href="https://makkalsevaimaiyam.online/"
                         target="_blank"
                         style="
                           display:inline-block;
@@ -498,7 +498,7 @@ export async function sendWelcomeEmail(userId) {
               <p style="margin:0; font-size:14px; color:#4b5563; line-height:30px;">
                 Warm regards,<br>
                 <strong style="font-size:22px; color:#727E8E;">Team Makkal Sevai Maiyam</strong><br>
-                <a href="https://makkalsevaimaiyam.in" target="_blank" style="color:#4b5563; text-decoration:none;">makkalsevaimaiyam.in</a>
+                <a href="https://makkalsevaimaiyam.online" target="_blank" style="color:#4b5563; text-decoration:none;">makkalsevaimaiyam.online</a>
               </p>
             </td>
           </tr>
@@ -524,9 +524,9 @@ export async function sendWelcomeEmail(userId) {
           contentType: "application/pdf",
         },
         {
-          filename: 'digimithramlogo.png',
+          filename: 'makkalsevaimaiyamlogo.png',
           path: logoPath,
-          cid: 'digimithramlogo',
+          cid: 'makkalsevaimaiyamlogo',
         },
         {
           filename: 'emailer.png',

@@ -134,7 +134,7 @@ const SalesReport = () => {
                         <div className="relative w-64">
                             <Listbox value={selectedBDO} onChange={setSelectedBDO}>
                                 <div className="relative">
-                                    <ListboxButton className="relative w-full cursor-pointer rounded-lg border border-gray-300 bg-white py-2.5 pl-3 pr-10 text-left shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm h-[49px]">
+                                    <ListboxButton className="relative w-full cursor-pointer rounded-lg border border-gray-300 bg-white py-2.5 pl-3 pr-10 text-left shadow-sm focus:outline-none focus:ring-2 focus:ring-[#593004] sm:text-sm h-[49px]">
                                         {selectedBDO ? (
                                             <div className="flex items-center gap-2">
                                                 <img
@@ -168,7 +168,7 @@ const SalesReport = () => {
                                                         value={person}
                                                         className={({ active }) =>
                                                             `relative cursor-pointer select-none py-2 pl-3 pr-4 rounded-lg mx-1 
-                                                        ${active ? 'bg-blue-100 text-blue-900' : 'text-gray-700'}`
+                                                        ${active ? 'bg-amber-100 text-[#593004]' : 'text-gray-700'}`
                                                         }
                                                     >
                                                         {({ selected }) => (
@@ -178,7 +178,7 @@ const SalesReport = () => {
                                                                     alt={person.name}
                                                                     className="h-6 w-6 rounded-full object-cover"
                                                                 />
-                                                                <span className={`${selected ? 'font-semibold text-blue-700' : 'font-normal'}`}>
+                                                                <span className={`${selected ? 'font-semibold text-[#593004]' : 'font-normal'}`}>
                                                                     {person.name}
                                                                 </span>
                                                             </div>
@@ -198,7 +198,7 @@ const SalesReport = () => {
                         <div className="relative w-44">
                             <Listbox value={days} onChange={setDays}>
                                 <div className="relative">
-                                    <ListboxButton className="relative w-full cursor-pointer rounded-lg bg-[rgb(var(--brand-primary))] py-2.5 pl-4 pr-10 text-left shadow-md focus:outline-none focus:ring-2 focus:ring-blue-800 sm:text-sm text-white font-medium h-[49px]">
+                                    <ListboxButton className="relative w-full cursor-pointer rounded-lg bg-[rgb(var(--brand-primary))] py-2.5 pl-4 pr-10 text-left shadow-md focus:outline-none focus:ring-2 focus:ring-[#593004] sm:text-sm text-white font-medium h-[49px]">
                                         <span>
                                             {daysOptions.find(d => d.id === days)?.label}
                                         </span>
@@ -222,11 +222,11 @@ const SalesReport = () => {
                                                     value={option.id}
                                                     className={({ active }) =>
                                                         `relative cursor-pointer select-none py-2 pl-4 pr-4 rounded-lg mx-1 
-                                                    ${active ? 'bg-blue-100 text-blue-900' : 'text-gray-700'}`
+                                                    ${active ? 'bg-amber-100 text-[#593004]' : 'text-gray-700'}`
                                                     }
                                                 >
                                                     {({ selected }) => (
-                                                        <span className={`${selected ? 'font-semibold text-blue-600' : 'font-normal'}`}>
+                                                        <span className={`${selected ? 'font-semibold text-[#593004]' : 'font-normal'}`}>
                                                             {option.label}
                                                         </span>
                                                     )}
@@ -276,7 +276,7 @@ const SalesReport = () => {
                     <button
                         onClick={() => setTab(1)}
                         className={`px-6 py-3 font-medium text-sm transition relative cursor-pointer ${tab === 1
-                            ? "text-blue-600 "
+                            ? "text-[#593004] "
                             : "text-gray-500 hover:text-gray-700"
                             }`}
                     >
@@ -288,7 +288,7 @@ const SalesReport = () => {
                     <button
                         onClick={() => setTab(2)}
                         className={`px-6 py-3 font-medium text-sm transition relative cursor-pointer ${tab === 2
-                            ? "text-blue-600 "
+                            ? "text-[#593004] "
                             : "text-gray-500 hover:text-gray-700"
                             }`}
                     >

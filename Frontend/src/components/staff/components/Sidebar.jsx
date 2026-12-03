@@ -30,7 +30,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
     }
   }, [location]);
 
-  const activeMainClass = "bg-[rgb(var(--brand-primary))] text-white font-semibold rounded-sm";
+  const activeMainClass = "bg-[#FFC107] text-[#593004] font-semibold rounded-sm";
 
   const isDesktop = () => window.matchMedia?.("(min-width: 768px)")?.matches;
 
@@ -51,13 +51,13 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
       )}
 
       <div
-        className={`${collapsed ? "w-16" : "w-64"} fixed inset-y-0 left-0 z-[70] md:z-auto md:static min-h-screen bg-gray-900 text-white flex flex-col transition-all duration-300 select-none overflow-y-auto hide-scrollbar border-r border-gray-800 ${
+        className={`${collapsed ? "w-16" : "w-64"} fixed inset-y-0 left-0 z-[70] md:z-auto md:static min-h-screen bg-[#593004] text-white flex flex-col transition-all duration-300 select-none overflow-y-auto hide-scrollbar border-r border-[#FFC107]/20 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
         }`}
       >
       {/* Sidebar Header */}
-      <div className="flex items-center justify-between p-4 border-b border-gray-800">
-        {!collapsed && <span className="text-xl font-bold whitespace-nowrap">Staff Portal</span>}
+      <div className="flex items-center justify-between p-4 border-b border-[#FFC107]/25">
+        {!collapsed && <span className="text-xl font-bold whitespace-nowrap text-[#FFC107]">Staff Portal</span>}
         <button
           type="button"
           onClick={() => setSidebarOpen(false)}

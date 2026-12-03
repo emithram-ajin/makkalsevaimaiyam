@@ -22,7 +22,7 @@ const CircularProgress = ({ totalSteps = 10, completedSteps = 5, size = 90 }) =>
           cx={size / 2}
           cy={size / 2}
           r={radius}
-          stroke="#3B82F6" /* indigo color progress */
+          stroke="#593004" /* brand color progress */
           strokeWidth={strokeWidth}
           fill="none"
           strokeDasharray={circumference}

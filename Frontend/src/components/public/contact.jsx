@@ -112,14 +112,14 @@ function Contact({ isSection = false }) {
         </div>
       )}
 
-      <section className="bg-gradient-to-br from-[#4F46E5] to-[#2E21A1] py-16 px-4 md:px-12 relative overflow-hidden">
+      <section className="bg-gradient-to-br from-[#593004] to-[#3B1F02] py-16 px-4 md:px-12 relative overflow-hidden">
         {/* Background blobs for depth */}
-        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-white/5 rounded-full blur-3xl -mr-48 -mt-48"></div>
-        <div className="absolute bottom-0 left-0 w-[250px] h-[250px] bg-blue-400/10 rounded-full blur-3xl -ml-24 -mb-24"></div>
+        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#FFC107]/10 rounded-full blur-3xl -mr-48 -mt-48"></div>
+        <div className="absolute bottom-0 left-0 w-[250px] h-[250px] bg-[#FFC107]/10 rounded-full blur-3xl -ml-24 -mb-24"></div>
 
         <div className="max-w-7xl mx-auto text-center mb-12 relative z-10">
-          <h1 className="text-3xl md:text-5xl font-black text-white mb-4">Get In Touch</h1>
-          <p className="text-blue-100 text-base md:text-lg max-w-2xl mx-auto font-medium opacity-90">
+          <h1 className="text-3xl md:text-5xl font-black text-[#FFC107] mb-4">Get In Touch</h1>
+          <p className="text-amber-100 text-base md:text-lg max-w-2xl mx-auto font-medium opacity-90">
             Have questions? We're here to help. Reach out to us and we'll respond as soon as possible.
           </p>
         </div>
@@ -127,7 +127,7 @@ function Contact({ isSection = false }) {
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_0.8fr] gap-12 items-start relative z-10">
           {/* Left Side: Contact Info */}
           <div className="text-left space-y-10 lg:pr-12">
-            <h2 className="text-xl md:text-2xl font-bold text-white mb-6">Contact Information</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-[#FFC107] mb-6">Contact Information</h2>
             
             <div className="space-y-6">
               {[
@@ -137,11 +137,11 @@ function Contact({ isSection = false }) {
                 { icon: Clock, title: "Business Hours", content: ["Mon - Sat: 9:00 AM - 6:00 PM", "Sunday: Closed"] }
               ].map((item, idx) => (
                 <div key={idx} className="flex items-start gap-5 group">
-                  <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center flex-shrink-0 group-hover:bg-white/20 transition-all border border-white/5">
-                    <item.icon className="text-white w-5 h-5" />
+                  <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center flex-shrink-0 group-hover:bg-white/20 transition-all border border-[#FFC107]/25">
+                    <item.icon className="text-[#FFC107] w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-blue-100 font-bold text-sm mb-1 opacity-70">{item.title}</h3>
+                    <h3 className="text-[#FFC107] font-bold text-sm mb-1 opacity-90">{item.title}</h3>
                     {item.content.map((line, i) => (
                       <p key={i} className="text-white font-bold text-sm md:text-base leading-relaxed">{line}</p>
                     ))}
@@ -150,11 +150,11 @@ function Contact({ isSection = false }) {
               ))}
             </div>
 
-            <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/10 flex items-start gap-4 max-w-md">
-              <div className="w-2.5 h-2.5 bg-green-400 rounded-full mt-1.5 animate-pulse shadow-[0_0_15px_rgba(74,222,128,0.5)]"></div>
+            <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-[#FFC107]/20 flex items-start gap-4 max-w-md">
+              <div className="w-2.5 h-2.5 bg-[#FFC107] rounded-full mt-1.5 animate-pulse shadow-[0_0_15px_rgba(255,193,7,0.6)]"></div>
               <div>
-                <h4 className="text-white font-bold text-base mb-0.5">We respond within 24 hours</h4>
-                <p className="text-blue-100/70 text-xs font-medium leading-relaxed">
+                <h4 className="text-[#FFC107] font-bold text-base mb-0.5">We respond within 24 hours</h4>
+                <p className="text-amber-100/80 text-xs font-medium leading-relaxed">
                   Our dedicated support team is committed to providing quick and helpful responses to all inquiries.
                 </p>
               </div>
@@ -174,7 +174,7 @@ function Contact({ isSection = false }) {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Name"
-                  className={`w-full px-5 py-3 bg-[#F5F8FF] border-none rounded-xl focus:ring-2 font-medium text-gray-900 placeholder:text-gray-400 transition-all text-sm ${errors.name ? 'ring-2 ring-red-400' : 'focus:ring-blue-500'}`}
+                  className={`w-full px-5 py-3 bg-[#FDF8F2] border-none rounded-xl focus:ring-2 font-medium text-gray-900 placeholder:text-gray-400 transition-all text-sm ${errors.name ? 'ring-2 ring-red-400' : 'focus:ring-[#593004]'}`}
                 />
                 {errors.name && <p className="text-[10px] text-red-500 font-bold mt-1 px-1">{errors.name}</p>}
               </div>
@@ -187,7 +187,7 @@ function Contact({ isSection = false }) {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="Phone"
-                  className={`w-full px-5 py-3 bg-[#F5F8FF] border-none rounded-xl focus:ring-2 font-medium text-gray-900 placeholder:text-gray-400 transition-all text-sm ${errors.phone ? 'ring-2 ring-red-400' : 'focus:ring-blue-500'}`}
+                  className={`w-full px-5 py-3 bg-[#FDF8F2] border-none rounded-xl focus:ring-2 font-medium text-gray-900 placeholder:text-gray-400 transition-all text-sm ${errors.phone ? 'ring-2 ring-red-400' : 'focus:ring-[#593004]'}`}
                 />
                 {errors.phone && <p className="text-[10px] text-red-500 font-bold mt-1 px-1">{errors.phone}</p>}
               </div>
@@ -200,7 +200,7 @@ function Contact({ isSection = false }) {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="How can we help you?"
-                  className={`w-full px-5 py-3 bg-[#F5F8FF] border-none rounded-xl focus:ring-2 font-medium text-gray-900 placeholder:text-gray-400 transition-all resize-none text-sm ${errors.message ? 'ring-2 ring-red-400' : 'focus:ring-blue-500'}`}
+                  className={`w-full px-5 py-3 bg-[#FDF8F2] border-none rounded-xl focus:ring-2 font-medium text-gray-900 placeholder:text-gray-400 transition-all resize-none text-sm ${errors.message ? 'ring-2 ring-red-400' : 'focus:ring-[#593004]'}`}
                 ></textarea>
                 {errors.message && <p className="text-[10px] text-red-500 font-bold mt-1 px-1">{errors.message}</p>}
               </div>
@@ -218,10 +218,10 @@ function Contact({ isSection = false }) {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`w-full py-3.5 rounded-2xl font-black text-lg text-white shadow-xl transition-all flex items-center justify-center gap-3 cursor-pointer ${
+                className={`w-full py-3.5 rounded-2xl font-black text-lg shadow-xl transition-all flex items-center justify-center gap-3 cursor-pointer ${
                   isSubmitting
-                    ? "bg-gray-300 shadow-none cursor-not-allowed"
-                    : "bg-gradient-to-r from-[#5B7CFA] to-[#2E21A1] hover:scale-[1.02] active:scale-[0.98] shadow-blue-200"
+                    ? "bg-gray-300 text-white shadow-none cursor-not-allowed"
+                    : "bg-[#593004] text-[#FFC107] hover:bg-[#422303] hover:scale-[1.02] active:scale-[0.98]"
                 }`}
               >
                 {isSubmitting ? "Sending..." : "Send Message"}

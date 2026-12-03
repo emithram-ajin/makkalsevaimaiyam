@@ -63,12 +63,12 @@ const WelcomeContainer = () => {
             {loading ? (
                 <Loading1 />
             ) : (
-                <div className="relative overflow-hidden rounded-2xl" style={{ background: 'linear-gradient(135deg, #E0EBFF 0%, #C7D9FF 50%, #B0CCFF 100%)' }}>
+                <div className="relative overflow-hidden rounded-2xl" style={{ background: 'linear-gradient(135deg, #593004 0%, #6D3B06 55%, #3E2102 100%)' }}>
 
                     {/* Decorative background circles */}
-                    <div className="absolute top-[-60px] right-[-60px] w-[220px] h-[220px] rounded-full opacity-20" style={{ background: '#3B82F6' }} />
-                    <div className="absolute bottom-[-40px] left-[30%] w-[140px] h-[140px] rounded-full opacity-10" style={{ background: '#2563EB' }} />
-                    <div className="absolute top-[20px] left-[-30px] w-[100px] h-[100px] rounded-full opacity-10" style={{ background: '#3B82F6' }} />
+                    <div className="absolute top-[-60px] right-[-60px] w-[220px] h-[220px] rounded-full opacity-15" style={{ background: '#FFC107' }} />
+                    <div className="absolute bottom-[-40px] left-[30%] w-[140px] h-[140px] rounded-full opacity-10" style={{ background: '#FFC107' }} />
+                    <div className="absolute top-[20px] left-[-30px] w-[100px] h-[100px] rounded-full opacity-10" style={{ background: '#FFC107' }} />
 
                     <div className="relative p-8 max-[950px]:p-5 grid grid-cols-2 max-[1050px]:grid-cols-1 gap-8 place-items-center">
 
@@ -78,19 +78,19 @@ const WelcomeContainer = () => {
                             {/* Avatar + Name row */}
                             <div className="flex items-center gap-4">
                                 <div className="relative flex-shrink-0">
-                                    <div className="p-[3px] rounded-full" style={{ background: 'linear-gradient(135deg, #3B82F6, #6366F1)' }}>
+                                    <div className="p-[3px] rounded-full" style={{ background: 'linear-gradient(135deg, #FFC107, #F59E0B)' }}>
                                         <img
                                             className="w-[58px] h-[58px] max-sm:w-[48px] max-sm:h-[48px] rounded-full object-cover block"
                                             src={user?.profile_pic ?? "/fallbackprofile.jpg"}
                                             alt="profile"
                                         />
                                     </div>
-                                    <CheckBadgeIcon className="absolute top-0 right-[-8px] w-6 h-6 text-blue-500" />
+                                    <CheckBadgeIcon className="absolute top-0 right-[-10px] w-6 h-6 text-[#2B7FFF]" />
                                 </div>
 
                                 <div>
-                                    <p className="text-sm font-medium" style={{ color: '#4B7BEC' }}>Welcome back</p>
-                                    <h1 className="font-bold text-2xl max-xl:text-xl text-gray-800 leading-tight">
+                                    <p className="text-sm font-medium" style={{ color: '#FFC107' }}>Welcome back</p>
+                                    <h1 className="font-bold text-2xl max-xl:text-xl text-white leading-tight">
                                         {user?.name ?? ""}
                                     </h1>
                                 </div>
@@ -98,18 +98,18 @@ const WelcomeContainer = () => {
 
                             {/* Badges row */}
                             <div className="flex items-center gap-3 flex-wrap">
-                                <div className="flex items-center gap-2 bg-white/70 backdrop-blur-sm py-1.5 px-4 rounded-full text-[12px] font-semibold text-gray-600 shadow-sm">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-gray-400 inline-block" />
+                                <div className="flex items-center gap-2 bg-white/15 backdrop-blur-sm py-1.5 px-4 rounded-full text-[12px] font-semibold text-white shadow-sm border border-white/20">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFC107] inline-block" />
                                     ID: {user?.centre_id ?? "undefined"}
                                 </div>
-                                <div className="flex items-center gap-2 py-1.5 px-4 rounded-full text-[12px] font-semibold text-white shadow-sm" style={{ background: 'linear-gradient(90deg, #60A5FA, #3B82F6)' }}>
+                                <div className="flex items-center gap-2 py-1.5 px-4 rounded-full text-[12px] font-bold text-[#593004] shadow-sm" style={{ background: '#FFC107' }}>
                                     <Wifi size={11} />
                                     ACTIVE
                                 </div>
                             </div>
 
                             {/* Description */}
-                            <p className="text-[13px] leading-relaxed max-w-sm" style={{ color: '#4B7BEC' }}>
+                            <p className="text-[13px] leading-relaxed max-w-sm text-amber-100/85">
                                 Access all government services, utilities, and certificates from one secure platform — fast, reliable, and available 24/7.
                             </p>
                         </div>
@@ -118,21 +118,21 @@ const WelcomeContainer = () => {
                         <div className="flex flex-col gap-4 w-full">
                             {latestNotif ? (
                                 <div
-                                    className="relative overflow-hidden rounded-2xl p-5"
-                                    style={{ background: 'linear-gradient(135deg, #3B82F6, #2563eb)' }}
+                                    className="relative overflow-hidden rounded-2xl p-5 border border-[#FFC107]/30"
+                                    style={{ background: 'rgba(255, 255, 255, 0.08)' }}
                                 >
                                     {/* Inner decorative circle */}
-                                    <div className="absolute top-[-20px] right-[-20px] w-[100px] h-[100px] rounded-full opacity-10 bg-white" />
+                                    <div className="absolute top-[-20px] right-[-20px] w-[100px] h-[100px] rounded-full opacity-10 bg-[#FFC107]" />
 
                                     {/* Header row */}
                                     <div className="flex items-start gap-4">
-                                        <div className="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.15)' }}>
+                                        <div className="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(255,193,7,0.2)' }}>
                                             {renderIcon(latestNotif.message?.notifitcationtype)}
                                         </div>
                                         <div className="flex-1 min-w-0">
                                             <div className="flex items-center gap-2 mb-1">
-                                                <Bell size={11} className="text-white/60" />
-                                                <span className="text-[11px] text-white/60 font-medium uppercase tracking-wider">Latest Notification</span>
+                                                <Bell size={11} className="text-[#FFC107]" />
+                                                <span className="text-[11px] text-[#FFC107] font-medium uppercase tracking-wider">Latest Notification</span>
                                             </div>
                                             <p className="font-bold text-white text-[15px] leading-snug">
                                                 {latestNotif.message?.title || "New Notification"}
@@ -141,7 +141,7 @@ const WelcomeContainer = () => {
                                     </div>
 
                                     {/* Message */}
-                                    <p className="mt-3 text-[13px] text-white/80 leading-relaxed pl-14">
+                                    <p className="mt-3 text-[13px] text-amber-100/85 leading-relaxed pl-14">
                                         {latestNotif.message?.message}
                                     </p>
 
@@ -149,8 +149,7 @@ const WelcomeContainer = () => {
                                     <div className="mt-4 pl-14">
                                         <button
                                             onClick={() => navigate("/user/notifications")}
-                                            className="inline-flex items-center gap-2 text-[12px] font-semibold text-white py-2 px-5 rounded-full cursor-pointer transition-all duration-200 hover:gap-3"
-                                            style={{ background: 'rgba(255,255,255,0.18)', border: '1px solid rgba(255,255,255,0.25)' }}
+                                            className="inline-flex items-center gap-2 text-[12px] font-bold text-[#593004] bg-[#FFC107] py-2 px-5 rounded-full cursor-pointer transition-all duration-200 hover:gap-3"
                                         >
                                             View all
                                             <ArrowRight size={12} />
@@ -158,11 +157,11 @@ const WelcomeContainer = () => {
                                     </div>
                                 </div>
                             ) : (
-                                <div className="rounded-2xl p-5 flex items-center gap-4" style={{ background: 'rgba(255,255,255,0.35)', border: '1px solid rgba(255,255,255,0.5)' }}>
-                                    <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(59,130,246,0.15)' }}>
-                                        <Bell size={18} style={{ color: '#3B82F6' }} />
+                                <div className="rounded-2xl p-5 flex items-center gap-4" style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,193,7,0.3)' }}>
+                                    <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(255,193,7,0.2)' }}>
+                                        <Bell size={18} style={{ color: '#FFC107' }} />
                                     </div>
-                                    <p className="text-[13px] font-medium" style={{ color: '#4B7BEC' }}>No new notifications</p>
+                                    <p className="text-[13px] font-medium" style={{ color: '#FFC107' }}>No new notifications</p>
                                 </div>
                             )}
                         </div>

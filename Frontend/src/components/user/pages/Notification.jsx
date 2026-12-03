@@ -75,7 +75,7 @@ function Notifications({ userId }) {
 
 
   const renderIcon = (type) => {
-    if (!type) return <Settings className="w-6 h-6 ml-5 mt-2 text-blue-500" />; // default
+    if (!type) return <Settings className="w-6 h-6 ml-5 mt-2 text-[#593004]" />; // default
 
     const t = type.trim().toLowerCase();
 
@@ -88,7 +88,7 @@ function Notifications({ userId }) {
     }
 
     // 🔹 Default fallback (any other type)
-    return <Settings className="w-6 h-6 ml-5 mt-2 text-blue-500" />;
+    return <Settings className="w-6 h-6 ml-5 mt-2 text-[#593004]" />;
   };
 
 
@@ -113,12 +113,12 @@ function Notifications({ userId }) {
     <div className="bg-gray-50 pt-5">
       <div className="w-full max-w-6xl  bg-white rounded-xl shadow p-6 mx-auto">
         {/* Header */}
-        <div className="flex flex-col gap-2 max-w-5xl p-4 border-b-2 border-[#BEE3F8] mx-auto sm:ml-10">
+        <div className="flex flex-col gap-2 max-w-5xl p-4 border-b-2 border-[#F3E5AB] mx-auto sm:ml-10">
           <div className="flex flex-col sm:flex-row sm:items-center mt-8 gap-3">
-            <Bell className="w-10 h-10 text-[#3B82F6]" />
-            <h2 className="text-3xl font-semibold">Notifications</h2>
+            <Bell className="w-10 h-10 text-[#593004]" />
+            <h2 className="text-3xl font-semibold text-[#593004]">Notifications</h2>
             {notifications.filter((n) => !n.isRead).length > 0 && (
-              <span className="text-sm font-medium bg-[#3B82F6] text-white px-3 py-0.5 rounded-full mt-2 sm:mt-0 sm:ml-2">
+              <span className="text-sm font-medium bg-[#593004] text-[#FFC107] px-3 py-0.5 rounded-full mt-2 sm:mt-0 sm:ml-2">
                 {notifications.filter((n) => !n.isRead).length} new
               </span>
             )}
@@ -171,7 +171,7 @@ function Notifications({ userId }) {
                     toast.error("notification Error");
                   }
                 }}
-                className="max-w-5xl mx-auto bg-[#f5f5f5] border-l-5 border-t-1 border-r-1 border-b-1 border-l-[#3B82F6] border-[#9b9898] rounded-xl shadow-sm p-3 m-5 flex flex-col sm:flex-row items-start gap-4 hover:shadow-md transition"
+                className="max-w-5xl mx-auto bg-[#f5f5f5] border-l-5 border-t-1 border-r-1 border-b-1 border-l-[#593004] border-[#9b9898] rounded-xl shadow-sm p-3 m-5 flex flex-col sm:flex-row items-start gap-4 hover:shadow-md transition"
               >
                 {/* Left Image */}
                 {msg.message?.image && (
@@ -191,7 +191,7 @@ function Notifications({ userId }) {
                       {msg.message?.title || "New Notification"}
                     </h3>
                     {!msg.isRead && (
-                      <span className="w-2 h-2 bg-[#3B82F6] rounded-full"></span>
+                      <span className="w-2 h-2 bg-[#593004] rounded-full"></span>
                     )}
                   </div>
                   <p className="text-mm text-gray-600 break-words">

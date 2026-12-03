@@ -359,7 +359,7 @@ const ManageCategorie = () => {
                       onClick={handleAddCategory}
                       className="flex items-center gap-2 px-3 py-2 bg-gray-100 rounded hover:bg-gray-200 text-sm cursor-pointer"
                     >
-                      <Plus className="h-4 w-4 text-blue-600" />
+                      <Plus className="h-4 w-4 text-[#593004]" />
                     </button>
                   </div>
                   {/* Action Buttons */}
@@ -399,7 +399,7 @@ const ManageCategorie = () => {
                   <th className="px-4 py-3 text-left text-sm font-semibold uppercase border-r border-white">
                     <button
                       onClick={() => handleSort("name")}
-                      className="flex items-center gap-1 hover:text-blue-100 transition-colors cursor-pointer"
+                      className="flex items-center gap-1 hover:text-[#FFC107] transition-colors cursor-pointer"
                     >
                       Category Name
                       <div className="pl-8">

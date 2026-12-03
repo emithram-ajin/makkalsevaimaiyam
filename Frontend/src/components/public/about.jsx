@@ -144,19 +144,16 @@ function About({ isSection = false }) {
       <section className="pb-4 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div
-            className="w-full rounded-[32px] border border-blue-100 p-8 md:p-12 lg:p-16"
-            style={{
-              background: "linear-gradient(to right, #EFF6FF 0%, #FFFFFF 100%)",
-            }}
+            className="w-full rounded-[32px] border border-[#FFC107]/30 p-8 md:p-12 lg:p-16 bg-[#593004] text-white"
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             {/* Left */}
             <div className="space-y-8">
-              <h2 className="text-3xl md:text-4xl font-bold text-[#1A1A1A] leading-tight">
+              <h2 className="text-3xl md:text-4xl font-bold text-[#FFC107] leading-tight">
                 Trusted by Growing Entrepreneurs
               </h2>
 
-              <p className="text-gray-600 text-base md:text-lg leading-relaxed max-w-lg">
+              <p className="text-amber-100/85 text-base md:text-lg leading-relaxed max-w-lg">
                 Join a network of successful Makkal Sevai Maiyam partners who are
                 building steady income by delivering essential services to
                 their community.
@@ -170,10 +167,10 @@ function About({ isSection = false }) {
                 ].map((item, i) => (
                   <li
                     key={i}
-                    className="flex items-center gap-4 text-[#52525B] font-medium text-base"
+                    className="flex items-center gap-4 text-white font-medium text-base"
                   >
-                    <div className="w-6 h-6 rounded-full bg-[#22C55E] flex items-center justify-center flex-shrink-0">
-                      <CheckCircle className="text-white w-4 h-4" />
+                    <div className="w-6 h-6 rounded-full bg-[#FFC107] flex items-center justify-center flex-shrink-0">
+                      <CheckCircle className="text-[#593004] w-4 h-4" />
                     </div>
                     {item}
                   </li>
@@ -191,13 +188,13 @@ function About({ isSection = false }) {
               ].map((stat, i) => (
                 <div
                   key={i}
-                  className="bg-white border border-blue-100 rounded-2xl p-6 hover:shadow-md transition-shadow"
+                  className="bg-white/10 border border-[#FFC107]/25 rounded-2xl p-6 hover:bg-white/15 transition-all"
                 >
-                  <span className="text-3xl md:text-4xl font-bold text-[rgb(var(--brand-primary))] block">
+                  <span className="text-3xl md:text-4xl font-bold text-[#FFC107] block">
                     {stat.value}
                   </span>
 
-                  <span className="text-xs font-semibold text-gray-400 mt-2 uppercase tracking-widest block">
+                  <span className="text-xs font-semibold text-amber-100/80 mt-2 uppercase tracking-widest block">
                     {stat.label}
                   </span>
                 </div>

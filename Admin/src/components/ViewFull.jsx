@@ -115,7 +115,7 @@ const ViewFull = ({ itemId }) => {
                                                         onClick={() => scheduleUpdate({ status: "scheduled" }, training)}
                                                         className="flex gap-2 w-full text-left px-4 py-2 hover:bg-gray-100 text-sm text-gray-700"
                                                     >
-                                                        <ArrowPathIcon className="h-5 w-5 text-blue-500" />
+                                                        <ArrowPathIcon className="h-5 w-5 text-[#593004]" />
                                                         Reset to Scheduled
                                                     </button>
                                                 )}
@@ -214,14 +214,14 @@ const ViewFull = ({ itemId }) => {
                                 placeholder="Title"
                                 value={title}
                                 onChange={(e) => setTitle(e.target.value)}
-                                className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                                className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#593004] focus:border-[#593004] transition"
                             />
                             <input
                                 type="text"
                                 placeholder="Remarks"
                                 value={remarks}
                                 onChange={(e) => setRemarks(e.target.value)}
-                                className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                                className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#593004] focus:border-[#593004] transition"
                             />
                         </div>
                         {/* Buttons */}

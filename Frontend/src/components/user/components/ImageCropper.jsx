@@ -94,7 +94,7 @@ const ImageCropper = ({ open, onClose, image, onCropComplete }) => {
                       step={0.1}
                       aria-labelledby="Zoom"
                       onChange={(e) => onZoomChange(parseFloat(e.target.value))}
-                      className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                      className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#593004]"
                     />
                   </div>
 
@@ -108,7 +108,7 @@ const ImageCropper = ({ open, onClose, image, onCropComplete }) => {
                     </button>
                     <button
                       type="button"
-                      className="px-6 py-2 text-sm font-medium text-white bg-blue-500 rounded-lg hover:bg-blue-600 shadow-md transition-colors"
+                      className="px-6 py-2 text-sm font-medium text-[#FFC107] bg-[#593004] rounded-lg hover:bg-[#422303] shadow-md transition-colors"
                       onClick={showCroppedImage}
                     >
                       Crop & Save

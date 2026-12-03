@@ -11,15 +11,15 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#0F172A] text-white pt-16 pb-8 relative">
-      {/* Brand Top Line - Gradient */}
-      <div className="absolute top-0 left-0 w-full h-[6px] bg-gradient-to-r from-[#5B7CFA] to-[#8B5CF6]"></div>
+    <footer className="bg-[#593004] text-white pt-16 pb-8 relative">
+      {/* Brand Top Line - Accent */}
+      <div className="absolute top-0 left-0 w-full h-[6px] bg-gradient-to-r from-[#FFC107] via-[#FFD54F] to-[#FFC107]"></div>
 
       <div className="max-w-[1400px] mx-auto px-4 md:px-6 flex flex-col lg:flex-row justify-between gap-12 lg:gap-24 mb-16">
         {/* Company Info */}
         <div className="space-y-6 max-w-sm">
-          <h2 className="text-3xl font-bold tracking-tight">Makkal Sevai Maiyam</h2>
-          <p className="text-gray-400 text-sm md:text-base leading-relaxed font-medium">
+          <h2 className="text-3xl font-bold tracking-tight text-[#FFC107]">Makkal Sevai Maiyam</h2>
+          <p className="text-amber-100/80 text-sm md:text-base leading-relaxed font-medium">
             Makkal Sevai Maiyam helps you start and run your own Digital Service Center in Tamil Nadu with ease. Get training, support, and a reliable way to earn while serving your community.
           </p>
           <div className="flex gap-3">
@@ -27,9 +27,9 @@ export default function Footer() {
               <a
                 key={i}
                 href="#"
-                className="w-10 h-10 rounded-xl bg-[#1E293B] flex items-center justify-center hover:bg-[#5B7CFA] transition-all duration-300 group shadow-lg"
+                className="w-10 h-10 rounded-xl bg-[#422303] flex items-center justify-center hover:bg-[#FFC107] transition-all duration-300 group shadow-lg"
               >
-                <Icon className="w-5 h-5 text-gray-400 group-hover:text-white" />
+                <Icon className="w-5 h-5 text-[#FFC107] group-hover:text-[#593004]" />
               </a>
             ))}
           </div>
@@ -39,7 +39,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row gap-12 md:gap-20 lg:gap-28">
           {/* Quick Links */}
           <div className="min-w-[140px]">
-            <h3 className="text-xl font-bold mb-6">Quick Links</h3>
+            <h3 className="text-xl font-bold mb-6 text-[#FFC107]">Quick Links</h3>
             <ul className="space-y-3">
               {[
                 { label: "Home", action: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
@@ -52,14 +52,14 @@ export default function Footer() {
                   {link.action ? (
                     <button
                       onClick={link.action}
-                      className="text-gray-400 hover:text-white transition-colors text-sm md:text-base font-medium"
+                      className="text-amber-100/80 hover:text-[#FFC107] transition-colors text-sm md:text-base font-medium"
                     >
                       {link.label}
                     </button>
                   ) : (
                     <NavLink
                       to={link.path}
-                      className="text-gray-400 hover:text-white transition-colors text-sm md:text-base font-medium"
+                      className="text-amber-100/80 hover:text-[#FFC107] transition-colors text-sm md:text-base font-medium"
                     >
                       {link.label}
                     </NavLink>
@@ -71,22 +71,22 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div className="space-y-6 max-w-xs">
-            <h3 className="text-xl font-bold">Contact Info</h3>
+            <h3 className="text-xl font-bold text-[#FFC107]">Contact Info</h3>
             <div className="space-y-5">
               <div className="flex gap-4">
-                <Phone className="w-5 h-5 text-[#8B5CF6] flex-shrink-0 mt-1" />
-                <div className="text-gray-400 font-medium text-sm md:text-base">
+                <Phone className="w-5 h-5 text-[#FFC107] flex-shrink-0 mt-1" />
+                <div className="text-amber-100/85 font-medium text-sm md:text-base">
                   <p>+91 70257 47777</p>
                   <p>+91 90488 53222</p>
                 </div>
               </div>
               <div className="flex gap-4">
-                <Mail className="w-5 h-5 text-[#8B5CF6] flex-shrink-0 mt-1" />
-                <p className="text-gray-400 font-medium text-sm md:text-base">makkalsevaimaiyam.official@gmail.com</p>
+                <Mail className="w-5 h-5 text-[#FFC107] flex-shrink-0 mt-1" />
+                <p className="text-amber-100/85 font-medium text-sm md:text-base">makkalsevaimaiyam.official@gmail.com</p>
               </div>
               <div className="flex gap-4">
-                <MapPin className="w-5 h-5 text-[#8B5CF6] flex-shrink-0 mt-1" />
-                <p className="text-gray-400 font-medium text-sm md:text-base leading-relaxed">
+                <MapPin className="w-5 h-5 text-[#FFC107] flex-shrink-0 mt-1" />
+                <p className="text-amber-100/85 font-medium text-sm md:text-base leading-relaxed">
                   Tamil Nadu Head Office, Chennai, Tamil Nadu
                 </p>
               </div>
@@ -96,8 +96,8 @@ export default function Footer() {
       </div>
 
       {/* Bottom Row */}
-      <div className="max-w-[1400px] mx-auto px-4 md:px-6 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-        <p className="text-gray-500 text-sm font-medium">
+      <div className="max-w-[1400px] mx-auto px-4 md:px-6 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
+        <p className="text-amber-100/70 text-sm font-medium">
           © 2026 Makkal Sevai Maiyam. All rights reserved.
         </p>
         <div className="flex gap-6 md:gap-8">
@@ -109,7 +109,7 @@ export default function Footer() {
             <Link
               key={i}
               to={item.path}
-              className="text-gray-500 hover:text-white text-xs md:text-sm font-medium transition-colors"
+              className="text-amber-100/70 hover:text-[#FFC107] text-xs md:text-sm font-medium transition-colors"
               onClick={() =>
                 window.scrollTo({
                   top: 0,

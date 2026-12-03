@@ -4,6 +4,7 @@ import Certificate from "../models/certificate.js";
 import User from "../models/user.js";
 import PDFDocument from "pdfkit";
 import { verifyUser } from "../middlewares/userAuth.js";
+import verifyAdmin from "../middlewares/adminAuth.js";
 import axios from "axios";
 
 const storage = multer.memoryStorage();
@@ -15,6 +16,7 @@ const certificateRouter = express.Router();
 
 certificateRouter.post(
   "/certificate",
+  verifyAdmin,
   upload.fields([
     { name: "certificateImage", maxCount: 1 },
     { name: "stampImage", maxCount: 1 },
@@ -47,6 +49,7 @@ certificateRouter.post(
 
 certificateRouter.put(
   "/certificate",
+  verifyAdmin,
   upload.fields([
     { name: "certificateImage", maxCount: 1 },
     { name: "stampImage", maxCount: 1 },

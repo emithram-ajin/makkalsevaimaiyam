@@ -116,7 +116,7 @@ const ProfileCard = () => {
 
                     <div className="flex justify-center mb-8">
                         <div 
-                            className="relative w-[230px] h-[230px] rounded-full border-4 border-[#3B82F6] p-1 shadow-lg cursor-pointer group overflow-hidden"
+                            className="relative w-[230px] h-[230px] rounded-full border-4 border-[#593004] p-1 shadow-lg cursor-pointer group overflow-hidden"
                             onClick={() => setShowPreview(true)}
                         >
                             <div className="w-full h-full rounded-full overflow-hidden relative">
@@ -150,17 +150,17 @@ const ProfileCard = () => {
                     <div className="flex justify-center gap-2.5">
                         <button
                             onClick={handleChoose}
-                            className="w-[180px] h-[40px] rounded-md bg-[#3B82F6] flex justify-center items-center font-bold text-white cursor-pointer"
+                            className="w-[180px] h-[40px] rounded-md bg-[#593004] hover:bg-[#422303] flex justify-center items-center font-bold text-[#FFC107] cursor-pointer"
                         >
                             Change DP
                         </button>
                         <button
                             onClick={handleConfirm}
                             disabled={loading || !selectedFile}
-                            className={`w-[180px] h-[40px] rounded-md flex justify-center font-bold items-center text-white transition-all 
+                            className={`w-[180px] h-[40px] rounded-md flex justify-center font-bold items-center transition-all 
                                 ${loading || !selectedFile 
-                                    ? "bg-gray-400 cursor-not-allowed" 
-                                    : "bg-[#3B82F6] hover:bg-[#2563EB] cursor-pointer"}`}
+                                    ? "bg-gray-400 text-white cursor-not-allowed" 
+                                    : "bg-[#593004] text-[#FFC107] hover:bg-[#422303] cursor-pointer"}`}
                         >
                             {loading ? "Updating..." : "Confirm DP"}
                         </button>
@@ -177,8 +177,8 @@ const ProfileCard = () => {
                     />
                 </div>
                 <div className="w-full max-w-[900px] px-4 ">
-                    <div className="flex items-start gap-3 rounded-lg border-t-4 border-blue-400 bg-blue-50 px-4 py-2 text-md text-blue-800">
-                        <CircleAlert className="h-6 w-6 mt-0.5 text-blue-600 flex-shrink-0" />
+                    <div className="flex items-start gap-3 rounded-lg border-t-4 border-[#593004] bg-[#FDF8F2] px-4 py-2 text-md text-[#593004]">
+                        <CircleAlert className="h-6 w-6 mt-0.5 text-[#593004] flex-shrink-0" />
                         <p className="leading-relaxed">
                             <strong>Important:</strong> This photo is used in <strong>certificates</strong> and for major <strong>official purposes.</strong>
                             Please upload your <strong>own clear image.</strong> The image will be <strong>auto-cropped to 500 &times; 500 pixels.</strong>

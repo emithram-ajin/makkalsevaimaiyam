@@ -215,7 +215,7 @@ function Receipts() {
     return (
         <div className="min-h-screen bg-gray-50 flex flex-col  p-6 ">
             <div >
-                <div className="bg-[#2563EB] text-white text-center py-4 rounded-t-lg ">
+                <div className="bg-[#593004] text-[#FFC107] text-center py-4 rounded-t-lg ">
                     <h1 className="text-2xl font-semibold">Generate Receipts</h1>
                 </div>
 
@@ -275,13 +275,13 @@ function Receipts() {
                         <div className="flex gap-4 mt-5">
                             <button
                                 onClick={handleAdd}
-                                className="px-2  bg-[#2563EB] text-white rounded-lg hover:bg-[#139d7d] cursor-pointer"
+                                className="px-3 py-1 bg-[#593004] text-[#FFC107] font-semibold rounded-lg hover:bg-[#422303] cursor-pointer"
                             >
                                 + Add
                             </button>
                             <button
                                 onClick={() => makeReciept("print")}
-                                className="px-2 py-2 bg-[#2563EB] text-white rounded-lg hover:bg-[#2563EB] cursor-pointer"
+                                className="px-3 py-2 bg-[#593004] text-[#FFC107] font-semibold rounded-lg hover:bg-[#422303] cursor-pointer"
                             >
                                 {loading ? (
                                     <ClipLoader size={20} color="#fff" />
@@ -351,7 +351,7 @@ function Receipts() {
                     <div className="flex justify-center">
                         <button
                             onClick={handleNew}
-                            className="px-4 py-1 bg-sky-400 text-white rounded-lg hover:bg-sky-500 cursor-pointer"
+                            className="px-4 py-1 bg-[#593004] text-[#FFC107] rounded-lg hover:bg-[#422303] cursor-pointer font-medium"
                         >
                             New
                         </button>

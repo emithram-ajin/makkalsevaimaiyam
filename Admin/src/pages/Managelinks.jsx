@@ -459,14 +459,14 @@ function Managelinks() {
                                                         <ListboxOption
                                                             value="package1"
                                                             className={({ active }) =>
-                                                                `cursor-pointer select-none px-2 py-1 ${active ? "bg-blue-100 text-blue-800" : "text-gray-700"
+                                                                `cursor-pointer select-none px-2 py-1 ${active ? "bg-amber-100 text-[#593004]" : "text-gray-700"
                                                                 }`
                                                             }
                                                         >
                                                             {({ selected }) => (
                                                                 <div className="flex justify-between items-center">
                                                                     Package 1
-                                                                    {selected && <CheckIcon className="w-4 h-4 text-blue-600" />}
+                                                                    {selected && <CheckIcon className="w-4 h-4 text-[#593004]" />}
                                                                 </div>
                                                             )}
                                                         </ListboxOption>
@@ -474,14 +474,14 @@ function Managelinks() {
                                                         <ListboxOption
                                                             value="package2"
                                                             className={({ active }) =>
-                                                                `cursor-pointer select-none px-2 py-1 ${active ? "bg-blue-100 text-blue-800" : "text-gray-700"
+                                                                `cursor-pointer select-none px-2 py-1 ${active ? "bg-amber-100 text-[#593004]" : "text-gray-700"
                                                                 }`
                                                             }
                                                         >
                                                             {({ selected }) => (
                                                                 <div className="flex justify-between items-center">
                                                                     Package 2
-                                                                    {selected && <CheckIcon className="w-4 h-4 text-blue-600" />}
+                                                                    {selected && <CheckIcon className="w-4 h-4 text-[#593004]" />}
                                                                 </div>
                                                             )}
                                                         </ListboxOption>
@@ -489,14 +489,14 @@ function Managelinks() {
                                                         <ListboxOption
                                                             value="package3"
                                                             className={({ active }) =>
-                                                                `cursor-pointer select-none px-2 py-1 ${active ? "bg-blue-100 text-blue-800" : "text-gray-700"
+                                                                `cursor-pointer select-none px-2 py-1 ${active ? "bg-amber-100 text-[#593004]" : "text-gray-700"
                                                                 }`
                                                             }
                                                         >
                                                             {({ selected }) => (
                                                                 <div className="flex justify-between items-center">
                                                                     Package 3
-                                                                    {selected && <CheckIcon className="w-4 h-4 text-blue-600" />}
+                                                                    {selected && <CheckIcon className="w-4 h-4 text-[#593004]" />}
                                                                 </div>
                                                             )}
                                                         </ListboxOption>
@@ -561,14 +561,14 @@ function Managelinks() {
                                                                 key={cat._id}
                                                                 value={cat._id}
                                                                 className={({ active }) =>
-                                                                    `cursor-pointer select-none px-2 py-1 ${active ? "bg-blue-100 text-blue-800" : "text-gray-700"
+                                                                    `cursor-pointer select-none px-2 py-1 ${active ? "bg-amber-100 text-[#593004]" : "text-gray-700"
                                                                     }`
                                                                 }
                                                             >
                                                                 {({ selected }) => (
                                                                     <div className="flex justify-between items-center">
                                                                         <span>{cat.name}</span>
-                                                                        {selected && <CheckIcon className="w-4 h-4 text-blue-600" />}
+                                                                        {selected && <CheckIcon className="w-4 h-4 text-[#593004]" />}
                                                                     </div>
                                                                 )}
                                                             </ListboxOption>
@@ -607,7 +607,7 @@ function Managelinks() {
                                                                     key={region}
                                                                     value={region}
                                                                     className={({ active }) =>
-                                                                        `cursor-pointer select-none px-2 py-1 ${active ? "bg-blue-100 text-blue-800" : "text-gray-700"
+                                                                        `cursor-pointer select-none px-2 py-1 ${active ? "bg-amber-100 text-[#593004]" : "text-gray-700"
                                                                         }`
                                                                     }
                                                                 >
@@ -615,7 +615,7 @@ function Managelinks() {
                                                                         <div className="flex justify-between items-center">
                                                                             <span className="capitalize">{region}</span>
                                                                             {selected && (
-                                                                                <CheckIcon className="w-4 h-4 text-blue-600" />
+                                                                                <CheckIcon className="w-4 h-4 text-[#593004]" />
                                                                             )}
                                                                         </div>
                                                                     )}
@@ -716,7 +716,7 @@ function Managelinks() {
                             <button
                                 type="button"
                                 onClick={handleAddForm}
-                                className="flex items-center justify-center w-8 h-8 border rounded bg-blue-600 text-white text-sm cursor-pointer"
+                                className="flex items-center justify-center w-8 h-8 border rounded bg-[#593004] text-[#FFC107] hover:bg-[#422303] text-sm cursor-pointer font-bold"
                             >
                                 +
                             </button>
@@ -732,7 +732,7 @@ function Managelinks() {
                             </button>
                             <button
                                 onClick={handleSubmit}
-                                className="px-4 py-1 bg-blue-600 text-white rounded cursor-pointer"
+                                className="px-4 py-1 bg-[#593004] text-[#FFC107] hover:bg-[#422303] rounded cursor-pointer font-semibold"
                             >
                                 {editingLinkId ? "Update" : "Save"}
                             </button>

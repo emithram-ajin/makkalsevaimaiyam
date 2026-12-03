@@ -299,7 +299,7 @@ const Userprofile = ({ Click }) => {
           />
         </div>
         {verified && (
-          <CheckBadgeIcon className='absolute top-[-1px] right-[-12px] w-7 h-7 text-blue-500 max-sm:w-6 max-sm:h-6' />
+          <CheckBadgeIcon className='absolute top-[-1px] right-[-12px] w-7 h-7 text-[#593004] max-sm:w-6 max-sm:h-6' />
         )}
       </div>
         <div className="text-center sm:text-left">
@@ -373,7 +373,7 @@ const Userprofile = ({ Click }) => {
               <span className=" text-pink-600 font-semibold">{diffDays} Days Remaining</span>
             </p>
             <div className="flex items-center gap-2 sm:gap-3 bg-gray-100 text-gray-700 rounded-lg text-xs sm:text-sm w-fit p-2">
-              <Gift size={16} color="blue" /> <span className="font-semibold">{user.remarks}</span>
+              <Gift size={16} color="#593004" /> <span className="font-semibold">{user.remarks}</span>
             </div>
           </div>
         </div>
@@ -397,7 +397,7 @@ const Userprofile = ({ Click }) => {
               <div className="mt-2">
                 <button
                   onClick={() => setShowAll(true)}
-                  className="text-blue-500 text-xs sm:text-sm font-medium hover:underline cursor-pointer"
+                  className="text-[#593004] text-xs sm:text-sm font-medium hover:underline cursor-pointer"
                 >
                   +{hiddenCount} More
                 </button>
@@ -617,7 +617,7 @@ const Userprofile = ({ Click }) => {
                     onClick={handleFetchLiveLocation}
                     disabled={isFetchingLocation}
                     className={`w-full py-3 rounded-2xl text-xs font-bold uppercase transition-all shadow-sm flex items-center justify-center gap-2
-                      ${isFetchingLocation ? 'bg-gray-100 text-gray-400' : 'bg-blue-50 text-blue-600 border border-blue-200 hover:bg-blue-100 active:scale-[0.98] cursor-pointer'}`}
+                      ${isFetchingLocation ? 'bg-gray-100 text-gray-400' : 'bg-[#FDF8F2] text-[#593004] border border-[#F3E5AB] hover:bg-amber-100 active:scale-[0.98] cursor-pointer'}`}
                   >
                     {isFetchingLocation ? (
                       <ClipLoader size={16} color="#9ca3af" />

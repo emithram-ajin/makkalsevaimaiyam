@@ -91,7 +91,7 @@ function NotificationBanner() {
               </option>
             ))}
           </select>
-          <button className="p-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 cursor-pointer" onClick={handleRefresh}>
+          <button className="p-2 bg-[#593004] text-[#FFC107] rounded-md hover:bg-[#422303] cursor-pointer" onClick={handleRefresh}>
             <RotateCw size={18} />
           </button>
         </div>
@@ -103,7 +103,7 @@ function NotificationBanner() {
             return (
               <span
                 key={opt}
-                className="flex items-center gap-1 bg-blue-600 text-white px-3 py-1 rounded-full text-sm"
+                className="flex items-center gap-1 bg-[#593004] text-[#FFC107] px-3 py-1 rounded-full text-sm font-medium"
               >
                 {label}
                 <button onClick={() => removeOption(opt)}>
@@ -127,7 +127,7 @@ function NotificationBanner() {
                 value={msg}
                 onChange={(e) => handleChange(index, e.target.value)}
                 placeholder={`Message ${index + 1}`}
-                className="w-full sm:w-[450px] md:w-[450px] lg:w-[450px] p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm sm:text-base"
+                className="w-full sm:w-[450px] md:w-[450px] lg:w-[450px] p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#593004] text-sm sm:text-base"
               />
               <div className="flex items-center gap-2 w-full sm:w-auto justify-end sm:justify-start">
                 {messages.length > 1 && (
@@ -142,13 +142,13 @@ function NotificationBanner() {
                   <>
                     <button
                       onClick={handleAddInput}
-                      className="p-2 bg-blue-500 text-white rounded-md hover:bg-[rgb(var(--brand-primary-hover))] cursor-pointer"
+                      className="p-2 bg-[#593004] text-[#FFC107] rounded-md hover:bg-[#422303] cursor-pointer"
                     >
                       <Plus size={18} />
                     </button>
                     <button
                       onClick={handleSubmit}
-                      className="p-2 bg-indigo-500 text-white rounded-md hover:bg-indigo-600 cursor-pointer"
+                      className="p-2 bg-[#593004] text-[#FFC107] rounded-md hover:bg-[#422303] cursor-pointer"
                     >
                       <Send size={18} />
                     </button>

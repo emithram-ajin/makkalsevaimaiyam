@@ -10,10 +10,10 @@ import Contact from "./contact";
 function StatItem({ value, label }) {
   return (
     <div className="flex flex-col items-start">
-      <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-[rgb(var(--brand-primary))] leading-none">
+      <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-[#FFC107] leading-none">
         {value}
       </h2>
-      <p className="text-[10px] md:text-[11px] text-gray-500 font-semibold uppercase tracking-wider mt-1 md:mt-2">
+      <p className="text-[10px] md:text-[11px] text-amber-100/80 font-semibold uppercase tracking-wider mt-1 md:mt-2">
         {label}
       </p>
     </div>
@@ -28,32 +28,32 @@ function Home() {
       <ToastContainer position="top-right" autoClose={3000} />
 
       {/* Hero Section */}
-      <section id="hero-section" className="relative overflow-hidden bg-white h-screen flex items-center pt-24 md:pt-32 border-b-8 border-[rgb(var(--brand-primary))]">
+      <section id="hero-section" className="relative overflow-hidden bg-[#593004] h-screen flex items-center pt-24 md:pt-32 border-b-8 border-[#FFC107]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-8 items-center">
             {/* Left Content */}
             <div className="z-10 py-12 md:py-20 pr-4">
               <div className="space-y-4 md:space-y-6 font-anek">
                 <div className="space-y-0 md:space-y-1">
-                  <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[#2D3142]">
+                  <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white/95">
                     தொடங்குங்கள் ஒரு
                   </h1>
-                  <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold leading-tight whitespace-nowrap gradient-text">
+                  <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold leading-tight whitespace-nowrap text-[#FFC107]">
                     டிஜிட்டல் வணிகம்
                   </h1>
-                  <h1 className="text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold text-[#2D3142] leading-tight whitespace-nowrap">
+                  <h1 className="text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold text-white leading-tight whitespace-nowrap">
                     உங்கள் ஊரிலேயே
                   </h1>
                 </div>
                 
-                <p className="text-base md:text-lg text-gray-700 font-bold max-w-lg leading-relaxed">
+                <p className="text-base md:text-lg text-amber-100/90 font-bold max-w-lg leading-relaxed">
                   வெற்றிகரமான 3000-க்கும் மேற்பட்ட டிஜிட்டல் தொழில்முனைவோருடன் நீங்களும் இணையுங்கள்
                 </p>
 
                 <div className="flex flex-wrap gap-3">
                   <button
                     onClick={() => navigate("/register")}
-                    className="bg-[rgb(var(--brand-primary))] text-white px-6 py-3 rounded-full font-bold text-base hover:bg-[rgb(var(--brand-primary-hover))] transition-all duration-300 shadow-lg shadow-blue-200 flex items-center gap-2 cursor-pointer"
+                    className="bg-[#FFC107] text-[#593004] px-6 py-3 rounded-full font-bold text-base hover:bg-[#FFD54F] transition-all duration-300 shadow-lg shadow-black/20 flex items-center gap-2 cursor-pointer"
                   >
                     Get Started
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -63,7 +63,7 @@ function Home() {
                   
                   <button
                     onClick={() => window.open("https://wa.me/9539271222", "_blank")}
-                    className="bg-blue-50 text-[rgb(var(--brand-primary))] px-6 py-3 rounded-full font-bold text-base hover:bg-blue-100 transition-all duration-300 cursor-pointer"
+                    className="bg-white/10 text-[#FFC107] border border-[#FFC107]/40 px-6 py-3 rounded-full font-bold text-base hover:bg-white/20 transition-all duration-300 cursor-pointer"
                   >
                     Talk to an Expert
                   </button>
@@ -79,10 +79,9 @@ function Home() {
             </div>
 
             {/* Right Image */}
-            {/* Right Image */}
             <div className="hidden lg:block absolute bottom-0 right-[-5%] h-[95%] w-[60%] z-0">
               {/* Background Circle */}
-              <div className="absolute top-[65%] right-[15%] -translate-y-1/2 w-[45vw] aspect-square bg-blue-100/80 rounded-full -z-10 transition-all duration-300"></div>
+              <div className="absolute top-[65%] right-[15%] -translate-y-1/2 w-[45vw] aspect-square bg-[#FFC107]/15 rounded-full -z-10 transition-all duration-300"></div>
               
               <img
                 src="/Asset 39@2x.webp"

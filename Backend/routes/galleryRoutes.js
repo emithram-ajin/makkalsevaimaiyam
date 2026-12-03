@@ -1,12 +1,13 @@
 import express from 'express'
 import { GallerySchema } from '../models/gallery.js'
 import multer from 'multer';
+import verifyAdmin from '../middlewares/adminAuth.js';
 
 const galleryRouter = express.Router()
 const storage = multer.memoryStorage();
 const upload = multer({ storage });
 
-galleryRouter.post("/gallery", upload.fields([{ name: "src" }, { name: "thumbnail" }]), async (req, res) => {
+galleryRouter.post("/gallery", verifyAdmin, upload.fields([{ name: "src" }, { name: "thumbnail" }]), async (req, res) => {
   try {
     const { type, title, videoUrl } = req.body;
 
@@ -165,7 +166,7 @@ galleryRouter.get("/gallery/:id", async (req, res) => {
 });
 
 
-galleryRouter.delete("/gallery/:id", async (req, res) => {
+galleryRouter.delete("/gallery/:id", verifyAdmin, async (req, res) => {
   try {
     const { id } = req.params;
 

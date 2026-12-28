@@ -6,6 +6,9 @@ import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import User from "../models/user.js";
 import { fileURLToPath } from 'url';
 
+// Temporary 2-day pause for welcome kit emails.
+// Set to false to re-enable welcome kit emails.
+const PAUSE_WELCOME_KIT = true;
 
 let transporter;
 function getTransporter() {
@@ -29,6 +32,11 @@ function getTransporter() {
 }
 
 export async function sendWelcomeEmail(userId) {
+  if (PAUSE_WELCOME_KIT) {
+    console.log("Welcome kit sending is temporarily paused for user:", userId);
+    return { success: true, paused: true };
+  }
+
   try {
     // 1. Fetch user
     const user = await User.findById(userId);

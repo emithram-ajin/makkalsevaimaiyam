@@ -28,6 +28,10 @@ import {
   ShieldPlus,
 } from "lucide-react";
 import { CheckBadgeIcon } from "@heroicons/react/24/solid";
+
+// Temporary 2-day hide for Download Certificate button.
+// Set to false to re-enable.
+const HIDE_DOWNLOAD_CERTIFICATE = true;
 import { useNavigate } from "react-router-dom";
 import instance from "../api/axios.js";
 import { toast } from "react-toastify";
@@ -418,16 +422,16 @@ const Userprofile = ({ Click }) => {
               >
                 <History size={18} /> Recent Activity
               </button>
-              {/* {user.profile_pic && user.profile_pic !== "" && */}
-              <button onClick={downloadcetrificate} className="flex items-center gap-2 px-4 py-2 bg-[rgb(var(--brand-primary))] text-white rounded-md text-sm cursor-pointer w-full">
-                <Download size={18} />
-                {certificateLoading ? (
-                  <ClipLoader size={20} color="#fff" />
-                ) : (
-                  "Download Certificate"
-                )}
-              </button>
-              {/* } */}
+              {!HIDE_DOWNLOAD_CERTIFICATE && (
+                <button onClick={downloadcetrificate} className="flex items-center gap-2 px-4 py-2 bg-[rgb(var(--brand-primary))] text-white rounded-md text-sm cursor-pointer w-full">
+                  <Download size={18} />
+                  {certificateLoading ? (
+                    <ClipLoader size={20} color="#fff" />
+                  ) : (
+                    "Download Certificate"
+                  )}
+                </button>
+              )}
               <button className="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 bg-[rgb(var(--brand-primary))] text-white rounded-md text-sm cursor-pointer w-full"
                 onClick={
                   () => {

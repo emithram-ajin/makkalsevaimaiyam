@@ -5,6 +5,10 @@ import api from "../api/axios";
 import { IoMdHome } from "react-icons/io";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 
+// Temporary 2-day bypass for first-time agreement, OTP & training redirects.
+// Set to false to re-enable onboarding checks.
+const SKIP_ONBOARDING_CHECKS = true;
+
 export default function Login() {
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
@@ -20,7 +24,9 @@ export default function Login() {
         const trainingScheduled = localStorage.getItem("trainingScheduled");
 
         if (token && role === "user") {
-            if (agreementSigned === "false") {
+            if (SKIP_ONBOARDING_CHECKS) {
+                navigate("/user", { replace: true });
+            } else if (agreementSigned === "false") {
                 navigate("/agreement", { replace: true });
             } else {
                 // user already signed agreement
@@ -64,7 +70,9 @@ const login = async (mobile, password) => {
 
 
             if (role === "user") {
-                if (!agreementSigned) {
+                if (SKIP_ONBOARDING_CHECKS) {
+                    navigate("/user", { replace: true });
+                } else if (!agreementSigned) {
                     navigate("/agreement", { replace: true });
                 } else {
                     if (!trainingScheduled) {
